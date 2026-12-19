@@ -10,6 +10,14 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Updating no longer fails with "Failed to kill Muelle" when Settings is
+  still running: the installer now closes it itself, right after the dock
+  (issue #286, thanks @ShreecharanDhandapani for the diagnosis).
+
+- With energy saver on (or Windows transparency off) the dock's menus and
+  panels are nearly opaque, so the windows behind them no longer show
+  through their items. With the blur on, nothing changes.
+
 - The system menu can optionally include Lock Screen and Sign Out. The
   additional actions are off by default and can be enabled in Settings →
   Menu Bar → Extras (#284).
@@ -29,6 +37,15 @@ copia la sección de la versión que se publica a la release de GitHub.
   Shelf.
 
 ### Español
+
+- Actualizar ya no falla con «Failed to kill Muelle» cuando Ajustes sigue
+  abierto: el instalador ahora lo cierra él mismo, justo después del dock
+  (issue #286, gracias a @ShreecharanDhandapani por el diagnóstico).
+
+- Con el ahorro de energía activo (o la transparencia de Windows apagada),
+  los menús y paneles del dock son casi opacos, así que ya no se leen a
+  través de ellos las ventanas de detrás. Con el desenfoque activo, no
+  cambia nada.
 
 - El menú del sistema puede incluir opcionalmente Bloquear pantalla y Cerrar
   sesión. Las acciones adicionales están desactivadas por defecto y se pueden

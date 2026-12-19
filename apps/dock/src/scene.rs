@@ -62,6 +62,10 @@ pub struct Theme {
     indicator: Color,
 }
 
+/// Menus and panels with no blur under them: nearly opaque, so what is
+/// behind them cannot be read through their items.
+const UNBLURRED_PANEL_ALPHA: u8 = 236;
+
 /// Curved-glass surface optics tuned per palette: a tight upper meniscus
 /// catchlight, a crystal-clear quiet centre, subtle lower curvature depth,
 /// and an opposing bottom internal reflection. Allocated only when a surface
@@ -184,6 +188,18 @@ impl Theme {
             (Material::Clear, _) => pick(rgba(24, 24, 28, 112), tint),
             (Material::LiquidGlass, true) => pick(rgba(246, 250, 255, 124), tint),
             (Material::LiquidGlass, false) => pick(rgba(22, 28, 38, 114), tint),
+        };
+        // Without the blur under it (energy saver, or Windows transparency
+        // off) that coating let the windows behind a menu read through its
+        // items. Menus and panels then keep their colour, nearly opaque; the
+        // dock and the bar stay as translucent as the theme asks.
+        let panel_tint = if translucent && !glass.has_backdrop() {
+            Color {
+                A: panel_tint.A.max(UNBLURRED_PANEL_ALPHA),
+                ..panel_tint
+            }
+        } else {
+            panel_tint
         };
         Self {
             light,
