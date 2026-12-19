@@ -10,6 +10,11 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- The menu bar shows the battery of the Razer DeathAdder V3 HyperSpeed. Its
+  battery report sits on the last of its 12 USB connections Windows lists,
+  and Muelle only looked at the first 8 (issue #263, thanks @nishantawasthi
+  for finding it).
+
 - The island has a shelf: drop files on the menu bar and it keeps a copy of
   each, to drag into any app later. A capsule beside the island shows how
   many it holds and the newest one's thumbnail; click it to see them all.
@@ -20,6 +25,11 @@ copia la sección de la versión que se publica a la release de GitHub.
   Shelf.
 
 ### Español
+
+- La barra superior muestra la batería del Razer DeathAdder V3 HyperSpeed.
+  Su informe de batería está en la última de las 12 conexiones USB que
+  Windows anuncia, y Muelle solo miraba las 8 primeras (issue #263, gracias
+  a @nishantawasthi por encontrarlo).
 
 - La isla tiene una estantería: suelta archivos sobre la barra superior y
   guarda una copia de cada uno para arrastrarla después a cualquier

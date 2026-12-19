@@ -738,13 +738,13 @@ test("the player design and the merged island show only where they apply, and ea
     assert.equal(control(t.menuBarIslandMerged).props.checked, false);
     assert.equal(control(t.menuBarIslandDarkPopups).props.checked, true);
     assert.equal(control(t.menuBarIslandAiNotices).props.checked, false);
-    assert.equal(control(t.menuBarShelf).props.checked, true);
+    assert.equal(control(t.menuBarShelf).props.checked, false);
     for (const [label, value, patch] of [
       [t.menuBarPlayerStyle, "card", { menuBarPlayerStyle: "card" }],
       [t.menuBarIslandMerged, true, { menuBarIslandMerged: true }],
       [t.menuBarIslandDarkPopups, false, { menuBarIslandDarkPopups: false }],
       [t.menuBarIslandAiNotices, true, { menuBarIslandAiNotices: true }],
-      [t.menuBarShelf, false, { menuBarShelf: false }],
+      [t.menuBarShelf, true, { menuBarShelf: true }],
     ]) {
       view.change(label, value);
       view.fire(32);

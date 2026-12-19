@@ -577,6 +577,7 @@ impl App {
                 theme,
                 scale,
                 frame: window_frame,
+                shimmer_enabled: self.config.dock_shimmer,
                 remove_label: self.remove_label.as_ref(),
             },
         )?;

@@ -222,6 +222,8 @@
   "jumpLists": "Sprunglisten",
   "jumpListsHint": "Rechtsklick für zuletzt verwendete Dateien, angeheftete Elemente und Aufgaben.",
   "bounceOnOpen": "App-Start animieren",
+  "menuBarShelf": "Ablegefläche",
+  "menuBarShelfHint": "Dateien auf die Insel ziehen, um eine Kopie zu behalten, und sie später in jede App ziehen. Bis zu 512 MB pro Datei und 2 GB insgesamt; beim Beenden von Muelle wird sie geleert.",
   "dockShimmer": "Dock-Schimmer",
   "dockShimmerHint": "Ein sanfter, bewegter Lichtreflex auf der Glasoberfläche des Docks.",
   "weatherTemperatureUnit": "Temperatur",

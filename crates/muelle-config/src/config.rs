@@ -227,8 +227,8 @@ pub struct Config {
     /// installs hooks in Claude Code's settings.
     pub menu_bar_island_ai_notices: bool,
     /// The island's shelf: files dropped on the island are copied there, to
-    /// be dragged into another app later. Emptied when the dock quits. On by
-    /// default: it shows nothing until a file is dropped on the island.
+    /// be dragged into another app later. Emptied when the dock quits. Off by
+    /// default: it shows nothing until it is enabled and a file is dropped.
     pub menu_bar_shelf: bool,
     /// Opt-in peripheral monitoring. Off means no accessory reader or queries.
     pub accessory_battery: bool,
@@ -589,7 +589,7 @@ impl Default for Config {
             menu_bar_island_cover_tint: false,
             menu_bar_island_dark_popups: true,
             menu_bar_island_ai_notices: false,
-            menu_bar_shelf: true,
+            menu_bar_shelf: false,
             menu_bar_clock_target: None,
             menu_bar_circle: true,
             menu_bar_circle_menu: true,

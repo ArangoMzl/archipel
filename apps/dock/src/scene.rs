@@ -652,6 +652,8 @@ pub struct SceneInput<'a> {
     /// Where the resting dock sits in the visual window, and on which edge:
     /// every position the scene draws goes through it.
     pub frame: DockFrame,
+    /// Whether the Dock's continuous glass highlight is enabled.
+    pub shimmer_enabled: bool,
     /// Shown above an icon dragged out of the dock.
     pub remove_label: Option<&'a LabelBrush>,
 }
@@ -913,6 +915,82 @@ mod attention_tests {
 
     #[test]
     #[ignore = "Requires Windows desktop composition"]
+    fn shimmer_state_follows_the_saved_setting() -> Result<()> {
+        use windows::Win32::System::WinRT::{
+            CreateDispatcherQueueController, DQTAT_COM_STA, DQTYPE_THREAD_CURRENT,
+            DispatcherQueueOptions,
+        };
+        let _queue = unsafe {
+            CreateDispatcherQueueController(DispatcherQueueOptions {
+                dwSize: size_of::<DispatcherQueueOptions>() as u32,
+                threadType: DQTYPE_THREAD_CURRENT,
+                apartmentType: DQTAT_COM_STA,
+            })?
+        };
+        let gfx = Gfx::new()?;
+        let scale = 1.25;
+        let layout = layout(
+            &[ItemKind::Icon, ItemKind::Icon],
+            &Metrics::DEFAULT.scaled(scale),
+        );
+        let contents = [SlotContent::default(); 2];
+        let active = Scene::build(
+            &gfx,
+            &SceneInput {
+                layout: &layout,
+                contents: &contents,
+                theme: Theme::new(Look {
+                    material: crate::appearance::Material::Standard,
+                    light: true,
+                    glass: Glass::Blurred,
+                }),
+                scale,
+                frame: DockFrame::new(DockEdge::Bottom, (0.0, 0.0), layout.height),
+                shimmer_enabled: true,
+                remove_label: None,
+            },
+        )?;
+        let shimmer = active
+            .shimmer
+            .as_ref()
+            .ok_or_else(|| anyhow::anyhow!("scene did not create shimmer"))?;
+        assert!(shimmer.enabled.get());
+        active.set_shimmer_visible(true)?;
+        assert!(shimmer.running.get());
+        active.set_shimmer_enabled(false);
+        active.set_shimmer_visible(true)?;
+        assert!(!shimmer.enabled.get());
+        assert!(!shimmer.running.get());
+
+        let inactive = Scene::build(
+            &gfx,
+            &SceneInput {
+                layout: &layout,
+                contents: &contents,
+                theme: Theme::new(Look {
+                    material: crate::appearance::Material::Standard,
+                    light: true,
+                    glass: Glass::Blurred,
+                }),
+                scale,
+                frame: DockFrame::new(DockEdge::Bottom, (0.0, 0.0), layout.height),
+                shimmer_enabled: false,
+                remove_label: None,
+            },
+        )?;
+        assert!(
+            !inactive
+                .shimmer
+                .as_ref()
+                .ok_or_else(|| anyhow::anyhow!("scene did not create shimmer"))?
+                .enabled
+                .get()
+        );
+        Ok(())
+    }
+
+    #[test]
+    #[ignore = "Requires Windows desktop composition"]
     fn windows_app_badges_show_counts_and_dots_at_the_icons_corner() -> Result<()> {
         use muelle_shell::app_badges::Badge;
         use windows::Win32::System::WinRT::{
@@ -945,6 +1023,7 @@ mod attention_tests {
                 }),
                 scale,
                 frame: DockFrame::new(DockEdge::Bottom, (0.0, 0.0), layout.height),
+                shimmer_enabled: true,
                 remove_label: None,
             },
         )?;
@@ -1032,6 +1111,7 @@ mod attention_tests {
                 }),
                 scale,
                 frame: DockFrame::new(DockEdge::Bottom, (0.0, 0.0), layout.height),
+                shimmer_enabled: true,
                 remove_label: None,
             },
         )?;
@@ -1218,6 +1298,7 @@ mod attention_tests {
                 }),
                 scale,
                 frame: DockFrame::new(DockEdge::Bottom, (0.0, 0.0), layout.height),
+                shimmer_enabled: true,
                 remove_label: None,
             },
         )?;
@@ -1331,6 +1412,7 @@ mod attention_tests {
                         }),
                         scale,
                         frame: DockFrame::new(DockEdge::Bottom, (0.0, 0.0), layout.height),
+                        shimmer_enabled: true,
                         remove_label: None,
                     },
                 )?;
@@ -1515,6 +1597,7 @@ impl Scene {
             theme,
             scale,
             frame,
+            shimmer_enabled,
             ..
         } = *input;
         let radius = layout.height * 0.36;
@@ -1544,6 +1627,9 @@ impl Scene {
             bevel,
             shimmer,
         } = GlassSurface::build(gfx, theme, radius, stroke, frame.edge, true)?;
+        if let Some(glass) = &shimmer {
+            glass.enabled.set(shimmer_enabled);
+        }
         layers.InsertAtTop(&glass)?;
         layers.InsertAtTop(&rim)?;
 

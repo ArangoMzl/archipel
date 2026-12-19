@@ -1195,7 +1195,7 @@ export function App() {
                 <SubRow label={t.menuBarShelf} hint={t.menuBarShelfHint} open={config.menuBar}>
                   <Toggle
                     label={t.menuBarShelf}
-                    checked={config.menuBarShelf ?? true}
+                    checked={config.menuBarShelf ?? false}
                     onChange={(menuBarShelf) => update({ menuBarShelf })}
                   />
                 </SubRow>

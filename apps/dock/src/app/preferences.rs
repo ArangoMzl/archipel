@@ -284,7 +284,6 @@ impl App {
             self.hide_if_unused()?;
         }
         self.sync_badge_visuals()?;
-        self.sync_dock_shimmer()?;
         self.render()
     }
 

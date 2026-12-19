@@ -252,7 +252,7 @@ export interface Config {
   menuBarIslandDarkPopups?: boolean;
   /** Claude Code notices in the bar; off by default, installs its hooks. */
   menuBarIslandAiNotices?: boolean;
-  /** Files dropped on the island are kept as copies to drag elsewhere; on by default. */
+  /** Files dropped on the island are kept as copies to drag elsewhere; off by default. */
   menuBarShelf?: boolean;
   showIndicators: boolean;
   showRecents: boolean;
