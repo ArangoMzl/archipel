@@ -145,6 +145,21 @@ pub struct Strings {
     pub folder_view_grid: &'static str,
     pub folder_view_fan: &'static str,
     pub folder_view_list: &'static str,
+    /// Right-click Start button options (Windows Win+X style, issue #285).
+    pub start_apps_and_features: &'static str,
+    pub start_mobility_center: &'static str,
+    pub start_event_viewer: &'static str,
+    pub start_system: &'static str,
+    pub start_device_manager: &'static str,
+    pub start_network_connections: &'static str,
+    pub start_disk_management: &'static str,
+    pub start_computer_management: &'static str,
+    pub start_powershell: &'static str,
+    pub start_powershell_admin: &'static str,
+    pub start_terminal: &'static str,
+    pub start_terminal_admin: &'static str,
+    pub start_run: &'static str,
+    pub start_desktop: &'static str,
 }
 
 /// 0 = not chosen yet (follow Windows). Nonzero values identify static catalogs.
