@@ -276,6 +276,7 @@ export interface Config {
   search: SearchConfig;
   menuBarCircle?: boolean;
   menuBarCircleMenu?: boolean;
+  menuBarCircleExtraActions?: boolean;
   menuBarIcon?: MenuBarIcon;
   menuBarIconFile?: string | null;
 }

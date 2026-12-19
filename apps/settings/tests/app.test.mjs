@@ -510,7 +510,8 @@ test("retired Windows status-item overrides expose no controls and create no sav
       texts[language].menuBarNotifications, texts[language].menuBarAllDisplays,
       texts[language].menuBarDimInactive,
       texts[language].menuBarLocalMusic,
-      texts[language].menuBarCircle, texts[language].menuBarCircleMenu]);
+      texts[language].menuBarCircle, texts[language].menuBarCircleMenu,
+      texts[language].menuBarCircleExtraActions]);
       const island = fixture("island", {
         language, menuBarMusic: true, aiUsage: true, menuBarSearch: old, menuBarTaskView: old,
         menuBarWidgets: old, menuBarBatteryPercent: old, menuBarIconAnimation: old, menuBarIslandShadow: old
@@ -526,7 +527,7 @@ test("retired Windows status-item overrides expose no controls and create no sav
   }
 });
 
-test("menu bar extras start on and each saves only its own choice", async () => {
+test("menu bar extras keep their defaults and each saves only its own choice", async () => {
   const view = fixture("menubar");
   const unmount = await view.mount();
   try {
@@ -540,6 +541,13 @@ test("menu bar extras start on and each saves only its own choice", async () => 
       await settle();
       assert.deepEqual(view.calls.at(-1), { [key]: false });
     }
+    const extraKey = "menuBarCircleExtraActions";
+    const extraText = texts.en[extraKey];
+    assert.equal(checked(extraText), false, extraKey);
+    view.change(extraText, true);
+    view.fire(32);
+    await settle();
+    assert.deepEqual(view.calls.at(-1), { [extraKey]: true });
   } finally { unmount(); }
 });
 

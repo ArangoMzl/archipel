@@ -171,8 +171,10 @@ pub struct Config {
     /// A circle before the name of the app in front.
     pub menu_bar_circle: bool,
     /// Pressing the circle opens a menu like macOS's Apple menu: settings,
-    /// Force Quit, sleep, restart, shut down, lock and sign out.
+    /// Force Quit, sleep, restart and shut down.
     pub menu_bar_circle_menu: bool,
+    /// Add Lock Screen and Sign Out to the circle's system menu.
+    pub menu_bar_circle_extra_actions: bool,
     /// What the icon before the app's name looks like.
     pub menu_bar_icon: MenuBarIcon,
     /// Muelle's copy of the user's picture, for `MenuBarIcon::Custom`.
@@ -593,6 +595,7 @@ impl Default for Config {
             menu_bar_clock_target: None,
             menu_bar_circle: true,
             menu_bar_circle_menu: true,
+            menu_bar_circle_extra_actions: false,
             menu_bar_icon: MenuBarIcon::Windows,
             menu_bar_icon_file: None,
             accessory_battery: false,

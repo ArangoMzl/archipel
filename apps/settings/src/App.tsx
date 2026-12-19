@@ -1157,6 +1157,17 @@ export function App() {
                         onChange={(menuBarCircleMenu) => update({ menuBarCircleMenu })}
                       />
                     </SubRow>
+                    <SubRow
+                      label={t.menuBarCircleExtraActions}
+                      hint={t.menuBarCircleExtraActionsHint}
+                      open={(config.menuBarCircle ?? true) && (config.menuBarCircleMenu ?? true)}
+                    >
+                      <Toggle
+                        label={t.menuBarCircleExtraActions}
+                        checked={config.menuBarCircleExtraActions ?? false}
+                        onChange={(menuBarCircleExtraActions) => update({ menuBarCircleExtraActions })}
+                      />
+                    </SubRow>
                   </Card>
                 </>
               ) : null}

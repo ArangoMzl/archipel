@@ -108,6 +108,7 @@ pub struct Strings {
     /// The battery's menu: Windows' power modes, in `PowerMode::ALL` order.
     pub power_mode: &'static str,
     pub power_modes: [&'static str; 3],
+    pub battery_saver: &'static str,
     pub battery_settings: &'static str,
     pub keyboard: &'static str,
     pub jump_pinned: &'static str,
@@ -123,8 +124,11 @@ pub struct Strings {
     pub system_sleep: &'static str,
     pub system_restart: &'static str,
     pub system_shut_down: &'static str,
+    pub system_lock: &'static str,
+    pub system_sign_out: &'static str,
     pub system_ask_restart: &'static str,
     pub system_ask_shut_down: &'static str,
+    pub system_ask_sign_out: &'static str,
     pub system_ask_force_quit: &'static str,
     /// The Dock clock's menu (issue #159).
     pub date_time_settings: &'static str,

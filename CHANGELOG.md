@@ -10,6 +10,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- The system menu can optionally include Lock Screen and Sign Out. The
+  additional actions are off by default and can be enabled in Settings →
+  Menu Bar → Extras (#284).
+
 - The menu bar shows the battery of the Razer DeathAdder V3 HyperSpeed. Its
   battery report sits on the last of its 12 USB connections Windows lists,
   and Muelle only looked at the first 8 (issue #263, thanks @nishantawasthi
@@ -25,6 +29,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   Shelf.
 
 ### Español
+
+- El menú del sistema puede incluir opcionalmente Bloquear pantalla y Cerrar
+  sesión. Las acciones adicionales están desactivadas por defecto y se pueden
+  activar en Ajustes → Barra superior → Extras (#284).
 
 - La barra superior muestra la batería del Razer DeathAdder V3 HyperSpeed.
   Su informe de batería está en la última de las 12 conexiones USB que
