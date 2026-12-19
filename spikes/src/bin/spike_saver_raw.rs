@@ -25,7 +25,11 @@ unsafe extern "system" fn changed(context: *const c_void, kind: u32, data: *cons
             let s = data as *const POWERBROADCAST_SETTING;
             let len = std::ptr::addr_of!((*s).DataLength).read_unaligned();
             let value = std::ptr::addr_of!((*s).Data).cast::<u32>().read_unaligned();
-            let name = if context.is_null() { "GUID_ENERGY_SAVER_STATUS" } else { "GUID_POWER_SAVING_STATUS" };
+            let name = if context.is_null() {
+                "GUID_ENERGY_SAVER_STATUS"
+            } else {
+                "GUID_POWER_SAVING_STATUS"
+            };
             println!("{name}: length {len}, value {value}");
         }
     }

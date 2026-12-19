@@ -29,12 +29,12 @@ use windows::{
             WindowsAndMessaging::{
                 CreateWindowExW, DefWindowProcW, DestroyWindow, DispatchMessageW,
                 EVENT_SYSTEM_MINIMIZESTART, EnumWindows, FindWindowW, GetClassNameW,
-                GetWindowThreadProcessId, HWND_TOPMOST, IsIconic, IsWindowVisible, MSG,
-                PM_REMOVE, PeekMessageW, PostMessageW, RegisterClassW, RegisterWindowMessageW,
-                SC_MINIMIZE, SW_RESTORE, SW_MINIMIZE, SW_SHOWNOACTIVATE, SWP_NOACTIVATE,
-                SWP_NOMOVE, SWP_NOSIZE, SetForegroundWindow, SetWindowPos, ShowWindow,
-                ShowWindowAsync, WINEVENT_OUTOFCONTEXT, WM_CLOSE, WM_SYSCOMMAND, WNDCLASSW,
-                WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
+                GetWindowThreadProcessId, HWND_TOPMOST, IsIconic, IsWindowVisible, MSG, PM_REMOVE,
+                PeekMessageW, PostMessageW, RegisterClassW, RegisterWindowMessageW, SC_MINIMIZE,
+                SW_MINIMIZE, SW_RESTORE, SW_SHOWNOACTIVATE, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE,
+                SetForegroundWindow, SetWindowPos, ShowWindow, ShowWindowAsync,
+                WINEVENT_OUTOFCONTEXT, WM_CLOSE, WM_SYSCOMMAND, WNDCLASSW, WS_EX_NOACTIVATE,
+                WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
             },
         },
     },
@@ -82,7 +82,10 @@ unsafe extern "system" fn on_event(
     if event == EVENT_SYSTEM_MINIMIZESTART && object == 0 {
         // SAFETY: Read-only window query.
         let visible = unsafe { IsWindowVisible(hwnd).as_bool() };
-        note(format!("MINIMIZESTART {:#x}, visible {visible}", hwnd.0 as isize));
+        note(format!(
+            "MINIMIZESTART {:#x}, visible {visible}",
+            hwnd.0 as isize
+        ));
     }
 }
 

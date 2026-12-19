@@ -186,10 +186,7 @@ fn run(name: &str, source: HWND, host: HWND, by_caption: bool) {
             // Print changes only, rounded so noise does not flood.
             let key = format!("{:.0}/{}", value / 8.0, lit / 10);
             if key != last {
-                println!(
-                    "  {:+6.1} ms {now}",
-                    start.elapsed().as_secs_f64() * 1000.0
-                );
+                println!("  {:+6.1} ms {now}", start.elapsed().as_secs_f64() * 1000.0);
                 last = key;
             }
             pump(2);
@@ -246,15 +243,7 @@ fn main() {
             return;
         };
         let _ = ShowWindow(host, SW_SHOWNOACTIVATE);
-        let _ = SetWindowPos(
-            host,
-            Some(HWND_TOPMOST),
-            X,
-            Y,
-            W,
-            H,
-            SWP_NOACTIVATE,
-        );
+        let _ = SetWindowPos(host, Some(HWND_TOPMOST), X, Y, W, H, SWP_NOACTIVATE);
 
         let mut opened = Vec::new();
         for (name, class, program, arg) in [
@@ -285,7 +274,12 @@ fn main() {
             pump(1500);
             for round in 0..2 {
                 run(&format!("{name} #{round} SC_MINIMIZE"), source, host, true);
-                run(&format!("{name} #{round} ShowWindowAsync"), source, host, false);
+                run(
+                    &format!("{name} #{round} ShowWindowAsync"),
+                    source,
+                    host,
+                    false,
+                );
             }
         }
         for source in opened {

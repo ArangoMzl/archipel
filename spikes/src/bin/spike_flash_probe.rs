@@ -266,8 +266,18 @@ fn main() {
             opened.push(source);
             pump(1500);
             for round in 0..3 {
-                run(&format!("{name} #{round} SC_MINIMIZE"), source, backdrop, true);
-                run(&format!("{name} #{round} ShowWindowAsync"), source, backdrop, false);
+                run(
+                    &format!("{name} #{round} SC_MINIMIZE"),
+                    source,
+                    backdrop,
+                    true,
+                );
+                run(
+                    &format!("{name} #{round} ShowWindowAsync"),
+                    source,
+                    backdrop,
+                    false,
+                );
             }
         }
         for source in opened {
