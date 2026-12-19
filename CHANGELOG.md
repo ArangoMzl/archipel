@@ -6,7 +6,7 @@ copies the section of the version being published into the GitHub release.
 Cada versión lista sus cambios en inglés y en español. El flujo de publicación
 copia la sección de la versión que se publica a la release de GitHub.
 
-## [Unreleased]
+## [0.1.45]
 
 ### English
 
@@ -21,6 +21,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 - The system menu can optionally include Lock Screen and Sign Out. The
   additional actions are off by default and can be enabled in Settings →
   Menu Bar → Extras (#284).
+
+- The battery menu now has a Battery saver toggle. It follows Windows' state,
+  is disabled while AC power is connected, and preserves and restores the
+  original battery threshold (#283).
 
 - The menu bar shows the battery of the Razer DeathAdder V3 HyperSpeed. Its
   battery report sits on the last of its 12 USB connections Windows lists,
@@ -50,6 +54,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 - El menú del sistema puede incluir opcionalmente Bloquear pantalla y Cerrar
   sesión. Las acciones adicionales están desactivadas por defecto y se pueden
   activar en Ajustes → Barra superior → Extras (#284).
+
+- El menú de batería ahora incluye un interruptor para el ahorro de batería.
+  Sigue el estado de Windows, se deshabilita con alimentación AC y conserva y
+  restaura el umbral original (#283).
 
 - La barra superior muestra la batería del Razer DeathAdder V3 HyperSpeed.
   Su informe de batería está en la última de las 12 conexiones USB que
