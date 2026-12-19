@@ -1678,6 +1678,7 @@ fn changing_ui_language_redraws_unchanged_menu_bar_content() -> Result<()> {
     for language in [
         Language::En,
         Language::Fr,
+        Language::De,
         Language::Zh,
         Language::Hi,
         Language::Ar,

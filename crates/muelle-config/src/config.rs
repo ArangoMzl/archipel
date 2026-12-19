@@ -19,6 +19,7 @@ pub enum Language {
     Es,
     En,
     Fr,
+    De,
     Zh,
     Hi,
     Ar,

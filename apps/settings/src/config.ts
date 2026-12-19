@@ -5,6 +5,7 @@ export type Language =
   | "es"
   | "en"
   | "fr"
+  | "de"
   | "zh"
   | "hi"
   | "ar"

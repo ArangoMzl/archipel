@@ -9,6 +9,7 @@ use muelle_shell::system::{UiLanguage, ui_language};
 
 mod ar;
 mod bn;
+mod de;
 mod en;
 mod es;
 mod fa;
@@ -151,6 +152,7 @@ pub fn set_language(language: Language) {
         Language::Es => UiLanguage::Spanish,
         Language::En => UiLanguage::English,
         Language::Fr => UiLanguage::French,
+        Language::De => UiLanguage::German,
         Language::Zh => UiLanguage::Chinese,
         Language::Hi => UiLanguage::Hindi,
         Language::Ar => UiLanguage::Arabic,
@@ -172,6 +174,7 @@ pub fn set_language(language: Language) {
         UiLanguage::Russian => 9,
         UiLanguage::Korean => 10,
         UiLanguage::Persian => 11,
+        UiLanguage::German => 12,
     };
     LANGUAGE.store(stored, Ordering::Relaxed);
 }
@@ -198,6 +201,7 @@ pub fn text() -> &'static Strings {
         9 => &ru::TEXT,
         10 => &ko::TEXT,
         11 => &fa::TEXT,
+        12 => &de::TEXT,
         _ => &en::TEXT,
     }
 }
@@ -216,6 +220,7 @@ pub fn language() -> Language {
         9 => Language::Ru,
         10 => Language::Ko,
         11 => Language::Fa,
+        12 => Language::De,
         _ => Language::En,
     }
 }
