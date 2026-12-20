@@ -6,6 +6,17 @@ copies the section of the version being published into the GitHub release.
 Cada versión lista sus cambios en inglés y en español. El flujo de publicación
 copia la sección de la versión que se publica a la release de GitHub.
 
+## [Unreleased]
+
+### English
+
+- Turkish is now available in Settings, the Dock, the menu bar, search and
+  weather. Automatic selects it when Windows is in Turkish.
+
+### Español
+
+- El turco ya está disponible en Ajustes, el Dock, la barra superior, la
+  búsqueda y el clima. Automático lo elige cuando Windows está en turco.
 ## [0.1.46]
 
 ### English

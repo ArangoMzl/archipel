@@ -13,7 +13,8 @@ export type Language =
   | "pt"
   | "ru"
   | "ko"
-  | "fa";
+  | "fa"
+  | "tr";
 export type IslandStyle = "notch" | "bubble";
 export type PlayerStyle = "classic" | "card";
 export type IslandPosition = "left" | "center" | "right";
