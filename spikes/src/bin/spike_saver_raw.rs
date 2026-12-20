@@ -64,7 +64,10 @@ unsafe extern "system" fn mode(mode: i32, _: *const c_void) {
 }
 
 fn main() {
-    for (setting, context) in [(ENERGY, std::ptr::null_mut()), (LEGACY, 1 as *mut c_void)] {
+    for (setting, context) in [
+        (ENERGY, std::ptr::null_mut()),
+        (LEGACY, std::ptr::dangling_mut::<c_void>()),
+    ] {
         let subscription = DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS {
             Callback: Some(changed),
             Context: context,
