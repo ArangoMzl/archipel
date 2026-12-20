@@ -844,6 +844,12 @@ pub(crate) struct App {
     taskbar_attempts: u8,
     /// When a taskbar showing on screen last made the dock hide it again.
     taskbar_repaired: Option<Instant>,
+    /// Whether the dock may reserve its strip: once the Windows taskbar has
+    /// left the edge, or the dock stopped waiting for it. Reserved beside a
+    /// taskbar still showing, the two strips stacked and the work area lost
+    /// a row of desktop icons for a moment, which Windows moved away, some
+    /// onto another display, at every start and update (#292).
+    edge_free: bool,
     fullscreen: bool,
     smart_hidden: bool,
     /// Until when a hidden dock stays out to show an app asking for

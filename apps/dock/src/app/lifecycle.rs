@@ -306,6 +306,7 @@ pub fn run() -> Result<()> {
             taskbar_retry: false,
             taskbar_attempts: 0,
             taskbar_repaired: None,
+            edge_free: false,
             fullscreen: false,
             smart_hidden: false,
             peek_until: None,
@@ -798,10 +799,16 @@ impl App {
                 muelle_shell::log::line(
                     "barra de Windows pendiente tras 50 intentos; se reintentará en cuanto se muestre, al reiniciarse Explorer o al reanudar Windows",
                 );
+                // Beside the taskbar, then, rather than under maximized windows.
+                if !std::mem::replace(&mut self.edge_free, true) {
+                    self.stage = None;
+                    return self.refresh();
+                }
             }
             return Ok(());
         }
         self.taskbar_attempts = 0;
+        self.edge_free = true;
         // The taskbar may have had the focus while it showed, as Windows gives
         // it at sign-in: it is invisible now, so the focus leaves it (#48).
         self.leave_hidden_taskbar()?;

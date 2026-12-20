@@ -16,6 +16,17 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Typing in Start opened on a second display no longer jumps to the primary
   one: the search results stay on Start's display.
 
+- The menu bar's hidden icons arrow opens them on the first click again.
+  Muelle could not find Windows' own arrow and fell back to keyboard
+  shortcuts, which often did nothing the first time (#291).
+
+- Desktop icons no longer move to another display when Muelle starts or
+  updates. The dock reserved its space while the Windows taskbar still held
+  the bottom edge, and Windows moved the icons that no longer fit (#292).
+
+- Start opened from the dock rests just above the dock, as with the Windows
+  key, instead of above the magnified icon at the top of the screen (#293).
+
 ### Español
 
 - El turco ya está disponible en Ajustes, el Dock, la barra superior, la
@@ -23,6 +34,18 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - Escribir en Inicio abierto en una segunda pantalla ya no salta a la
   principal: los resultados de búsqueda se quedan en la pantalla de Inicio.
+
+- La flecha de iconos ocultos de la barra superior vuelve a abrirlos al
+  primer clic. Muelle no encontraba la flecha de Windows y recurría a atajos
+  de teclado, que a menudo no hacían nada la primera vez (#291).
+
+- Los iconos del escritorio ya no se pasan a otra pantalla al iniciar o
+  actualizar Muelle. El Dock reservaba su espacio mientras la barra de
+  Windows aún ocupaba el borde inferior, y Windows movía los iconos que ya no
+  cabían (#292).
+
+- Inicio abierto desde el Dock queda justo encima del Dock, como con la
+  tecla Windows, y no sobre el icono ampliado pegado al borde superior (#293).
 
 ## [0.1.46]
 

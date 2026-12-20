@@ -377,17 +377,13 @@ impl App {
         Some(stage.beside(*rect, gap))
     }
 
-    /// Where Start opens for the Start icon under the pointer.
+    /// Where Start opens for the Start icon under the pointer: beside it at
+    /// rest, as for the Windows key. The pointer leaves the dock for Start,
+    /// which shrinks back; above the magnified icon, a tall Start went up to
+    /// the top of the display (#293).
     pub(super) fn start_anchor(&self) -> Option<launcher::StartAnchor> {
         let stage = self.stage.as_ref()?;
-        let state = magnify(
-            &stage.layout,
-            self.cursor,
-            self.amount.value,
-            &stage.magnifier,
-        );
-        let rect = state.rects.get(self.hovered?)?;
-        Some(stage.start_anchor(*rect))
+        rested_start_anchor(stage, self.hovered?)
     }
 
     /// Takes a tap of the Windows key from Start, to open it on the display
@@ -972,6 +968,11 @@ fn rest_start_anchor(stage: &Stage) -> Option<launcher::StartAnchor> {
         .entries
         .iter()
         .position(|e| e.role == Role::Start)?;
+    rested_start_anchor(stage, index)
+}
+
+/// Where Start opens for the icon at `index`, the dock at rest.
+pub(super) fn rested_start_anchor(stage: &Stage, index: usize) -> Option<launcher::StartAnchor> {
     let rest = magnify(&stage.layout, 0.0, 0.0, &stage.magnifier);
     Some(stage.start_anchor(*rest.rects.get(index)?))
 }
