@@ -170,6 +170,9 @@ pub(super) unsafe extern "system" fn on_win_event(
             }
             with_app("Inicio", |app| app.start_shown(shown));
         }
+        if child == 0 && event == EVENT_OBJECT_CLOAKED {
+            launcher::search_hidden(hwnd);
+        }
         // Shows the windows of the virtual desktop in front, as the Windows
         // taskbar does. A desktop switch cloaks many windows at once; the
         // timer turns the burst into one re-read.

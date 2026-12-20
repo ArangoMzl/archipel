@@ -13,10 +13,17 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Turkish is now available in Settings, the Dock, the menu bar, search and
   weather. Automatic selects it when Windows is in Turkish.
 
+- Typing in Start opened on a second display no longer jumps to the primary
+  one: the search results stay on Start's display.
+
 ### Español
 
 - El turco ya está disponible en Ajustes, el Dock, la barra superior, la
   búsqueda y el clima. Automático lo elige cuando Windows está en turco.
+
+- Escribir en Inicio abierto en una segunda pantalla ya no salta a la
+  principal: los resultados de búsqueda se quedan en la pantalla de Inicio.
+
 ## [0.1.46]
 
 ### English

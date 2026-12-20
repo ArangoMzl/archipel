@@ -379,8 +379,14 @@ pub fn start_hidden(window: HWND) {
     panels::start_hidden(window);
 }
 
-/// Puts Start's host back where Windows keeps it, when the dock starts or
-/// exits.
+/// A window was hidden (`EVENT_OBJECT_CLOAKED`): Search's host goes back
+/// to where Windows keeps it, if Start moved it to another display.
+pub fn search_hidden(window: HWND) {
+    panels::search_hidden(window);
+}
+
+/// Puts the hosts of Start and Search back where Windows keeps them, when the
+/// dock starts or exits.
 pub fn restore_start_menu() {
     panels::restore_start();
 }
