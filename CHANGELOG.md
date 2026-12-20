@@ -17,6 +17,32 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - El turco ya está disponible en Ajustes, el Dock, la barra superior, la
   búsqueda y el clima. Automático lo elige cuando Windows está en turco.
+## [0.1.46]
+
+### English
+
+- The dock starts much sooner after signing in to Windows. Checking that
+  pinned Store apps are still installed asked the Windows shell, which can
+  take seconds per app while it starts; it now asks Windows' package list,
+  which answers at once. Icons also appear right away from what Muelle
+  saved last time, and are checked afterwards: they no longer stay grey
+  while the first app reads the Start menu's shortcuts.
+
+- On mobile screens, the header no longer shows FAQ and keeps GitHub visible.
+  FAQ remains available from the Apps launchpad.
+
+### Español
+
+- El dock aparece mucho antes al iniciar sesión en Windows. Comprobar que
+  las apps de la Store fijadas siguen instaladas preguntaba al shell de
+  Windows, que mientras arranca puede tardar segundos por app; ahora se
+  pregunta a la lista de paquetes de Windows, que responde al instante. Los
+  iconos también salen enseguida con lo que Muelle guardó la última vez y
+  se comprueban después: ya no se quedan grises mientras la primera app
+  lee los accesos directos del menú Inicio.
+
+- En dispositivos móviles, el encabezado ya no muestra FAQ y mantiene GitHub
+  visible. FAQ sigue disponible desde el Launchpad de Apps.
 
 ## [0.1.45]
 
