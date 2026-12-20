@@ -202,6 +202,9 @@ impl App {
                 return Ok(());
             }
         }
+        if config.start_icon != self.config.start_icon {
+            self.redraw_start();
+        }
         // Slider input affects the Dock alone. Reconfiguring and redrawing the
         // menu bar costs tens of milliseconds and queues stale preview steps.
         if dock_geometry_only(&self.config, &config) {
@@ -580,6 +583,8 @@ fn dock_geometry_only(previous: &Config, next: &Config) -> bool {
             icon_tile_scale: next.icon_tile_scale,
             icon_tile_style: next.icon_tile_style,
             icon_tint: next.icon_tint.clone(),
+            explorer_icon: next.explorer_icon,
+            start_icon: next.start_icon,
             ..previous.clone()
         }
 }

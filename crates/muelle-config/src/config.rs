@@ -4,11 +4,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     Appearance, ClockFormat, DEFAULT_ICON_TILE_SCALE, DOCK_EDGE_GAP_RANGE, DOCK_WINDOW_GAP_RANGE,
-    DockApps, DockAutoHideSpeed, DockDensity, DockGroup, DockPosition, DockWidget, GenieSpeed,
-    ICON_SIZE_RANGE, ICON_TILE_SCALE_RANGE, IconPlate, IconTileStyle, IslandPosition, IslandStyle,
-    MAX_ICON_TILE_COLORS, MAX_MAGNIFIED_SIZE, MascotCharacter, MenuBarIcon, PinnedFolder,
-    PlayerStyle, SearchConfig, UsageGauge, UsageGrouping, WeatherCity, WeatherLocation,
-    WeatherLocationMode, WeatherStyle, WeatherTemperatureUnit, WindowPreviews,
+    DockApps, DockAutoHideSpeed, DockDensity, DockGroup, DockPosition, DockWidget, ExplorerIcon,
+    GenieSpeed, ICON_SIZE_RANGE, ICON_TILE_SCALE_RANGE, IconPlate, IconTileStyle, IslandPosition,
+    IslandStyle, MAX_ICON_TILE_COLORS, MAX_MAGNIFIED_SIZE, MascotCharacter, MenuBarIcon,
+    PinnedFolder, PlayerStyle, SearchConfig, StartIcon, UsageGauge, UsageGrouping, WeatherCity,
+    WeatherLocation, WeatherLocationMode, WeatherStyle, WeatherTemperatureUnit, WindowPreviews,
 };
 
 pub const CURRENT_VERSION: u32 = 1;
@@ -66,6 +66,10 @@ pub struct Config {
     pub icon_tiles: bool,
     /// What those tiles are made of.
     pub icon_tile_style: IconTileStyle,
+    /// File Explorer's picture on the Dock.
+    pub explorer_icon: ExplorerIcon,
+    /// The Start button's picture on the Dock.
+    pub start_icon: StartIcon,
     /// The color of tinted tiles as `#rrggbb`; empty takes Windows' accent.
     pub icon_tint: String,
     /// Tiles the user chose from an app's menu, by Dock id: `"#rrggbb"`, or
@@ -530,6 +534,8 @@ impl Default for Config {
             icon_size: 48,
             icon_tiles: false,
             icon_tile_style: IconTileStyle::Light,
+            explorer_icon: ExplorerIcon::Native,
+            start_icon: StartIcon::Tile,
             icon_tint: String::new(),
             icon_tile_colors: std::collections::BTreeMap::new(),
             icon_tile_scale: DEFAULT_ICON_TILE_SCALE,

@@ -11,6 +11,8 @@ import {
   type DockAutoHideSpeed,
   type DockHidingMode,
   type IconStyle,
+  type ExplorerIcon,
+  type StartIcon,
   type GenieSpeed,
   type MascotCharacter,
   type IslandStyle, type IslandPosition, type PlayerStyle,
@@ -52,7 +54,7 @@ import {
 } from "./config";
 import { Card, FeatureTile, FeatureTiles, Row, Segmented, Select, Slider, SubRow, Toggle, VisualChoices } from "./controls";
 import {
-  AccessoriesTilePreview, DisplaysTilePreview, DockClockPreview, DockDensityPreview, DockItemPreview, DockPreview, dockWidgets, HidingPreview, HoverPreview,
+  AccessoriesTilePreview, DisplaysTilePreview, DockClockPreview, DockDensityPreview, DockIconsPreview, DockItemPreview, DockPreview, dockWidgets, HidingPreview, HoverPreview,
   IslandPreview, MascotPreview, MenuIconPreview, MonitorTilePreview, MusicTilePreview, MusicVisualizerPreview, NotificationsTilePreview, PlayerStylePreview, SettingIcon,
   SpeedPreview, ThemePreview, UsageGaugePreview, UsageTilePreview, IconStylePreview, TintSwatches,
 } from "./visuals";
@@ -744,6 +746,24 @@ export function App() {
                     </button>
                   ) : null}
                 </SubRow>
+                <VisualChoices<ExplorerIcon>
+                  label={t.explorerIcon}
+                  value={config.explorerIcon ?? "native"}
+                  options={[
+                    { value: "native", label: t.explorerIconNative, preview: <DockIconsPreview start={config.startIcon ?? "tile"} explorer="native" /> },
+                    { value: "finder", label: t.explorerIconFinder, preview: <DockIconsPreview start={config.startIcon ?? "tile"} explorer="finder" /> },
+                  ]}
+                  onChange={(explorerIcon) => update({ explorerIcon })}
+                />
+                <VisualChoices<StartIcon>
+                  label={t.startIcon}
+                  value={config.startIcon ?? "tile"}
+                  options={[
+                    { value: "tile", label: t.startIconTile, preview: <DockIconsPreview start="tile" explorer={config.explorerIcon ?? "native"} /> },
+                    { value: "logo", label: t.startIconLogo, preview: <DockIconsPreview start="logo" explorer={config.explorerIcon ?? "native"} /> },
+                  ]}
+                  onChange={(startIcon) => update({ startIcon })}
+                />
                 <Row icon={<SettingIcon name="magnification" />} label={t.magnification} hint={t.magnificationHint}>
                   <Toggle
                     label={t.magnification}

@@ -10,6 +10,10 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Settings → Dock can show File Explorer with macOS's Finder icon, and Start
+  as the Windows logo alone, in light greys and with no tile. Windows' own
+  pictures stay the default.
+
 - The dock starts much sooner after signing in to Windows. Checking that
   pinned Store apps are still installed asked the Windows shell, which can
   take seconds per app while it starts; it now asks Windows' package list,
@@ -21,6 +25,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   FAQ remains available from the Apps launchpad.
 
 ### Español
+
+- En Ajustes → Dock se puede mostrar el Explorador de archivos con el icono
+  del Finder de macOS, e Inicio como el logo de Windows solo, en grises
+  claros y sin fondo. Por defecto siguen los iconos de Windows.
 
 - El dock aparece mucho antes al iniciar sesión en Windows. Comprobar que
   las apps de la Store fijadas siguen instaladas preguntaba al shell de

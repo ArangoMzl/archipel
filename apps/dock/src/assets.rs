@@ -19,6 +19,7 @@ use std::{
 use anyhow::Result;
 use muelle_shell::{
     icon_cache::{AppVisual, IconCache},
+    icons::IconImage,
     power,
 };
 use windows::Win32::{
@@ -49,6 +50,8 @@ pub struct Visuals {
     ready: HashMap<Request, Option<AppVisual>>,
     pending: HashSet<Request>,
     avatars: HashMap<String, Rc<muelle_shell::icons::IconImage>>,
+    /// Pictures drawn in place of an app's own (Finder for File Explorer).
+    replaced: HashMap<String, &'static IconImage>,
     generations: HashMap<String, u64>,
     generation: u64,
     window: Arc<AtomicIsize>,
@@ -175,6 +178,7 @@ impl Visuals {
             ready: HashMap::new(),
             pending: HashSet::new(),
             avatars: HashMap::new(),
+            replaced: HashMap::new(),
             generations: HashMap::new(),
             generation: 0,
             window,
@@ -221,6 +225,12 @@ impl Visuals {
     pub fn collect(&mut self) -> Vec<String> {
         let mut changed = Vec::new();
         for mut loaded in self.results.try_iter() {
+            if let Some(icon) = self.replaced.get(&loaded.request.id)
+                && let Some(visual) = loaded.visual.as_mut()
+            {
+                visual.icon = (*icon).clone();
+                visual.unbadged = None;
+            }
             self.pending.remove(&loaded.request);
             if loaded.request.generation
                 != self
@@ -280,6 +290,56 @@ impl Visuals {
     pub fn avatar(&self, id: &str) -> Option<Rc<muelle_shell::icons::IconImage>> {
         self.avatars.get(id).cloned()
     }
+
+    /// Draws `icon` for `id` in place of its own, or its own again with
+    /// None; its name stays the app's. Loaded again only when it changes.
+    pub fn replace_icon(&mut self, id: &str, icon: Option<&'static IconImage>) {
+        let current = self.replaced.get(id).copied();
+        if current.map(std::ptr::from_ref) == icon.map(std::ptr::from_ref) {
+            return;
+        }
+        match icon {
+            Some(icon) => self.replaced.insert(id.to_owned(), icon),
+            None => self.replaced.remove(id),
+        };
+        self.invalidate(id);
+    }
+}
+
+/// macOS's Finder, for File Explorer: 256 pixels, the largest the Dock draws
+/// an icon at. Decoded once, from the program itself.
+pub fn finder_icon() -> Option<&'static IconImage> {
+    static FINDER: std::sync::OnceLock<Option<IconImage>> = std::sync::OnceLock::new();
+    FINDER
+        .get_or_init(|| decode_png(include_bytes!("../../../assets/icons/finder.png")))
+        .as_ref()
+}
+
+/// An 8-bit RGBA PNG as the Dock's premultiplied BGRA.
+pub fn decode_png(bytes: &[u8]) -> Option<IconImage> {
+    let mut reader = png::Decoder::new(std::io::Cursor::new(bytes))
+        .read_info()
+        .ok()?;
+    let mut rgba = vec![0; reader.output_buffer_size()?];
+    let output = reader.next_frame(&mut rgba).ok()?;
+    if output.color_type != png::ColorType::Rgba || output.bit_depth != png::BitDepth::Eight {
+        return None;
+    }
+    let mut bgra = Vec::with_capacity(output.buffer_size());
+    for pixel in rgba[..output.buffer_size()].as_chunks::<4>().0 {
+        let alpha = u16::from(pixel[3]);
+        bgra.extend_from_slice(&[
+            (u16::from(pixel[2]) * alpha / 255) as u8,
+            (u16::from(pixel[1]) * alpha / 255) as u8,
+            (u16::from(pixel[0]) * alpha / 255) as u8,
+            pixel[3],
+        ]);
+    }
+    Some(IconImage {
+        width: output.width,
+        height: output.height,
+        bgra,
+    })
 }
 
 impl Drop for Visuals {
@@ -624,6 +684,59 @@ mod tests {
         assert_eq!(name_of(&mut visuals, "broken").as_deref(), Some("broken"));
         assert_eq!(name_of(&mut visuals, "same").as_deref(), Some("same"));
         assert!(visuals.pending.is_empty());
+        Ok(())
+    }
+
+    #[test]
+    fn finder_is_decoded_once_at_the_size_icons_are_loaded() -> Result<()> {
+        let finder = finder_icon().ok_or_else(|| anyhow::anyhow!("Finder does not decode"))?;
+        assert_eq!((finder.width, finder.height), (ICON_SIZE, ICON_SIZE));
+        assert_eq!(finder.bgra.len(), (ICON_SIZE * ICON_SIZE * 4) as usize);
+        // Transparent corners, opaque face: the PNG's alpha is kept.
+        assert_eq!(finder.bgra[3], 0);
+        let middle = ((ICON_SIZE / 2 * ICON_SIZE + ICON_SIZE / 2) * 4 + 3) as usize;
+        assert_eq!(finder.bgra[middle], 255);
+        assert!(finder_icon().is_some_and(|again| std::ptr::eq(finder, again)));
+        Ok(())
+    }
+
+    #[test]
+    fn a_replaced_icon_keeps_the_app_name_and_comes_back_when_undone() -> Result<()> {
+        static OTHER: std::sync::LazyLock<muelle_shell::icons::IconImage> =
+            std::sync::LazyLock::new(|| muelle_shell::icons::IconImage {
+                width: 1,
+                height: 1,
+                bgra: vec![255, 0, 0, 255],
+            });
+        let mut visuals = Visuals::start(HWND::default(), 0, |_, _| None, |id, _| Some(named(id)))?;
+        let load = |visuals: &mut Visuals| -> Option<(String, Vec<u8>)> {
+            let deadline = Instant::now() + Duration::from_secs(2);
+            loop {
+                visuals.get("explorer", "");
+                visuals.collect();
+                if visuals.pending.is_empty() || Instant::now() > deadline {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(1));
+            }
+            visuals
+                .peek("explorer", "")
+                .map(|visual| (visual.name.clone(), visual.icon.bgra.clone()))
+        };
+        let own = load(&mut visuals);
+        assert_eq!(
+            own.as_ref().map(|(name, _)| name.as_str()),
+            Some("explorer")
+        );
+        visuals.replace_icon("explorer", Some(&OTHER));
+        // Choosing it again loads nothing more.
+        visuals.replace_icon("explorer", Some(&OTHER));
+        assert_eq!(
+            load(&mut visuals),
+            Some(("explorer".to_owned(), OTHER.bgra.clone()))
+        );
+        visuals.replace_icon("explorer", None);
+        assert_eq!(load(&mut visuals), own);
         Ok(())
     }
 

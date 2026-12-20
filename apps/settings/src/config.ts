@@ -46,6 +46,10 @@ export type DockHidingMode = "visible" | "automatic" | "intelligent";
 export type IconTileStyle = "light" | "dark" | "tinted";
 /** Icons as they are, or on tiles (`iconTiles`), on the Dock and Launchpad. */
 export type IconStyle = "original" | IconTileStyle;
+/** File Explorer on the Dock: Windows' icon or macOS's Finder. */
+export type ExplorerIcon = "native" | "finder";
+/** Start on the Dock: the logo on a blue tile, or the logo alone. */
+export type StartIcon = "tile" | "logo";
 /** `auto` follows Windows' light or dark mode. */
 export type Appearance =
   | "auto"
@@ -157,6 +161,8 @@ export interface Config {
   /** Every app, folder and the Trash on the same rounded tile (#195). */
   iconTiles?: boolean;
   iconTileStyle?: IconTileStyle;
+  explorerIcon?: ExplorerIcon;
+  startIcon?: StartIcon;
   /** `#rrggbb` for tinted tiles; empty follows Windows' accent. */
   iconTint?: string;
   /** Tiles chosen by hand from an icon's menu: `#rrggbb`, or `none` to keep
