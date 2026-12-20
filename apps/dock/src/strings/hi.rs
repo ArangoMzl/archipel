@@ -81,6 +81,7 @@ pub(super) const TEXT: Strings = Strings {
     sound_output: "आउटपुट",
     sound_input: "इनपुट",
     sound_settings: "ध्वनि सेटिंग्स…",
+    volume_mixer: "वॉल्यूम मिक्सर…",
     power_mode: "पावर मोड",
     power_modes: ["सर्वश्रेष्ठ पावर दक्षता", "संतुलित", "सर्वश्रेष्ठ प्रदर्शन"],
     battery_saver: "बैटरी सेविंग",

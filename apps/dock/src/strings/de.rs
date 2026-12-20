@@ -28,6 +28,7 @@ pub(super) const TEXT: Strings = Strings {
     sound_output: "Ausgabe",
     sound_input: "Eingabe",
     sound_settings: "Soundeinstellungen…",
+    volume_mixer: "Lautstärkemixer…",
     power_mode: "Energiemodus",
     power_modes: ["Beste Energieeffizienz", "Ausbalanciert", "Beste Leistung"],
     battery_saver: "Energiesparmodus",

@@ -17,8 +17,10 @@ use crate::{
     strings,
 };
 
-/// The menus' commands: Windows' settings page, then one per choice.
+/// The menus' commands: Windows' settings page, its volume mixer, then one
+/// per choice.
 const SETTINGS: u32 = 1;
+const MIXER: u32 = 2;
 const OUTPUT: u32 = 100;
 const INPUT: u32 = 200;
 const MODE: u32 = 300;
@@ -70,6 +72,7 @@ pub(super) fn show(gfx: &Gfx, anchor: POINT, look: crate::appearance::Look, kind
     };
     match command {
         SETTINGS => open(kind),
+        MIXER => open_page("ms-settings:apps-volume"),
         SAVER => {
             let Some(saver) = power_mode::saver() else {
                 return;
@@ -104,10 +107,13 @@ pub(super) fn show(gfx: &Gfx, anchor: POINT, look: crate::appearance::Look, kind
 
 /// Windows' own page for what the menu offers.
 fn open(kind: StatusMenu) {
-    let page = match kind {
+    open_page(match kind {
         StatusMenu::Sound => "ms-settings:sound",
         StatusMenu::Power => "ms-settings:powersleep",
-    };
+    });
+}
+
+fn open_page(page: &str) {
     if let Err(error) = shell_work::dispatch(ShellAction::Open { id: page.into() }) {
         eprintln!("muelle: operación no iniciada: {error:#}");
     }
@@ -138,6 +144,8 @@ fn sound_items(outputs: &[Device], inputs: &[Device]) -> Vec<MenuItem> {
         }
         items.push(MenuItem::Separator);
     }
+    // As on the taskbar's speaker: each app's volume, then the settings.
+    items.push(MenuItem::action(MIXER, text.volume_mixer));
     items.push(MenuItem::action(SETTINGS, text.sound_settings));
     items
 }
@@ -210,12 +218,13 @@ mod tests {
                 (None, false),
                 (Some(INPUT), true),
                 (None, false),
+                (Some(MIXER), false),
                 (Some(SETTINGS), false),
             ]
         );
         assert!(matches!(&items[2], MenuItem::Action { label, .. } if label == "R&&B Headphones"));
         // Without microphones, no "Input" list.
-        assert_eq!(sound_items(&outputs, &[]).len(), 5);
+        assert_eq!(sound_items(&outputs, &[]).len(), 6);
     }
 
     #[test]

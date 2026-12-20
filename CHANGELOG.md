@@ -27,6 +27,13 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Start opened from the dock rests just above the dock, as with the Windows
   key, instead of above the magnified icon at the top of the screen (#293).
 
+- With intelligent hiding, clicking the desktop no longer brings a Dock out
+  over a maximized window on its display. With nothing in front, each Dock
+  stays hidden while a window on screen reaches into it (#295).
+
+- The menu bar speaker's right-click menu opens Windows' volume mixer, next
+  to its sound devices and settings (#296).
+
 ### Español
 
 - El turco ya está disponible en Ajustes, el Dock, la barra superior, la
@@ -46,6 +53,14 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - Inicio abierto desde el Dock queda justo encima del Dock, como con la
   tecla Windows, y no sobre el icono ampliado pegado al borde superior (#293).
+
+- Con la ocultación inteligente, hacer clic en el escritorio ya no saca un
+  Dock encima de una ventana maximizada de su pantalla. Sin nada delante,
+  cada Dock sigue oculto mientras una ventana en pantalla lo alcance (#295).
+
+- El menú del clic derecho en el altavoz de la barra superior abre el
+  mezclador de volumen de Windows, junto a sus dispositivos y su
+  configuración (#296).
 
 ## [0.1.46]
 

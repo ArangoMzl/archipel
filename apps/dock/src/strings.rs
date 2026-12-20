@@ -106,6 +106,8 @@ pub struct Strings {
     pub sound_output: &'static str,
     pub sound_input: &'static str,
     pub sound_settings: &'static str,
+    /// Windows' volume mixer, where each app's volume is set.
+    pub volume_mixer: &'static str,
     /// The battery's menu: Windows' power modes, in `PowerMode::ALL` order.
     pub power_mode: &'static str,
     pub power_modes: [&'static str; 3],
