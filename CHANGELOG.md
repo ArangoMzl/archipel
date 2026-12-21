@@ -10,20 +10,20 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- File Explorer no longer keeps bouncing for several seconds after its window
-  opens. Taskbar import now skips `shell:AppsFolder\Microsoft.Windows.Explorer`
-  (existing pins migrate to the built-in `explorer.exe` pin), and launch
-  bounces for already-running processes stop at the current hop once their
-  window appears.
+- Apps launched from the Dock or a jump list now receive their real on-disk
+  executable path casing instead of Muelle's lowercased internal ID. Apps that
+  hash their executable path case-sensitively (such as Telegram Desktop and
+  AyuGram) now match their running single-instance socket and `AppUserModelID`
+  instead of failing to start (#300).
 
 ### Español
 
-- El Explorador de archivos ya no sigue rebotando varios segundos después de
-  abrir su ventana. La importación de la barra de tareas ya no añade
-  `shell:AppsFolder\Microsoft.Windows.Explorer` (los anclajes existentes migran
-  al anclaje integrado de `explorer.exe`), y los rebotes al abrir procesos que
-  ya estaban en ejecución terminan en el salto actual en cuanto aparece su
-  ventana.
+- Las aplicaciones abiertas desde el Dock o una jump list ahora reciben la
+  ruta de su ejecutable con las mayúsculas y minúsculas reales del disco en
+  lugar del ID interno en minúsculas de Muelle. Las aplicaciones que calculan
+  el hash de su ruta distinguiendo mayúsculas (como Telegram Desktop y AyuGram)
+  ahora coinciden con su socket de instancia única y su `AppUserModelID` en
+  lugar de fallar al abrirse (#300).
 
 ## [0.1.47]
 

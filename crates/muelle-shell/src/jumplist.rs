@@ -774,10 +774,11 @@ fn open_item(id_list: &[u8], program: Option<&str>) -> windows::core::Result<()>
     let program = profile
         .as_ref()
         .map(|profile| profile.executable.as_str())
-        .or_else(|| program.filter(|program| tracker::is_program(program)));
-    let (file_name, parameters) = match (program, file) {
+        .or_else(|| program.filter(|program| tracker::is_program(program)))
+        .map(crate::launcher::canonical_program_path);
+    let (file_name, parameters) = match (&program, file) {
         (Some(program), Some(file)) => (
-            Some(HSTRING::from(program)),
+            Some(HSTRING::from(program.as_ref())),
             Some(HSTRING::from(profile.as_ref().map_or_else(
                 || crate::command_line::quote(&file),
                 |profile| {
@@ -799,7 +800,7 @@ fn open_item(id_list: &[u8], program: Option<&str>) -> windows::core::Result<()>
         ..Default::default()
     };
     // The program opening the item starts in its own folder, not in Muelle's.
-    let directory = program.and_then(crate::launcher::start_folder);
+    let directory = program.as_deref().and_then(crate::launcher::start_folder);
     if let (Some(file_name), Some(parameters)) = (&file_name, &parameters) {
         request.lpFile = PCWSTR(file_name.as_ptr());
         request.lpParameters = PCWSTR(parameters.as_ptr());
