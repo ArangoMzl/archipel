@@ -6,6 +6,25 @@ copies the section of the version being published into the GitHub release.
 Cada versión lista sus cambios en inglés y en español. El flujo de publicación
 copia la sección de la versión que se publica a la release de GitHub.
 
+## [Unreleased]
+
+### English
+
+- Apps launched from the Dock or a jump list now receive their real on-disk
+  executable path casing instead of Muelle's lowercased internal ID. Apps that
+  hash their executable path case-sensitively (such as Telegram Desktop and
+  AyuGram) now match their running single-instance socket and `AppUserModelID`
+  instead of failing to start (#300).
+
+### Español
+
+- Las aplicaciones abiertas desde el Dock o una jump list ahora reciben la
+  ruta de su ejecutable con las mayúsculas y minúsculas reales del disco en
+  lugar del ID interno en minúsculas de Muelle. Las aplicaciones que calculan
+  el hash de su ruta distinguiendo mayúsculas (como Telegram Desktop y AyuGram)
+  ahora coinciden con su socket de instancia única y su `AppUserModelID` en
+  lugar de fallar al abrirse (#300).
+
 ## [0.1.47]
 
 ### English
