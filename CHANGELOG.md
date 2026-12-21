@@ -10,20 +10,28 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- Apps launched from the Dock or a jump list now receive their real on-disk
-  executable path casing instead of Muelle's lowercased internal ID. Apps that
-  hash their executable path case-sensitively (such as Telegram Desktop and
-  AyuGram) now match their running single-instance socket and `AppUserModelID`
-  instead of failing to start (#300).
+- Telegram Desktop and AyuGram open from the Dock again. Muelle started apps
+  with their path in lowercase, and apps that tell their running copy by its
+  exact path, as Telegram does, took it for another one and failed to start.
+  Apps now start with their path as it is on disk (#300, #302).
+
+- File Explorer pinned on the Windows taskbar no longer adds a second
+  Explorer icon to the Dock that keeps bouncing for ten seconds; an existing
+  one turns into the Dock's own Explorer. Explorer also stops bouncing as soon
+  as its window opens (#301).
 
 ### Español
 
-- Las aplicaciones abiertas desde el Dock o una jump list ahora reciben la
-  ruta de su ejecutable con las mayúsculas y minúsculas reales del disco en
-  lugar del ID interno en minúsculas de Muelle. Las aplicaciones que calculan
-  el hash de su ruta distinguiendo mayúsculas (como Telegram Desktop y AyuGram)
-  ahora coinciden con su socket de instancia única y su `AppUserModelID` en
-  lugar de fallar al abrirse (#300).
+- Telegram Desktop y AyuGram vuelven a abrirse desde el Dock. Muelle abría
+  las apps con su ruta en minúsculas, y las apps que reconocen su copia
+  abierta por la ruta exacta, como Telegram, la tomaban por otra y no
+  llegaban a abrirse. Ahora se abren con la ruta tal como está en el disco
+  (#300, #302).
+
+- El Explorador de archivos anclado en la barra de Windows ya no añade al
+  Dock un segundo icono del Explorador que rebota diez segundos; el que ya
+  estaba pasa a ser el Explorador propio del Dock. El Explorador también deja
+  de rebotar en cuanto se abre su ventana (#301).
 
 ## [0.1.47]
 

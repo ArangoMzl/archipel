@@ -4,6 +4,7 @@ mod panels;
 pub use panels::{Origin, Side, StartAnchor, follow_panel};
 
 use std::{
+    borrow::Cow,
     sync::{
         Mutex, OnceLock,
         atomic::{AtomicBool, AtomicI64, AtomicIsize, AtomicU64, Ordering},
@@ -193,12 +194,11 @@ fn shell_execute_from(
 /// Desktop's single-instance socket and AppUserModelID, issue #300) treat a
 /// lowercased launch as a separate instance.
 #[must_use]
-pub(crate) fn canonical_program_path(program: &str) -> std::borrow::Cow<'_, str> {
+pub(crate) fn canonical_program_path(program: &str) -> Cow<'_, str> {
     if !crate::tracker::is_program(program) {
-        return std::borrow::Cow::Borrowed(program);
+        return Cow::Borrowed(program);
     }
-    resolve_disk_casing(program)
-        .map_or(std::borrow::Cow::Borrowed(program), std::borrow::Cow::Owned)
+    resolve_disk_casing(program).map_or(Cow::Borrowed(program), Cow::Owned)
 }
 
 fn resolve_disk_casing(path: &str) -> Option<String> {

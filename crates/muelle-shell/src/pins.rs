@@ -36,6 +36,8 @@ use windows::{
 };
 
 const TASKBAND: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband");
+/// File Explorer's identity, which its shortcuts and jump list carry but its
+/// windows do not: the dock tracks it as `explorer.exe`.
 pub const EXPLORER_APP_ID: &str = "Microsoft.Windows.Explorer";
 
 use crate::{

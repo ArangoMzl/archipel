@@ -394,24 +394,15 @@ impl App {
         if !changed {
             return;
         }
-        if let Err(error) = muelle_config::update(&muelle_config::default_path(), |saved| {
-            let mut saved = saved.unwrap_or_else(|| self.config.clone());
-            saved.pinned = self.roster.pinned().to_vec();
-            saved.groups = self
-                .roster
-                .groups()
-                .iter()
-                .map(|group| DockGroup {
-                    id: group.id.clone(),
-                    apps: group.apps.clone(),
-                })
-                .collect();
-            saved.recent = self.roster.recent().to_vec();
-            if enable_pin_explorer {
+        save_settings(&self.roster, &self.config);
+        // Settings owns this preference: only it changes on disk.
+        if enable_pin_explorer
+            && let Err(error) = muelle_config::update(&muelle_config::default_path(), |saved| {
+                let mut saved = saved.unwrap_or_else(|| self.config.clone());
                 saved.pin_explorer = true;
-            }
-            Ok(saved)
-        }) {
+                Ok(saved)
+            })
+        {
             eprintln!("muelle: {error}");
         }
     }
