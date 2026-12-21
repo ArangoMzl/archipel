@@ -6,6 +6,25 @@ copies the section of the version being published into the GitHub release.
 Cada versión lista sus cambios en inglés y en español. El flujo de publicación
 copia la sección de la versión que se publica a la release de GitHub.
 
+## [Unreleased]
+
+### English
+
+- File Explorer no longer keeps bouncing for several seconds after its window
+  opens. Taskbar import now skips `shell:AppsFolder\Microsoft.Windows.Explorer`
+  (existing pins migrate to the built-in `explorer.exe` pin), and launch
+  bounces for already-running processes stop at the current hop once their
+  window appears.
+
+### Español
+
+- El Explorador de archivos ya no sigue rebotando varios segundos después de
+  abrir su ventana. La importación de la barra de tareas ya no añade
+  `shell:AppsFolder\Microsoft.Windows.Explorer` (los anclajes existentes migran
+  al anclaje integrado de `explorer.exe`), y los rebotes al abrir procesos que
+  ya estaban en ejecución terminan en el salto actual en cuanto aparece su
+  ventana.
+
 ## [0.1.47]
 
 ### English
