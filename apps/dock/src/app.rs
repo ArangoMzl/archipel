@@ -432,7 +432,7 @@ impl BinQueryGate {
 
 static BIN_QUERY: BinQueryGate = BinQueryGate::new();
 
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, PartialEq)]
 struct Entry {
     kind: ItemKind,
     id: Option<String>,
@@ -443,7 +443,7 @@ struct Entry {
     members: Vec<String>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 enum Role {
     App,
     /// Pinned apps gathered in one icon; a click unfolds them.
@@ -675,7 +675,7 @@ struct Bounce {
 }
 
 /// State that determines the scene; recomposition is unnecessary if it is unchanged.
-#[derive(Debug, PartialEq)]
+#[derive(PartialEq)]
 struct StageKey {
     edge_gap: u32,
     window_gap: u32,
@@ -1035,13 +1035,13 @@ mod stage_key_tests {
 
     #[test]
     fn icon_choices_are_part_of_the_dock_scene_key() {
-        assert_ne!(
-            key(ExplorerIcon::Native, StartIcon::Logo),
-            key(ExplorerIcon::Finder, StartIcon::Logo)
+        assert!(
+            key(ExplorerIcon::Native, StartIcon::Logo)
+                != key(ExplorerIcon::Finder, StartIcon::Logo)
         );
-        assert_ne!(
-            key(ExplorerIcon::Native, StartIcon::Logo),
-            key(ExplorerIcon::Native, StartIcon::Tile)
+        assert!(
+            key(ExplorerIcon::Native, StartIcon::Logo)
+                != key(ExplorerIcon::Native, StartIcon::Tile)
         );
     }
 }
