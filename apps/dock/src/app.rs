@@ -55,7 +55,7 @@ use std::{
 };
 
 use anyhow::Result;
-use muelle_config::{Config, DockDensity};
+use muelle_config::{Config, DockDensity, ExplorerIcon, StartIcon};
 use muelle_core::{
     attention::Attention,
     frame::{DockEdge, Frame as DockFrame},
@@ -432,7 +432,7 @@ impl BinQueryGate {
 
 static BIN_QUERY: BinQueryGate = BinQueryGate::new();
 
-#[derive(Clone, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 struct Entry {
     kind: ItemKind,
     id: Option<String>,
@@ -443,7 +443,7 @@ struct Entry {
     members: Vec<String>,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Role {
     App,
     /// Pinned apps gathered in one icon; a click unfolds them.
@@ -675,7 +675,7 @@ struct Bounce {
 }
 
 /// State that determines the scene; recomposition is unnecessary if it is unchanged.
-#[derive(PartialEq)]
+#[derive(Debug, PartialEq)]
 struct StageKey {
     edge_gap: u32,
     window_gap: u32,
@@ -703,6 +703,8 @@ struct StageKey {
     weather_compact: bool,
     /// Every icon on a tile, with the colors chosen by hand (#195).
     tiles: Option<IconTiles>,
+    explorer_icon: ExplorerIcon,
+    start_icon: StartIcon,
     entries: Vec<Entry>,
 }
 
@@ -1000,6 +1002,48 @@ pub(crate) struct App {
     /// 0 = resting, 1 = full magnification.
     amount: Spring,
     last_frame: Instant,
+}
+
+#[cfg(test)]
+mod stage_key_tests {
+    use super::*;
+
+    fn key(explorer_icon: ExplorerIcon, start_icon: StartIcon) -> StageKey {
+        StageKey {
+            edge_gap: 8,
+            window_gap: 8,
+            screen: RECT::default(),
+            edge: DockEdge::Bottom,
+            top_inset: 0,
+            scale: 1.0,
+            look: crate::appearance::resolve(muelle_config::Appearance::Dark, false, false),
+            bin_full: false,
+            auto_hide: false,
+            smart_hide: false,
+            icon_size: 48,
+            density: DockDensity::Normal,
+            max_scale: 1.0,
+            indicators: true,
+            widgets: Vec::new(),
+            weather_compact: false,
+            tiles: None,
+            explorer_icon,
+            start_icon,
+            entries: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn icon_choices_are_part_of_the_dock_scene_key() {
+        assert_ne!(
+            key(ExplorerIcon::Native, StartIcon::Logo),
+            key(ExplorerIcon::Finder, StartIcon::Logo)
+        );
+        assert_ne!(
+            key(ExplorerIcon::Native, StartIcon::Logo),
+            key(ExplorerIcon::Native, StartIcon::Tile)
+        );
+    }
 }
 
 thread_local! {
