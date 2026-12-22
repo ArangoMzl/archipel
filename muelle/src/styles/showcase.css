@@ -3,27 +3,14 @@
 
 :root {
   --mac-accent: #0a84ff;
-  --mac-window: rgb(255 255 255 / 0.86);
-  --mac-sidebar: rgb(240 238 232 / 0.75);
-  --mac-card: rgb(255 255 255 / 0.9);
-  --mac-hairline: rgb(0 0 0 / 0.09);
-  --mac-track: rgb(0 0 0 / 0.14);
-  --mac-segment: #ffffff;
-  --glass: rgb(255 255 255 / 0.28);
-  --glass-edge: rgb(255 255 255 / 0.55);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --mac-window: rgb(32 34 36 / 0.92);
-    --mac-sidebar: rgb(44 46 48 / 0.7);
-    --mac-card: rgb(255 255 255 / 0.05);
-    --mac-hairline: rgb(255 255 255 / 0.08);
-    --mac-track: rgb(255 255 255 / 0.2);
-    --mac-segment: rgb(255 255 255 / 0.2);
-    --glass: rgb(40 40 44 / 0.4);
-    --glass-edge: rgb(255 255 255 / 0.18);
-  }
+  --mac-window: rgb(32 34 36 / 0.92);
+  --mac-sidebar: rgb(44 46 48 / 0.7);
+  --mac-card: rgb(255 255 255 / 0.05);
+  --mac-hairline: rgb(255 255 255 / 0.08);
+  --mac-track: rgb(255 255 255 / 0.2);
+  --mac-segment: rgb(255 255 255 / 0.2);
+  --glass: rgb(40 40 44 / 0.4);
+  --glass-edge: rgb(255 255 255 / 0.18);
 }
 
 /* ---------------------------------------------------------------- Intro */
