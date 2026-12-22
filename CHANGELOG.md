@@ -19,6 +19,28 @@ copia la sección de la versión que se publica a la release de GitHub.
 - On the website, the row of mascots to pick from plays the same act, one
   after another, drawn from the Dock's own art and timeline.
 
+- Going back to a virtual desktop no longer replays the Genie effect for the
+  windows that were already minimized there. Thanks to @daniloofrs (#311).
+
+- Desktop icons stay on their own display when Muelle starts, quits or
+  changes the space it reserves. With two displays, Windows moved the icons
+  that no longer fit to the other display; Muelle now notes where they were
+  and puts those back on their own display, in the nearest free spot (#292).
+
+- The media island no longer shows a song from your music library at every
+  start as if it were playing. With "Always show media island" on, it now
+  reads "Not playing" until you play something, and after a restart it only
+  brings back a song you actually played, paused where you left it (#307).
+
+- The genie no longer loads its helper into games. Anti-cheats such as
+  VALORANT's unload it, and the game then crashed as it closed. Programs
+  installed by a game launcher (Steam, Epic, Riot, Xbox, EA, Ubisoft, GOG,
+  Rockstar) are left out; their minimizes still animate (#306).
+
+- Windows panels opened from the menu bar, such as Quick Settings, now fit
+  on a display with a different scale from the main one, instead of
+  reaching past its bottom and right edges (#308).
+
 ### Español
 
 - La mascota tiene una acción nueva en el Dock: se pone unas gafas de sol
@@ -30,6 +52,30 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 - En la web, la fila de mascotas para elegir hace la misma acción, una tras
   otra, con el mismo dibujo y la misma animación que el Dock.
+
+- Al volver a un escritorio virtual, las ventanas que ya estaban minimizadas
+  en él no repiten el efecto Genie. Gracias a @daniloofrs (#311).
+
+- Los iconos del escritorio se quedan en su pantalla cuando Muelle se abre,
+  se cierra o cambia el espacio que reserva. Con dos pantallas, Windows
+  pasaba a la otra los iconos que ya no cabían; ahora Muelle anota dónde
+  estaban y los devuelve a su pantalla, en el hueco libre más cercano (#292).
+
+- La isla multimedia ya no muestra al arrancar una canción de tu biblioteca
+  como si estuviera sonando. Con «Mostrar siempre el reproductor» activado,
+  ahora dice «Sin reproducción» hasta que pongas algo, y tras reiniciar solo
+  recupera una canción que de verdad escuchaste, en pausa donde la dejaste
+  (#307).
+
+- El efecto genio ya no carga su ayudante en los juegos. Los antitrampas,
+  como el de VALORANT, lo descargan, y el juego fallaba al cerrarse. Se
+  excluyen los programas instalados por una tienda de juegos (Steam, Epic,
+  Riot, Xbox, EA, Ubisoft, GOG, Rockstar); al minimizarlos se siguen
+  animando (#306).
+
+- Los paneles de Windows que se abren desde la barra superior, como
+  Configuración rápida, ahora caben en una pantalla con otra escala que la
+  principal, en lugar de salirse por abajo y por la derecha (#308).
 
 ## [0.1.48]
 

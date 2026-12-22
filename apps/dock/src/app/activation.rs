@@ -137,10 +137,11 @@ fn fit_slot(rect: Rect, aspect: f32) -> RECT {
     }
 }
 
-/// Picks the display that should host a Genie flight for a window rectangle.
-/// Prefers the window's own display so cross-monitor minimizes and restores
-/// animate on the monitor where the window actually lives instead of failing
-/// an intersection test against another monitor's Dock.
+/// The windows a sync should fold into the Dock: minimized now, not already
+/// minimized or flying, and on screen at the previous sync. A window that
+/// comes back already minimized, as one does on returning to its virtual
+/// desktop (Windows cloaks it while another desktop is shown, so it leaves the
+/// tracked list), was never seen minimizing and must not replay the Genie.
 fn newly_minimized_for_genie(
     minimized_after: &[isize],
     minimized_before: &[isize],
@@ -153,6 +154,10 @@ fn newly_minimized_for_genie(
         .collect()
 }
 
+/// Picks the display that should host a Genie flight for a window rectangle.
+/// Prefers the window's own display so cross-monitor minimizes and restores
+/// animate on the monitor where the window actually lives instead of failing
+/// an intersection test against another monitor's Dock.
 fn resolve_flight_screen(
     window_monitor: Option<RECT>,
     rect_monitor: Option<RECT>,
@@ -1571,8 +1576,10 @@ mod multi_monitor_genie_tests {
         // Window 30 was not visible before (e.g. uncloaked from another virtual
         // desktop already minimized) -> do not replay genie.
         // Window 10 was already minimized before -> do not replay genie.
+        // Window 50 is still flying in from its minimize start: it reported as
+        // visible at the last sync but is already in the minimized list.
         assert_eq!(
-            newly_minimized_for_genie(&[10, 20, 30], &[10], &[20, 40]),
+            newly_minimized_for_genie(&[10, 20, 30, 50], &[10, 50], &[20, 40, 50]),
             vec![20]
         );
     }
