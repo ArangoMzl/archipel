@@ -24,6 +24,10 @@ copia la sección de la versión que se publica a la release de GitHub.
   Start aligned to the left, Muelle centred Windows Search on the display;
   it now opens where Windows puts it, next to Start.
 
+- The menu bar no longer stays a flat dark colour after signing in. When the
+  lock screen still covered the desktop as Muelle started, the bar's glass
+  sampled nothing; it is sampled again once the desktop shows.
+
 ### Español
 
 - Telegram Desktop y AyuGram vuelven a abrirse desde el Dock. Muelle abría
@@ -40,6 +44,11 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Escribir en Inicio ya no desplaza el panel de búsqueda muy a la derecha.
   Con Inicio alineado a la izquierda, Muelle centraba la Búsqueda de Windows
   en la pantalla; ahora se abre donde la pone Windows, junto a Inicio.
+
+- La barra superior ya no se queda de un color oscuro plano al iniciar
+  sesión. Si la pantalla de bloqueo aún tapaba el escritorio cuando Muelle
+  arrancaba, el cristal de la barra no captaba el fondo; ahora vuelve a
+  captarlo en cuanto se ve el escritorio.
 
 ## [0.1.47]
 

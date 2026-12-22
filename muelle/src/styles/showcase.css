@@ -728,6 +728,7 @@
 /* ------------------------------------------------------------- Reversible */
 
 .flip {
+  width: 100%;
   max-width: 980px;
   margin: 56px auto 0;
 }
@@ -745,6 +746,7 @@
 
 .flip-desk {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 8;
   min-height: 260px;
   overflow: hidden;
@@ -1112,6 +1114,12 @@
 
   .flip-desk {
     aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .flip-dock {
+    max-width: calc(100% - 16px);
+    justify-content: center;
   }
 }
 
