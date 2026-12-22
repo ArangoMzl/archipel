@@ -10,11 +10,12 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
-- The mascot has a new act on the Dock: it puts on pixel sunglasses, which
-  drop onto its face and catch the light, and nods to a beat before taking
-  them off. The girl wears heart-shaped ones, and the capybara gets a yuzu on
-  its head and sways slowly with its eyes closed. Like the other acts, it
-  runs in the compositor and costs nothing between acts.
+- The mascot has a new act, on the Dock and on its visits to the menu bar:
+  it puts on pixel sunglasses, which drop onto its face and catch the light,
+  and nods to a beat before taking them off. The girl wears heart-shaped
+  ones, and the capybara gets a yuzu on its head and sways slowly with its
+  eyes closed. Like the other acts, it runs in the compositor and costs
+  nothing between acts.
 
 - On the website, the row of mascots to pick from plays the same act, one
   after another, drawn from the Dock's own art and timeline.
@@ -41,14 +42,18 @@ copia la sección de la versión que se publica a la release de GitHub.
   on a display with a different scale from the main one, instead of
   reaching past its bottom and right edges (#308).
 
+- In Settings, the Icon style previews now show the File Explorer and Start
+  icons you picked, as the Dock draws them: Finder cut to the tile and
+  dimmed on dark tiles, and the Windows logo on its own.
+
 ### Español
 
-- La mascota tiene una acción nueva en el Dock: se pone unas gafas de sol
-  pixeladas, que le caen sobre la cara y brillan, y mueve la cabeza al ritmo
-  antes de quitárselas. La chica lleva unas de corazón, y a la capibara le
-  cae un yuzu en la cabeza y se balancea despacio con los ojos cerrados.
-  Como las demás acciones, la anima el compositor y no gasta nada entre
-  acción y acción.
+- La mascota tiene una acción nueva, en el Dock y en sus visitas a la barra
+  superior: se pone unas gafas de sol pixeladas, que le caen sobre la cara y
+  brillan, y mueve la cabeza al ritmo antes de quitárselas. La chica lleva
+  unas de corazón, y a la capibara le cae un yuzu en la cabeza y se balancea
+  despacio con los ojos cerrados. Como las demás acciones, la anima el
+  compositor y no gasta nada entre acción y acción.
 
 - En la web, la fila de mascotas para elegir hace la misma acción, una tras
   otra, con el mismo dibujo y la misma animación que el Dock.
@@ -76,6 +81,11 @@ copia la sección de la versión que se publica a la release de GitHub.
 - Los paneles de Windows que se abren desde la barra superior, como
   Configuración rápida, ahora caben en una pantalla con otra escala que la
   principal, en lugar de salirse por abajo y por la derecha (#308).
+
+- En Ajustes, las vistas previas de Estilo de los iconos muestran ahora los
+  iconos del Explorador de archivos y de Inicio que elegiste, como los
+  dibuja el Dock: Finder recortado a la baldosa y atenuado en las oscuras, y
+  el logo de Windows solo.
 
 ## [0.1.48]
 
