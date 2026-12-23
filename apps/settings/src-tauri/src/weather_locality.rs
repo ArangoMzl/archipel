@@ -55,7 +55,7 @@ pub fn resolve(fix: WeatherLocation, language: &str) -> Option<WeatherCity> {
         .retry(reqwest::retry::never())
         .connect_timeout(Duration::from_secs(2))
         .timeout(Duration::from_secs(6))
-        .user_agent(concat!("Muelle/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("Archipel/", env!("CARGO_PKG_VERSION")))
         .build()
         .ok()?;
     let mut url =

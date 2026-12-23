@@ -39,7 +39,7 @@ fn late_browser_properties_refresh_identity_once_without_downgrading_on_missing_
         CreateWindowExW(
             Default::default(),
             w!("STATIC"),
-            w!("Muelle late identity fixture"),
+            w!("Archipel late identity fixture"),
             WS_POPUP,
             -32000,
             -32000,
@@ -58,7 +58,7 @@ fn late_browser_properties_refresh_identity_once_without_downgrading_on_missing_
     tracker.app_ids.insert(hwnd, normalize_id(program));
     assert!(!tracker.refresh_browser(hwnd));
     let store: IPropertyStore = unsafe { SHGetPropertyStoreForWindow(window.0)? };
-    let aumid = "Chrome.MuelleLateIdentityFixture";
+    let aumid = "Chrome.ArchipelLateIdentityFixture";
     let command = format!("\"{program}\" --profile-directory=\"Profile 1\"");
     unsafe {
         store.SetValue(&PKEY_AppUserModel_ID, &PROPVARIANT::from(aumid))?;

@@ -71,9 +71,9 @@ impl Client {
             }))
             .retry(reqwest::retry::never())
             .user_agent(concat!(
-                "Muelle/",
+                "Archipel/",
                 env!("CARGO_PKG_VERSION"),
-                " (+https://github.com/crafter-station/Muelle)"
+                " (+https://github.com/ArangoMzl/archipel)"
             ))
             .build()
             .map_err(|error| Error::Network(error.without_url()))?;

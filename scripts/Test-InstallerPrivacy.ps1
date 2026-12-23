@@ -1,5 +1,5 @@
 # Compiles a silent, owned NSIS fixture. It only writes inside its temporary
-# directory, never installs Muelle or reads/writes the user's configuration.
+# directory, never installs Archipel or reads/writes the user's configuration.
 $ErrorActionPreference = 'Stop'
 $installer = Join-Path $PSScriptRoot '../apps/settings/src-tauri/installer'
 $template = Get-Content (Join-Path $installer 'installer.nsi') -Raw
@@ -36,7 +36,7 @@ Page custom MuellePrivacyPage MuellePrivacyLeave
 !insertmacro MUI_LANGUAGE "English"
 !insertmacro MUI_LANGUAGE "Spanish"
 !insertmacro MUI_LANGUAGE "French"
-Name "Muelle privacy test"
+Name "Archipel privacy test"
 OutFile "__OUTPUT__"
 Function .onInit
   SetSilent silent

@@ -108,7 +108,7 @@ fn listener() {
         let instance = GetModuleHandleW(None).unwrap_or_default();
         let Ok(window) = CreateWindowExW(
             Default::default(),
-            w!("MuelleSpikeShellHook"),
+            w!("ArchipelSpikeShellHook"),
             w!(""),
             WS_POPUP,
             0,
@@ -165,8 +165,8 @@ fn main() {
             return;
         };
         for (class, proc) in [
-            (w!("MuelleSpikeShellHook"), shell_proc as _),
-            (w!("MuelleSpikeMinRectTarget"), plain_proc as _),
+            (w!("ArchipelSpikeShellHook"), shell_proc as _),
+            (w!("ArchipelSpikeMinRectTarget"), plain_proc as _),
         ] {
             RegisterClassW(&WNDCLASSW {
                 lpfnWndProc: Some(proc),
@@ -177,8 +177,8 @@ fn main() {
         }
         let Ok(target) = CreateWindowExW(
             Default::default(),
-            w!("MuelleSpikeMinRectTarget"),
-            w!("Muelle GETMINRECT probe"),
+            w!("ArchipelSpikeMinRectTarget"),
+            w!("Archipel GETMINRECT probe"),
             WS_OVERLAPPEDWINDOW,
             400,
             250,

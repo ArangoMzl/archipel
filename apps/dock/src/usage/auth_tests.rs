@@ -230,7 +230,7 @@ fn gemini_does_not_discard_a_token_with_thirty_seconds_remaining() -> anyhow::Re
     assert_eq!(
         fs::read(&auth.0)?,
         before,
-        "Muelle must not rewrite credentials"
+        "Archipel must not rewrite credentials"
     );
     Ok(())
 }

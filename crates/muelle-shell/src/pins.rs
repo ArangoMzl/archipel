@@ -640,7 +640,7 @@ pub fn kept_shortcut_for(id: &str) -> Option<String> {
 /// elsewhere (the desktop, Downloads), as the taskbar keeps `User Pinned`:
 /// the pin keeps working if the original is moved or deleted.
 fn kept_folder() -> Option<PathBuf> {
-    Some(PathBuf::from(env::var_os("APPDATA")?).join("Muelle\\Pins"))
+    Some(PathBuf::from(env::var_os("APPDATA")?).join("Archipel\\Pins"))
 }
 
 /// Subfolder of [`kept_folder`] for standalone `.lnk` pins (scripts, documents,
@@ -1077,7 +1077,7 @@ mod tests {
     #[test]
     fn an_unknown_package_family_is_left_to_the_shell() {
         // Never "missing" from the package list alone: the shell decides.
-        assert!(!package_installed("Muelle.NoSuchPackage_0000000000000"));
+        assert!(!package_installed("Archipel.NoSuchPackage_0000000000000"));
     }
 
     fn utf16(text: &str) -> Vec<u8> {

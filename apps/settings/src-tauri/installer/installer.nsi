@@ -513,7 +513,7 @@ LangString choowHowToInstall 0 ""
 {{/each}}
 
 Function .onInit
-  ; Muelle: always passive. Installing is a single double-click: no wizard
+  ; Archipel: always passive. Installing is a single double-click: no wizard
   ; pages, only a progress window.
   StrCpy $PassiveMode 1
 
@@ -548,7 +548,7 @@ Function .onInit
         StrCpy $INSTDIR "$PROGRAMFILES\${PRODUCTNAME}"
       ${EndIf}
     !else if "${INSTALLMODE}" == "currentUser"
-      ; Muelle: the conventional per-user location; $LOCALAPPDATA\Muelle holds
+      ; Archipel: the conventional per-user location; $LOCALAPPDATA\Archipel holds
       ; the dock's icon cache.
       StrCpy $INSTDIR "$LOCALAPPDATA\Programs\${PRODUCTNAME}"
     !endif
@@ -565,7 +565,7 @@ Function .onInit
   StrCpy $MuelleFirstInstall 0
   ReadRegStr $R0 SHCTX "${UNINSTKEY}" "UninstallString"
   ${If} $R0 == ""
-  ${AndIfNot} ${FileExists} "$INSTDIR\muelle.exe"
+  ${AndIfNot} ${FileExists} "$INSTDIR\archipel.exe"
     StrCpy $MuelleFirstInstall 1
   ${EndIf}
 
@@ -786,7 +786,7 @@ Section Install
   ; so updated multi-resolution icons appear crisp immediately (SHCNE_ASSOCCHANGED).
   System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
 
-  ; Muelle: no desktop shortcut; the app lives in the Start menu and the dock.
+  ; Archipel: no desktop shortcut; the app lives in the Start menu and the dock.
 
   !ifmacrodef NSIS_HOOK_POSTINSTALL
     !insertmacro NSIS_HOOK_POSTINSTALL

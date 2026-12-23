@@ -89,12 +89,12 @@ fn main() {
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleSpikeMinRect"),
+            lpszClassName: w!("ArchipelSpikeMinRect"),
             ..Default::default()
         });
         let Ok(hwnd) = CreateWindowExW(
             Default::default(),
-            w!("MuelleSpikeMinRect"),
+            w!("ArchipelSpikeMinRect"),
             w!("min rect"),
             WS_OVERLAPPEDWINDOW,
             300,

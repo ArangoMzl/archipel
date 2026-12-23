@@ -15,7 +15,7 @@ use windows::{
     core::{PCWSTR, w},
 };
 
-pub const SEARCH_WINDOW_CLASS: PCWSTR = w!("MuelleSearchWindow");
+pub const SEARCH_WINDOW_CLASS: PCWSTR = w!("ArchipelSearchWindow");
 
 /// Open the search window.
 pub const SHOW: u32 = WM_APP + 1;
@@ -117,9 +117,9 @@ pub fn dictionary_folders() -> Vec<PathBuf> {
         .ok()
         .and_then(|exe| exe.parent().map(|folder| folder.join("dictionary")));
     let local = env::var_os("LOCALAPPDATA").map(PathBuf::from);
-    let installed = local
-        .iter()
-        .flat_map(|local| ["Muelle", "Spotlight"].map(|name| local.join(name).join("dictionary")));
+    let installed = local.iter().flat_map(|local| {
+        ["Archipel", "Spotlight"].map(|name| local.join(name).join("dictionary"))
+    });
     beside.into_iter().chain(installed).collect()
 }
 

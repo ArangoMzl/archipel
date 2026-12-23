@@ -490,7 +490,7 @@ impl App {
                         if slot.is_none() {
                             let cache = std::env::var_os("LOCALAPPDATA").map(|dir| {
                                 std::path::PathBuf::from(dir)
-                                    .join("Muelle")
+                                    .join("Archipel")
                                     .join("weather-providers.json")
                             });
                             *slot = Some(muelle_weather::Router::new(cache));

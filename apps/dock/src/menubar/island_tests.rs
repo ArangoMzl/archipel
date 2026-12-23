@@ -1806,7 +1806,7 @@ fn auto_hidden_bar_can_reveal_and_hide_repeatedly() -> Result<()> {
         bar.pointer_left_at(&gfx, point)?;
         assert!(unsafe { IsWindowVisible(bar.hwnd) }.as_bool());
         let surface = bar.surface.clone();
-        bar.set_app_name(&gfx, "Muelle regression test")?;
+        bar.set_app_name(&gfx, "Archipel regression test")?;
         assert_eq!(
             bar.surface, surface,
             "redraws must preserve the animation parent"
@@ -1885,7 +1885,7 @@ fn compositor_completion_hides_only_the_current_exit() -> Result<()> {
     };
     let gfx = Gfx::new()?;
     let mut bar = MenuBar::create(&gfx, false, true, true, MenuBarWidgets::default())?;
-    bar.set_app_name(&gfx, "Muelle animation test")?;
+    bar.set_app_name(&gfx, "Archipel animation test")?;
     bar.set_auto_hide(true)?;
     let inside = POINT {
         x: bar.bounds.left + 100,

@@ -189,7 +189,7 @@ fn stand_in_window() -> HWND {
                 | WS_EX_TOPMOST
                 | WS_EX_TOOLWINDOW
                 | WS_EX_NOACTIVATE,
-            w!("MuelleSpikeStandIn"),
+            w!("ArchipelSpikeStandIn"),
             w!(""),
             WS_POPUP,
             0,
@@ -541,20 +541,20 @@ fn main() {
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleSpikeMinFlash"),
+            lpszClassName: w!("ArchipelSpikeMinFlash"),
             hbrBackground: HBRUSH(CreateSolidBrush(COLORREF(WINDOW_COLOUR)).0),
             ..Default::default()
         });
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleSpikeStandIn"),
+            lpszClassName: w!("ArchipelSpikeStandIn"),
             ..Default::default()
         });
         // A tool window: Muelle does not track it, so the installed dock leaves it alone.
         let Ok(target) = CreateWindowExW(
             WS_EX_TOOLWINDOW,
-            w!("MuelleSpikeMinFlash"),
+            w!("ArchipelSpikeMinFlash"),
             w!("min flash"),
             WS_OVERLAPPEDWINDOW,
             TARGET.left,

@@ -12,7 +12,7 @@ use windows::{
     core::{PCWSTR, w},
 };
 
-const MUELLE_KEY: PCWSTR = w!(r"Software\Muelle");
+const MUELLE_KEY: PCWSTR = w!(r"Software\Archipel");
 const LAST_CHECK: PCWSTR = w!("LastUpdateCheck");
 
 /// How long until the next look is due, `every` after the last one: zero if

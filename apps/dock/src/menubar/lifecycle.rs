@@ -85,12 +85,12 @@ impl MenuBar {
         let primary = mirror.is_none();
         let (class, procedure) = if primary {
             (
-                w!("MuelleMenuBar"),
+                w!("ArchipelMenuBar"),
                 bar_proc as unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT,
             )
         } else {
             (
-                w!("MuelleMenuBarMirror"),
+                w!("ArchipelMenuBarMirror"),
                 mirror_proc as unsafe extern "system" fn(HWND, u32, WPARAM, LPARAM) -> LRESULT,
             )
         };
@@ -109,7 +109,7 @@ impl MenuBar {
             let hwnd = CreateWindowExW(
                 WS_EX_NOREDIRECTIONBITMAP | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                 class,
-                w!("Muelle"),
+                w!("Archipel"),
                 WS_POPUP,
                 0,
                 0,

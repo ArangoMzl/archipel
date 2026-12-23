@@ -45,7 +45,7 @@ use super::{
     window_of, with_app, with_app_then,
 };
 
-const MIRROR_CLASS: windows::core::PCWSTR = w!("MuelleDockMirror");
+const MIRROR_CLASS: windows::core::PCWSTR = w!("ArchipelDockMirror");
 /// Extended style for a secondary display's visual surface. `WS_EX_TRANSPARENT`
 /// only passes clicks through to other processes when paired with `WS_EX_LAYERED`
 /// (issue #205).
@@ -105,7 +105,7 @@ impl DockMirror {
             let visual = CreateWindowExW(
                 VISUAL_EX_STYLE,
                 MIRROR_CLASS,
-                w!("Muelle"),
+                w!("Archipel"),
                 WS_POPUP,
                 0,
                 0,
@@ -120,7 +120,7 @@ impl DockMirror {
             let input = CreateWindowExW(
                 WS_EX_LAYERED | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                 MIRROR_CLASS,
-                w!("Muelle"),
+                w!("Archipel"),
                 WS_POPUP,
                 0,
                 0,
@@ -770,7 +770,7 @@ mod tests {
             let hwnd = CreateWindowExW(
                 VISUAL_EX_STYLE,
                 MIRROR_CLASS,
-                w!("Muelle mirror visual test"),
+                w!("Archipel mirror visual test"),
                 WS_POPUP,
                 0,
                 0,

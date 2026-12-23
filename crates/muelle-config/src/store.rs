@@ -32,19 +32,10 @@ pub enum ConfigError {
     Serialize(#[from] serde_json::Error),
 }
 
-/// Moves the settings folder from before the app was renamed to Muelle.
-pub fn migrate_legacy_folder() {
-    let roaming = PathBuf::from(env::var_os("APPDATA").unwrap_or_default());
-    let (old, new) = (roaming.join("WinDock"), roaming.join("Muelle"));
-    if old.is_dir() && !new.exists() {
-        let _ = fs::rename(old, new);
-    }
-}
-
 #[must_use]
 pub fn default_path() -> PathBuf {
     PathBuf::from(env::var_os("APPDATA").unwrap_or_default())
-        .join("Muelle")
+        .join("Archipel")
         .join("config.json")
 }
 

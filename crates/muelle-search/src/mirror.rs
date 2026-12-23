@@ -23,7 +23,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 use windows::core::{BOOL, PCWSTR, w};
 
-const CLASS: PCWSTR = w!("MuelleLaunchBackdrop");
+const CLASS: PCWSTR = w!("ArchipelLaunchBackdrop");
 
 pub struct Mirror {
     window: HWND,

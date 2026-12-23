@@ -134,7 +134,7 @@ impl Preview {
 
     fn at(source: isize, picker: HWND, rect: RECT) -> Result<Self> {
         let instance = unsafe { GetModuleHandleW(None) }?;
-        let class = w!("MuelleWindowPeek");
+        let class = w!("ArchipelWindowPeek");
         unsafe {
             RegisterClassW(&WNDCLASSW {
                 lpfnWndProc: Some(proc),

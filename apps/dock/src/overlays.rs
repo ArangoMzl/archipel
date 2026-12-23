@@ -248,7 +248,7 @@ mod tests {
             let app = CreateWindowExW(
                 WS_EX_APPWINDOW,
                 windows::core::w!("STATIC"),
-                windows::core::w!("Muelle overlay test"),
+                windows::core::w!("Archipel overlay test"),
                 WS_OVERLAPPEDWINDOW,
                 -4000,
                 -4000,

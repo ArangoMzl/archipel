@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Archipel · Tu escritorio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.8}
+.fx{position:relative;--bl:2px;-webkit-backdrop-filter:blur(var(--bl)) saturate(150%);backdrop-filter:blur(var(--bl)) var(--lente,) saturate(150%);background-image:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 38%,rgba(255,255,255,0) 70%,rgba(255,255,255,.07));box-shadow:inset 0 0 16px rgba(255,255,255,.09),inset 0 -10px 18px -12px rgba(255,255,255,.22),0 12px 32px rgba(0,0,0,.22);text-shadow:0 1px 3px rgba(0,0,0,.32);transition:background-color .6s}
+.fx::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.4px;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.3) 22%,rgba(255,255,255,.1) 48%,rgba(255,255,255,.22) 76%,rgba(255,255,255,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.faro.fx{--bl:9px}
+.isla{--bl:3px;-webkit-backdrop-filter:blur(var(--bl)) saturate(150%);backdrop-filter:blur(var(--bl)) var(--lente,) saturate(150%);text-shadow:0 1px 3px rgba(0,0,0,.32);transition:clip-path .55s cubic-bezier(.25,1.2,.35,1),background-color .6s}
+.borde{transition:d .55s cubic-bezier(.25,1.2,.35,1)}
+.wall{transition:opacity .8s ease}
+.entra{animation:entra .4s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.app{transform-origin:50% 92%}.app .tip{transform:translateX(-50%) scale(calc(1/var(--s,1)))!important;transform-origin:50% 100%}
+.dk>*{will-change:transform}.dk>.b{margin-left:3px}
+.salta{animation:salta .62s cubic-bezier(.3,0,.4,1)}@keyframes salta{0%,100%{transform:none}28%{transform:translateY(-15px)}54%{transform:none}74%{transform:translateY(-5px)}}
+.vcierra{animation:vcierra .2s ease-in forwards}@keyframes vcierra{to{opacity:0;transform:scale(.93)}}
+.vw::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:var(--aro);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cw svg{opacity:0}.cw:hover svg,.cw:focus-visible svg{opacity:1}.cw:hover,.cw:focus-visible{background:rgba(255,255,255,.1)!important}.cw.x:hover,.cw.x:focus-visible{background:#c42b1c!important}
+.tip{opacity:0;transition:opacity .15s}.app:hover .tip,.app:focus-visible .tip{opacity:1}
+.b{transition:background-color .15s}.b:hover{background:rgba(255,255,255,.18)!important}
+.onda{animation:onda 1.2s linear infinite}@keyframes onda{to{transform:translateX(-24px)}}
+.ola{transition:transform .5s ease;transform-origin:0 9px}
+.pt{animation:pt 1s steps(2,jump-none) infinite}@keyframes pt{50%{opacity:.16}}
+.disco{transition:left .6s cubic-bezier(.3,1.2,.4,1)}.gira{animation:gira 5s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+.faro{animation:faroIn .3s cubic-bezier(.2,1.15,.4,1);transform-origin:50% 100%}@keyframes faroIn{from{opacity:0;transform:translateY(22px) scale(.95)}}
+.velo{animation:veloIn .3s ease}@keyframes veloIn{from{opacity:0}}
+.res:hover,.prj:hover{background:rgba(255,255,255,.12)!important}
+.ftile{transition:transform .15s}.fapp:hover .ftile{transform:scale(1.08)}
+.fq::placeholder{color:inherit;opacity:.75}.fq:focus{outline:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.onda,.pt,.gira,.faro,.velo,.entra,.salta,.vcierra{animation:none!important}.isla,.borde,.wall,.app,.tip,.fx,.ola,.disco{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 810px; overflow: hidden; font-family: Inter, 'Segoe UI', sans-serif; background: #15131f; color: #fff">
+<svg ref="{{setDefs}}" width="0" height="0" aria-hidden="true" style="position: absolute"></svg>
+<sc-for list="{{walls}}" as="wl" hint-placeholder-count="3">
+<img class="wall" src="{{wl.src}}" alt="{{wl.alt}}" style="position: absolute; top: 0; left: 0; width: 1440px; height: 810px; object-fit: cover; opacity: {{wl.op}}">
+</sc-for>
+<button aria-label="Escritorio: cerrar la isla" onClick="{{soltar}}" style="position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: default"></button>
+
+<div style="position: absolute; top: 40px; left: 44px; pointer-events: none; color: {{t.dia}}; text-shadow: {{t.diaSombra}}">
+<div style="font-size: 66px; font-weight: 700; letter-spacing: -3px; line-height: 1">{{hoy.dia}}</div>
+<div style="font-size: 21px; font-weight: 500; letter-spacing: -.3px; margin-top: 12px">{{hoy.fecha}}</div>
+<div style="font-size: 19px; margin-top: 5px">{{hoy.hora}}</div>
+</div>
+
+<section class="fx" aria-label="Música" style="position: absolute; left: 28px; bottom: 20px; width: 300px; height: 128px; box-sizing: border-box; border-radius: 24px; background-color: {{v.musica}}; border: 1px solid transparent">
+<div class="disco" style="position: absolute; top: 17px; left: {{disco}}px; width: 92px; height: 92px">
+<div class="gira" style="width: 92px; height: 92px; border-radius: 50%; background: repeating-radial-gradient(circle, #0c0c10 0 2px, #24242d 2px 3.5px); box-shadow: 0 0 0 1px rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; animation-play-state: {{gira}}"><img src="{{arte.src}}" alt="" style="width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: {{arte.pos}}; border: 2px solid #0c0c10"></div>
+</div>
+<img src="{{arte.src}}" alt="Portada del disco" style="position: absolute; top: 15px; left: 16px; width: 96px; height: 96px; border-radius: 14px; object-fit: cover; object-position: {{arte.pos}}; box-shadow: 4px 0 14px rgba(0,0,0,.35)">
+<div style="position: absolute; top: 20px; left: 168px; right: 14px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; font-weight: 600">Marea alta</span>
+<span style="font-size: 13px; color: {{t.sub}}">Los Atolones</span>
+<span style="display: flex; gap: 2px; margin: 8px 0 0 -9px">
+<button class="b" aria-label="Anterior" onClick="{{inicioCancion}}" style="width: 36px; height: 36px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M5 5h2.5v14H5zM20 5v14L9 12z"></path></svg></button>
+<button class="b" aria-label="{{lblPlay}}" onClick="{{play}}" style="width: 44px; height: 36px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="21" height="21" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="{{icoPlay}}"></path></svg></button>
+<button class="b" aria-label="Siguiente" onClick="{{inicioCancion}}" style="width: 36px; height: 36px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.500 5H19v14h-2.500zM4 5v14l11-7z"></path></svg></button>
+</span>
+</div>
+</section>
+
+<div style="position: absolute; top: 28px; right: 28px; width: 256px; display: flex; flex-direction: column; gap: 14px">
+<section class="fx" aria-label="Sistema" style="box-sizing: border-box; padding: 14px 16px 12px; border-radius: 22px; background-color: {{v.sistema}}; border: 1px solid transparent; display: flex; flex-direction: column; gap: 7px">
+<sc-for list="{{sistema}}" as="m" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 34px 1fr 36px; align-items: center; gap: 10px; font-size: 13px; font-weight: 600">
+<span style="font-weight: 500; color: {{t.sub}}">{{m.k}}</span>
+<svg width="126" height="16" viewBox="0 0 126 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.d}}" stroke="{{m.c}}"></path><circle cx="122" cy="{{m.y}}" r="2.500" fill="{{m.c}}"></circle></svg>
+<span style="text-align: right">{{m.v}}</span>
+</div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: {{t.sub}}; margin-top: 2px"><span>↓ 1,2 MB/s</span><span>↑ 122 KB/s</span></div>
+</section>
+
+<section class="fx" aria-label="Semana" style="box-sizing: border-box; padding: 14px 14px 12px; border-radius: 22px; background-color: {{v.semana}}; border: 1px solid transparent">
+<div style="display: flex; align-items: center; gap: 9px; padding: 0 4px"><span style="font-size: 32px; font-weight: 700; letter-spacing: -1.500px; line-height: 1">{{hoy.num}}</span><span style="display: flex; flex-direction: column; font-size: 12.5px; font-weight: 700; line-height: 1.2"><span>{{hoy.corto}}</span><span style="color: {{t.sub}}; font-weight: 500">{{hoy.mes}}</span></span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 10px">
+<sc-for list="{{semana}}" as="d" hint-placeholder-count="7">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; border-radius: 11px; font-size: 13px; font-weight: 600; background: {{d.bg}}; color: {{d.fg}}"><span style="font-size: 11px; font-weight: 500">{{d.l}}</span><span>{{d.n}}</span></span>
+</sc-for>
+</div>
+</section>
+
+<section class="fx" aria-label="Pendientes de record-mind" style="box-sizing: border-box; padding: 14px 16px 12px; border-radius: 22px; background-color: {{v.pendientes}}; border: 1px solid transparent">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px"><span style="font-size: 14px; font-weight: 700">Pendientes</span><span style="font-size: 12px; color: {{t.sub}}">record-mind · {{quedan}}</span></div>
+<sc-for list="{{tareas}}" as="p" hint-placeholder-count="4">
+<button onClick="{{p.toggle}}" aria-pressed="{{p.hecho}}" style="display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 500; text-align: left; color: #fff; cursor: pointer">
+<span style="width: 15px; height: 15px; flex: none; border-radius: 50%; border: 1.500px solid #fff; background: {{p.bg}}; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="{{p.ck}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></span>
+<span style="text-decoration: {{p.td}}; opacity: {{p.op}}">{{p.txt}}</span>
+</button>
+</sc-for>
+<label style="display: flex; align-items: center; gap: 9px; height: 34px; margin-top: 4px; border-top: 1px solid {{t.sep}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><input class="fq" ref="{{setCap}}" value="{{nuevo}}" onChange="{{onNuevo}}" onKeyDown="{{onNuevoKey}}" aria-label="Capturar pendiente" placeholder="Capturar y pulsar Enter" style="flex: 1; min-width: 0; height: 30px; border: 0; background: transparent; font: inherit; font-size: 13px; color: #fff"></label>
+</section>
+</div>
+
+<div style="position: absolute; top: 0; left: 400px; width: 640px; height: 270px; z-index: 5; pointer-events: none">
+<div class="isla" onMouseEnter="{{entra}}" onMouseLeave="{{sale}}" onPointerDown="{{agarra}}" style="position: absolute; inset: 0; pointer-events: auto; clip-path: {{clip}}; background-image: {{v.isla}}">
+
+<sc-if value="{{cerrada}}" hint-placeholder-val="{{ false }}">
+<button class="entra" onClick="{{abrir}}" aria-label="Abrir la isla" style="position: absolute; top: 0; left: 190px; width: 260px; height: 42px; box-sizing: border-box; padding: 0 16px; border: 0; background: transparent; color: #fff; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between">
+<img src="{{arte.src}}" alt="" style="width: 27px; height: 27px; border-radius: 8px; object-fit: cover; object-position: {{arte.pos}}">
+<span style="display: flex; align-items: center; gap: 7px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{est.c}}"></span>{{est.txt}}</span>
+<span style="display: grid; grid-template-columns: repeat(4, 4px); gap: 3px"><sc-for list="{{puntos}}" as="q" hint-placeholder-count="12"><span class="pt" style="width: 4px; height: 4px; border-radius: 1.500px; background: {{t.accent}}; opacity: {{q.op}}; animation-name: {{q.an}}; animation-duration: {{q.du}}; animation-delay: {{q.de}}"></span></sc-for></span>
+</button>
+</sc-if>
+
+<sc-if value="{{abierta}}" hint-placeholder-val="{{ true }}">
+<div class="entra" style="position: absolute; top: 0; left: 90px; width: 460px; box-sizing: border-box; padding: 7px 22px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="display: flex; gap: 2px; margin-left: -8px">
+<sc-for list="{{tabs}}" as="b" hint-placeholder-count="4">
+<button class="b" aria-label="{{b.name}}" title="{{b.name}}" aria-pressed="{{b.on}}" onClick="{{b.pick}}" style="position: relative; width: 38px; height: 34px; border: 0; border-radius: 11px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: {{b.op}}"><path d="{{b.d}}"></path></svg><span style="position: absolute; bottom: 1px; left: 17px; width: 4px; height: 4px; border-radius: 50%; background: {{b.pt}}"></span></button>
+</sc-for>
+</span>
+<button class="b" aria-label="Fondo y colores" title="Fondo y colores" onClick="{{verFondo}}" style="width: 38px; height: 34px; margin-right: -8px; border: 0; border-radius: 11px; background: {{fondoBg}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.600-2.200-.5-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10zM7.500 11.500v.01M10 7.500v.01M14.500 7.500v.01M17 11v.01"></path></svg></button>
+</div>
+
+<sc-if value="{{enMusica}}" hint-placeholder-val="{{ true }}">
+<div class="entra" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="position: relative; width: 76px; height: 76px; flex: none"><img src="{{arte.src}}" alt="Portada del disco" style="width: 76px; height: 76px; border-radius: 17px; object-fit: cover; object-position: {{arte.pos}}"><span style="position: absolute; right: -7px; bottom: -5px; width: 26px; height: 26px; border-radius: 9px; background: {{t.accent}}; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icoNota}}"></path></svg></span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 20px; font-weight: 700; letter-spacing: -.4px">Marea alta</span><span style="font-size: 14.500px; color: {{t.accent}}">Los Atolones</span></div>
+<div style="display: flex; align-items: center; gap: 4px; margin-right: -8px">
+<button class="b" aria-label="Anterior" onClick="{{inicioCancion}}" style="width: 42px; height: 42px; border: 0; border-radius: 14px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M11.500 6v12L3 12zM20.500 6v12L12 12z"></path></svg></button>
+<button class="b" aria-label="{{lblPlay}}" onClick="{{play}}" style="width: 52px; height: 52px; border: 0; border-radius: 17px; background: {{t.ctrl}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="{{icoPlay}}"></path></svg></button>
+<button class="b" aria-label="Siguiente" onClick="{{inicioCancion}}" style="width: 42px; height: 42px; border: 0; border-radius: 14px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3.500 6v12l8.500-6zM12 6v12l8.500-6z"></path></svg></button>
+</div>
+</div>
+<div style="position: relative; height: 18px; margin-top: 3px">
+<div style="position: absolute; top: 0; left: 0; width: {{pct}}%; height: 18px; overflow: hidden"><svg width="480" height="18" viewBox="0 0 480 18" fill="none" aria-hidden="true" style="display: block"><g class="ola" style="transform: {{amp}}"><path class="onda" d="{{onda}}" stroke="{{t.accent}}" stroke-width="2.500" vector-effect="non-scaling-stroke" style="animation-play-state: {{gira}}"></path></g></svg></div>
+<div style="position: absolute; top: 8px; left: {{pct}}%; right: 0; height: 2px; border-radius: 1px; background: rgba(255,255,255,.28)"></div>
+<div style="position: absolute; top: 1px; left: {{pct}}%; margin-left: -2px; width: 4px; height: 16px; border-radius: 2px; background: #fff"></div>
+<input type="range" min="0" max="218" value="{{seg}}" onChange="{{buscarSeg}}" aria-label="Posición de la canción" style="position: absolute; top: -3px; left: 0; width: 100%; height: 24px; margin: 0; opacity: 0; cursor: pointer">
+</div>
+<div style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{t.sub}}"><span>{{tIni}}</span><span>{{tFin}}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{enClaude}}" hint-placeholder-val="{{ false }}">
+<div class="entra" style="display: flex; flex-direction: column; gap: 9px">
+<sc-for list="{{sesiones}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 11px; min-height: 34px">
+<span style="width: 9px; height: 9px; flex: none; border-radius: 50%; background: {{s.c}}"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14px; font-weight: 600">{{s.n}}</span><span style="font-size: 12.500px; color: {{t.sub}}">{{s.e}}</span></span>
+<sc-if value="{{s.pide}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 6px"><button class="b" onClick="{{s.no}}" style="height: 34px; padding: 0 13px; border: 0; border-radius: 12px; background: {{t.ctrl}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Ahora no</button><button onClick="{{s.si}}" style="height: 34px; padding: 0 13px; border: 0; border-radius: 12px; background: {{t.accent}}; color: {{t.ink}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Permitir</button></span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{enEngram}}" hint-placeholder-val="{{ false }}">
+<div class="entra" style="display: flex; flex-direction: column; gap: 9px; font-size: 13.500px; line-height: 1.35">
+<span style="font-size: 15px; font-weight: 700">Lo que tu agente aprendió</span>
+<span>Archipel parte de un fork de Muelle</span>
+<span>Sin inyección de código por defecto</span>
+<span>El tema sale del fondo de pantalla</span>
+<a href="#" style="font-weight: 600; color: {{t.accent}}; text-decoration: none">Abrir en Engram View</a>
+</div>
+</sc-if>
+
+<sc-if value="{{enControles}}" hint-placeholder-val="{{ false }}">
+<div class="entra" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{niveles}}" as="v" hint-placeholder-count="2">
+<label style="display: grid; grid-template-columns: 62px 1fr 34px; align-items: center; gap: 12px; height: 28px; font-size: 13px; font-weight: 600"><span>{{v.n}}</span><input type="range" min="0" max="100" value="{{v.v}}" onChange="{{v.set}}" style="width: 100%; margin: 0; accent-color: {{t.accent}}; cursor: pointer"><span style="text-align: right; color: {{t.sub}}">{{v.v}}</span></label>
+</sc-for>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{modos}}" as="v" hint-placeholder-count="3">
+<button onClick="{{v.toggle}}" aria-pressed="{{v.on}}" style="height: 44px; border: 0; border-radius: 14px; background: {{v.bg}}; color: {{v.fg}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">{{v.n}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{enFondo}}" hint-placeholder-val="{{ false }}">
+<div class="entra" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{walls}}" as="wl" hint-placeholder-count="3">
+<button onClick="{{wl.pick}}" aria-pressed="{{wl.on}}" style="display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; background: transparent; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><img src="{{wl.src}}" alt="" style="width: 100%; height: 74px; box-sizing: border-box; border-radius: 13px; object-fit: cover; border: 2px solid {{wl.aro}}"><span>{{wl.label}}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 7px; font-size: 12.500px; color: {{t.sub}}"><span style="width: 18px; height: 18px; border-radius: 50%; background: {{t.accent}}"></span><span style="width: 18px; height: 18px; border-radius: 50%; background: {{t.deep}}; border: 1px solid {{t.border}}; box-sizing: border-box"></span><span style="margin-left: 3px">Colores tomados de este fondo</span></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<svg width="640" height="270" viewBox="0 0 640 270" fill="none" aria-hidden="true" style="position: absolute; inset: 0"><defs><linearGradient id="filo" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="550" y2="200"><stop offset="0" stop-color="#fff" stop-opacity=".7"></stop><stop offset=".3" stop-color="#fff" stop-opacity=".28"></stop><stop offset=".65" stop-color="#fff" stop-opacity=".3"></stop><stop offset="1" stop-color="#fff" stop-opacity=".85"></stop></linearGradient></defs><path class="borde" d="{{forma}}" stroke="url(#filo)" stroke-width="1.600"></path></svg>
+</div>
+
+<div ref="{{setSombra}}" aria-hidden="true" style="position: absolute; left: 340px; top: 198px; width: 800px; height: 452px; z-index: 3; border-radius: 14px; box-shadow: {{v.sombra}}; opacity: 0; pointer-events: none"></div>
+<sc-if value="{{ex.on}}" hint-placeholder-val="{{ false }}">
+<section class="{{ex.cls}}" role="dialog" aria-label="Explorador de archivos" style="position: absolute; left: 340px; top: 198px; width: 800px; height: 452px; z-index: 4; border-radius: 14px; overflow: hidden; background: #191919; --aro: {{v.aro}}; box-shadow: {{v.sombra}}">
+<img src="{{ex.img}}" alt="Explorador de archivos de Windows 11 en la carpeta Descargas" style="position: absolute; inset: 0; width: 800px; height: 452px; display: block">
+<button class="cw" aria-label="Minimizar" onClick="{{ex.min}}" style="position: absolute; right: 74px; top: 0; width: 37px; height: 26px; border: 0; padding: 0; background: transparent; color: #fff; cursor: default; display: flex; align-items: center; justify-content: center"><svg width="8" height="8" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 5h10"></path></svg></button>
+<button class="cw x" aria-label="Cerrar" onClick="{{ex.cerrar}}" style="position: absolute; right: 0; top: 0; width: 37px; height: 26px; border: 0; padding: 0; background: transparent; color: #fff; cursor: default; display: flex; align-items: center; justify-content: center"><svg width="8" height="8" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10"></path></svg></button>
+</section>
+</sc-if>
+<canvas ref="{{setGenio}}" aria-hidden="true" style="position: absolute; left: 320px; top: 190px; width: 836px; height: 570px; z-index: 6; pointer-events: none"></canvas>
+<sc-if value="{{faro}}" hint-placeholder-val="{{ false }}">
+<button class="velo" aria-label="Cerrar Faro" onClick="{{cerrar}}" style="position: absolute; inset: 0; z-index: 7; border: 0; padding: 0; cursor: default; background: rgba(0,0,0,.18)"></button>
+<div style="position: absolute; left: 0; right: 0; bottom: 90px; z-index: 8; display: flex; justify-content: center; pointer-events: none">
+<div class="faro fx" role="dialog" aria-label="Faro" style="pointer-events: auto; width: 640px; box-sizing: border-box; padding: 18px 20px 14px; border-radius: 28px; display: flex; flex-direction: column; gap: 14px; background-color: {{v.faro}}; border: 1px solid transparent; color: {{t.text}}">
+<label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 14px; background: {{t.ctrl}}; border: 1px solid {{t.sep}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{t.sub}}" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+<input class="fq" ref="{{setInput}}" value="{{q}}" onChange="{{onQ}}" onKeyDown="{{onKey}}" aria-label="Buscar en Faro" placeholder="Buscar apps, archivos y ajustes… (escribe &gt; para comandos)" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; font: inherit; font-size: 14px; color: {{t.text}}">
+<span style="font-size: 11px; font-weight: 600; color: {{t.sub}}; border: 1px solid {{t.sep}}; border-radius: 6px; padding: 2px 6px">Esc</span>
+</label>
+
+<sc-if value="{{buscando}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 417px">
+<span style="font-size: 12px; font-weight: 700; color: {{t.sub}}; margin: 2px 0 6px">{{tituloRes}}</span>
+<sc-for list="{{res}}" as="x" hint-placeholder-count="4">
+<button class="res" onClick="{{x.run}}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 10px; border: 0; border-radius: 12px; font: inherit; text-align: left; cursor: pointer; color: {{t.text}}; background: {{x.bg}}">
+<span style="width: 32px; height: 32px; flex: none; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: {{x.tile}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{x.ink}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.d}}"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">{{x.name}}</span><span style="font-size: 12px; color: {{t.sub}}">{{x.cat}}</span></span>
+<span style="font-size: 11px; font-weight: 600; color: {{t.sub}}">{{x.hint}}</span>
+</button>
+</sc-for>
+<sc-if value="{{sinRes}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: {{t.sub}}; padding: 10px">Nada coincide con «{{q}}». Prueba otra palabra o escribe &gt; para ver los comandos.</span></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{inicio}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; color: {{t.sub}}">Proyectos recientes · abrir con Claude Code</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{proyectos}}" as="p" hint-placeholder-count="4">
+<button class="prj" onClick="{{p.run}}" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; border-radius: 14px; border: 1px solid {{t.sep}}; background: transparent; font: inherit; text-align: left; cursor: pointer; color: {{t.text}}">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<span style="font-size: 13px; font-weight: 600">{{p.name}}</span>
+<span style="font-size: 11.5px; color: {{t.sub}}">{{p.sub}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; color: {{t.sub}}">Apps</span>
+<span style="display: flex; gap: 4px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" style="height: 28px; padding: 0 10px; border: 0; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; color: {{c.fg}}; background: {{c.bg}}">{{c.label}}</button>
+</sc-for>
+</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 6px; min-height: 252px; align-content: start">
+<sc-for list="{{grid}}" as="g" hint-placeholder-count="12">
+<button class="fapp" onClick="{{g.run}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 2px; border: 0; border-radius: 12px; background: transparent; font: inherit; cursor: pointer; color: {{t.text}}">
+<span class="ftile" style="width: 48px; height: 48px; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: {{g.bg}}; box-shadow: inset 0 1px 0 rgba(255,255,255,.25)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{g.d}}"></path></svg></span>
+<span style="font-size: 11.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92px">{{g.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid {{t.sep}}">
+<span style="font-size: 11.5px; color: {{t.sub}}">Tecla Windows para abrir · Enter abre el primero · Esc cierra</span>
+<span style="display: flex; gap: 2px">
+<sc-for list="{{energia}}" as="e" hint-placeholder-count="4">
+<button class="res" aria-label="{{e.name}}" title="{{e.name}}" onClick="{{e.run}}" style="width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{t.text}}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{e.d}}"></path></svg></button>
+</sc-for>
+</span>
+</div>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; z-index: 9; pointer-events: none">
+<canvas ref="{{setLienzo}}" aria-hidden="true" style="position: absolute; left: 240px; bottom: -20px; width: 960px; height: 150px; pointer-events: none"></canvas>
+<div ref="{{setRespaldo}}" class="fx" aria-hidden="true" style="display: none; position: absolute; left: 240px; bottom: -20px; width: 960px; height: 150px; box-shadow: none; pointer-events: none; background-color: {{v.dock}}"></div>
+<nav class="dk" ref="{{setDock}}" onPointerMove="{{olaMueve}}" onPointerDown="{{olaMueve}}" onPointerLeave="{{olaSale}}" onFocus="{{olaFoco}}" onBlur="{{olaPierde}}" aria-label="Dock" style="pointer-events: auto; display: flex; align-items: center; height: 56px; box-sizing: border-box; padding: 0 13px; text-shadow: 0 1px 3px rgba(0,0,0,.32)">
+<sc-for list="{{apps}}" as="a" hint-placeholder-count="8">
+<button class="app" aria-label="{{a.name}}" onClick="{{a.open}}" style="position: relative; width: 47px; height: 56px; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<span class="tip" style="position: absolute; bottom: 57px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: #fff; background: rgba(12,12,18,.9); padding: 5px 9px; border-radius: 8px; visibility: {{tipVis}}">{{a.name}}</span>
+<span class="{{a.an}}" style="width: 33px; height: 33px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: {{a.bg}}"><svg width="{{a.sz}}" height="{{a.sz}}" viewBox="0 0 24 24" fill="{{a.fill}}" stroke="#fff" stroke-width="{{a.sw}}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.d}}"></path></svg></span>
+<sc-if value="{{a.run}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; bottom: 4px; left: 16.5px; width: 14px; height: 3px; border-radius: 2px; background: #fff"></span></sc-if>
+</button>
+</sc-for>
+<span style="width: 1px; height: 24px; margin: 0 8px; background: {{t.sep}}"></span>
+<button class="app" aria-label="Marea alta, Los Atolones: abrir en la isla" onClick="{{verMusica}}" style="position: relative; width: 42px; height: 56px; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span class="tip" style="position: absolute; bottom: 57px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: #fff; background: rgba(12,12,18,.9); padding: 5px 9px; border-radius: 8px">Marea alta · Los Atolones</span><img src="{{arte.src}}" alt="" style="width: 33px; height: 33px; border-radius: 9px; object-fit: cover; object-position: {{arte.pos}}"></button>
+<button class="b" aria-label="{{lblPlay}}" onClick="{{play}}" style="width: 32px; height: 40px; border: 0; border-radius: 12px; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="{{icoPlay}}"></path></svg></button>
+<button class="b" aria-label="Controles: red y volumen" onClick="{{verControles}}" style="height: 40px; margin-left: 6px; padding: 0 10px; border: 0; border-radius: 14px; background: transparent; cursor: pointer; display: flex; align-items: center; gap: 13px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v8l-3 4H7l-3-4zM8.500 6v3M12 6v3M15.500 6v3"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"></path></svg></button>
+<div style="display: flex; flex-direction: column; align-items: center; line-height: 1.28; padding: 0 8px"><span style="font-size: 13.500px; font-weight: 700">{{hoy.hora}}</span><span style="font-size: 11.500px; color: {{t.sub}}">{{hoy.num2}}</span></div>
+<button class="b" aria-label="Avisos de Claude Code" onClick="{{verClaude}}" style="position: relative; width: 40px; height: 40px; border: 0; border-radius: 14px; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"></path></svg><span style="position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: {{avisoC}}"></span></button>
+</nav>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;fondo&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;nieve&quot;,&quot;options&quot;:[&quot;nieve&quot;,&quot;costa&quot;,&quot;ondas&quot;]},&quot;isla&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;fondo&quot;,&quot;options&quot;:[&quot;cerrada&quot;,&quot;musica&quot;,&quot;claude&quot;,&quot;engram&quot;,&quot;controles&quot;,&quot;fondo&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:810}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.setInput = (el) => { if (el) requestAnimationFrame(() => el.focus()); };
+    this.setCap = (el) => { this.cap = el; };
+    // La isla no se cierra mientras se arrastra un control, aunque el puntero salga de ella.
+    this.arrastra = false; this.fuera = false; this.finArrastre = 0;
+    this.cerrarEn = (ms) => { clearTimeout(this.cierre); this.cierre = setTimeout(() => this.setState({ hover: false, fija: false }), ms); };
+    this.entrar = () => { clearTimeout(this.cierre); this.fuera = false; if (!this.state.hover) this.setState({ hover: true }); };
+    this.salir = () => { this.fuera = true; if (!this.arrastra) this.cerrarEn(Date.now() - this.finArrastre < 150 ? 900 : 300); };
+    this.agarrar = () => { clearTimeout(this.cierre); this.arrastra = true; };
+    this.soltarControl = () => { if (!this.arrastra) return; this.arrastra = false; this.finArrastre = Date.now(); if (this.fuera) this.cerrarEn(900); };
+    this.clicEscritorio = () => { if (Date.now() - this.finArrastre > 150) this.setState({ fija: false }); };
+    // Vidrio: cada superficie recibe un mapa de refracción de su tamaño (solo Chromium; en otros queda el desenfoque).
+    this.px = {}; this.lentes = {}; this.refracta = /Chrome\//.test(navigator.userAgent);
+    this.setDefs = (el) => { this.defs = el; this.lentes = {}; };
+    // Ola del dock: k es la altura (resorte), m el punto por donde pasa, que sigue al puntero.
+    this.imgs = {}; this.k = 0; this.kv = 0; this.kT = 0; this.m = this.mx = 720; this.mez = 1; this.dim = 1; this.tinta = null;
+    this.setDock = (el) => { this.dock = el; if (el) { this.roDock = new ResizeObserver(() => { this.medir(); this.anima(); }); this.roDock.observe(el); } else if (this.roDock) this.roDock.disconnect(); };
+    this.setLienzo = (el) => { this.lienzo = el; this.gl = null; };
+    this.setRespaldo = (el) => { this.respaldo = el; };
+    this.setGenio = (el) => { this.lz = el; }; this.setSombra = (el) => { this.sombra = el; };
+    this.gp = 1; this.pasoG = (t) => this.pasoGenio(t);
+    this.quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.olaEn = (x) => { if (this.quieto.matches) return; this.mx = x; if (this.k < 0.03) this.m = x; this.kT = 1; this.anima(); };
+    this.olaMueve = (e) => { const b = this.dock.parentNode.getBoundingClientRect(); this.olaEn((e.clientX - b.left) / b.width * 1440); };
+    this.olaSale = () => { this.kT = 0; this.anima(); };
+    this.olaPierde = () => { if (!this.dock.matches(":hover")) this.olaSale(); };
+    this.olaFoco = (e) => { if (e.target.matches(':focus-visible')) this.olaEn(e.target.offsetLeft + e.target.offsetWidth / 2); };
+    this.paso = (t) => this.pasoOla(t);
+    const ini = props.isla ?? 'musica';
+    this.state = {
+      f: null, pal: {}, faro: false, q: '', cat: 'todas', tab: ini === 'cerrada' ? 'musica' : ini, fija: ini !== 'cerrada', hover: false,
+      suena: true, exp: '', brinca: false, seg: 164, permiso: 'pide', vol: 62, bri: 80, modos: { Bluetooth: true, 'No molestar': false, 'Luz nocturna': false }, nuevo: '',
+      tareas: [['El título se ve pequeño', false], ['Ícono que no carga en Ajustes', false], ['Alinear los botones del panel', false], ['Cambiar el fondo', true]]
+    };
+  }
+  componentDidUpdate(pp, ps) {
+    if (pp.isla !== this.props.isla && this.props.isla) this.setState(this.props.isla === 'cerrada' ? { fija: false } : { fija: true, tab: this.props.isla });
+    this.vestir(); this.anima();
+  }
+  componentWillUnmount() {
+    if (this.ro) this.ro.disconnect();
+    cancelAnimationFrame(this.raf); cancelAnimationFrame(this.rafG); clearTimeout(this.finExp); clearTimeout(this.finBrinco);
+    clearTimeout(this.cambioLente);
+    clearInterval(this.reloj); clearTimeout(this.cierre);
+    ['pointerup', 'pointercancel', 'blur'].forEach((e) => window.removeEventListener(e, this.soltarControl));
+  }
+  walls() {
+    return {
+      nieve: { label: 'Nieve', src: '/_blob/c345c21d0b4196c9779c2c831ef41bad', pos: '48% 62%', alt: 'Fondo: personaje de anime con gorra blanca bajo la nieve', fb: { claro: false, accent: [122, 168, 232] } },
+      costa: { label: 'Archipiélago', src: '/_blob/7ae3b42c73143f554f2d49073e0c4773', pos: '72% 50%', alt: 'Fondo: islas al atardecer sobre un mar violeta', fb: { claro: false, accent: [196, 92, 142] } },
+      ondas: { label: 'Ondas', src: '/_blob/8858ede46a9ca1c429290d5ee2c95ccc', pos: '55% 50%', alt: 'Fondo: ondas azules de Windows 11', fb: { claro: true, accent: [29, 111, 242] } }
+    };
+  }
+  hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (!d) return [0, 0, l];
+    const s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h / 6, s, l];
+  }
+  componentDidMount() {
+    ['pointerup', 'pointercancel', 'blur'].forEach((e) => window.addEventListener(e, this.soltarControl));
+    this.vestir();
+    const W = this.walls();
+    Object.keys(W).forEach((k) => {
+      const im = new Image();
+      im.onload = () => {
+        this.imgs[k] = im; this.anima();
+        try {
+          const cv = document.createElement('canvas'); cv.width = 64; cv.height = 36;
+          const cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, 64, 36);
+          const d = cx.getImageData(0, 0, 64, 36).data, B = {};
+          this.px[k] = d;
+          let L = 0, n = 0;
+          for (let i = 0; i < d.length; i += 4) {
+            const [h, s, l] = this.hsl(d[i], d[i + 1], d[i + 2]), px = (i / 4) % 64, py = Math.floor(i / 256);
+            if (px < 22 && py < 9) { L += l; n++; }
+            if (s > 0.3 && l > 0.25 && l < 0.85) { const b = Math.floor(h * 18), o = B[b] || (B[b] = [0, 0, 0, 0]); o[0] += s; o[1] += d[i] * s; o[2] += d[i + 1] * s; o[3] += d[i + 2] * s; }
+          }
+          const top = Object.values(B).sort((a, b) => b[0] - a[0])[0];
+          if (top) this.setState((st) => ({ pal: { ...st.pal, [k]: { claro: L / n > 0.6, accent: [top[1] / top[0], top[2] / top[0], top[3] / top[0]] } } }));
+        } catch (e) { /* sin acceso a los píxeles: queda la paleta guardada */ }
+      };
+      im.src = W[k].src;
+    });
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.reloj = setInterval(() => this.setState((st) => ({ seg: st.suena && !quieto.matches ? (st.seg + 1) % 219 : st.seg })), 1000);
+  }
+  theme(p) {
+    const [h, s0] = this.hsl(...p.accent), H = Math.round(h * 360), S = Math.round(Math.min(Math.max(s0, 0.5), 0.9) * 100), T = Math.round(Math.min(S * 1.1, 80));
+    const c = (s, l, a) => 'hsla(' + H + ', ' + s + '%, ' + l + '%, ' + a + ')';
+    return {
+      H, T, accent: c(S, 79, 1), accentText: c(S, 82, 1), deep: c(T, 30, 1),
+      border: 'rgba(255,255,255,.2)', sep: 'rgba(255,255,255,.2)', ctrl: 'rgba(255,255,255,.12)', text: '#fff', sub: c(40, 90, 1), ink: c(60, 13, 1),
+      dia: p.claro ? c(60, 22, 1) : '#fff', diaSombra: p.claro ? 'none' : '0 2px 18px rgba(0,0,0,.35)'
+    };
+  }
+  forma(w, h, f, r) {
+    const a = 320 - w / 2, b = 320 + w / 2, k = r * 0.38;
+    return 'M' + (a - f) + ' 0C' + (a - f * 0.4) + ' 0 ' + a + ' ' + f * 0.4 + ' ' + a + ' ' + f + 'L' + a + ' ' + (h - r) + 'C' + a + ' ' + (h - k) + ' ' + (a + k) + ' ' + h + ' ' + (a + r) + ' ' + h + 'L' + (b - r) + ' ' + h + 'C' + (b - k) + ' ' + h + ' ' + b + ' ' + (h - k) + ' ' + b + ' ' + (h - r) + 'L' + b + ' ' + f + 'C' + b + ' ' + f * 0.4 + ' ' + (b + f * 0.4) + ' 0 ' + (b + f) + ' 0Z';
+  }
+  medir() {
+    if (!this.dock) return;
+    this.piezas = Array.from(this.dock.children).map((el) => ({ el, x: el.offsetLeft, w: el.offsetWidth, f: el.classList.contains('app') ? 0.4 : 0.13 }));
+    this.dx = this.dock.offsetLeft; this.dw = this.dock.offsetWidth;
+  }
+  anima() { if (!this.raf) { this.tAnt = performance.now(); this.raf = requestAnimationFrame(this.paso); } }
+  pasoOla(t) {
+    this.raf = 0;
+    if (!this.dock) return;
+    if (!this.piezas) this.medir();
+    const dt = Math.min(0.034, Math.max(0.001, (t - this.tAnt) / 1000)); this.tAnt = t;
+    for (let i = 0; i < 4; i++) { this.kv += ((this.kT - this.k) * 340 - this.kv * 25) * dt / 4; this.k += this.kv * dt / 4; }
+    this.m += (this.mx - this.m) * (1 - Math.exp(-dt * 24));
+    const quieta = Math.abs(this.kT - this.k) < 0.002 && Math.abs(this.kv) < 0.02; if (quieta) { this.k = this.kT; this.kv = 0; }
+    // Cada pieza crece según su distancia al puntero y empuja a las demás; el dock se ensancha parejo hacia ambos lados.
+    const m = this.m, P = this.piezas; let E = 0, C = 0;
+    P.forEach((p) => { const c = p.x + p.w / 2, g = Math.exp(-(((c - m) / 70) ** 2)); p.s = 1 + p.f * g * this.k; p.e = p.w * (p.s - 1); E += p.e; });
+    C = E / 2;
+    let ac = 0;
+    P.forEach((p) => { const x = ac + p.e / 2 - C; ac += p.e; p.t = x; p.el.style.transform = this.k ? 'translateX(' + x.toFixed(2) + 'px) scale(' + p.s.toFixed(4) + ')' : ''; p.el.style.setProperty('--s', p.s.toFixed(3)); });
+    const forma = { x0: this.dx - C - 240, x1: this.dx + this.dw + E - C - 240, cx: m - 240, amp: 17 * this.k };
+    const sigue = this.pintar(forma, dt);
+    if (!quieta || Math.abs(this.mx - m) > 0.1 || sigue) this.anima();
+  }
+  // Efecto genio: la ventana se dibuja fila por fila; el borde de abajo llega primero al dock y arrastra al resto por un embudo.
+  // dir 1 minimiza y -1 restaura. Se puede invertir a mitad de camino. Devuelve false si no hay con qué dibujar.
+  genio(dir, fin, lento) {
+    if (!this.lz || this.quieto.matches || !this.captura || !this.captura.complete || !this.captura.naturalWidth) return false;
+    if (!this.rafG) { this.gp = dir > 0 ? 0 : 1; this.lz.width = 836 * 2; this.lz.height = 570 * 2; this.foto = this.retrato(); this.tG = performance.now(); }
+    this.gDir = dir; this.gFin = fin; this.gDur = lento ? 3 : 0.56;
+    if (!this.rafG) { this.trazar(this.gp); this.rafG = requestAnimationFrame(this.pasoG); }
+    return true;
+  }
+  retrato() {
+    const c = document.createElement('canvas'); c.width = 1600; c.height = 904; const x = c.getContext('2d'); x.scale(2, 2);
+    x.beginPath(); x.roundRect(0, 0, 800, 452, 14); x.clip(); x.drawImage(this.captura, 0, 0, 800, 452);
+    const g = x.createLinearGradient(330, 0, 470, 452); this.aro.forEach(([p, k]) => g.addColorStop(p, k));
+    x.beginPath(); x.roundRect(0.75, 0.75, 798.5, 450.5, 13.25); x.strokeStyle = g; x.lineWidth = 1.5; x.stroke();
+    return c;
+  }
+  // Explorador de Windows 11 en vectores: nítido a cualquier tamaño. Solo la barra de título sigue al fondo, como hace Mica en Windows.
+  explorador(H, T) {
+    const m = (s, l) => 'hsl(' + H + ',' + Math.round(T * s) + '%,' + l + '%)', B = '#4cc2ff', G = '#e4e4e4', L = '#3a3a3a';
+    const tx = (x, y, s, o = {}) => '<text x="' + x + '" y="' + y + '" font-size="' + (o.z ?? 12) + '" fill="' + (o.c ?? '#fff') + '"' + (o.w ? ' font-weight="' + o.w + '"' : '') + (o.a ? ' text-anchor="' + o.a + '"' : '') + '>' + s + '</text>';
+    const li = (d, c = G, w = 1.1) => '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
+    const re = (x, y, w, h, c, q = 0) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + q + '" fill="' + c + '"/>';
+    const en = (x, y, d) => '<g transform="translate(' + x + ' ' + y + ')">' + d + '</g>';
+    const baja = li('M8 1.5v9M4 7l4 4 4-4', 'url(#v)', 1.7) + li('M2.5 14.5h11', 'url(#v)', 1.7);
+    const foto = re(1, 1, 14, 14, 'url(#a)', 2) + '<path d="M2.5 13L8 7.2 13.500 13z" fill="#fff"/><circle cx="11.500" cy="4.500" r="1.200" fill="#fff"/>';
+    const carpeta = '<path d="M0 3.500Q0 2 1.500 2H5.500L7.500 4H14.500Q16 4 16 5.500V8H0z" fill="#f0a30a"/>' + re(0, 5, 16, 9.500, 'url(#f)', 1.3);
+    const hoja = '<path d="M2.500 1.500Q2.500.5 3.500.5H10L13.500 4V14.500Q13.500 15.500 12.500 15.500H3.500Q2.500 15.500 2.500 14.500z" fill="#f4f4f4"/><path d="M10 .5V4H13.500z" fill="#c4c4c4"/>';
+    const ic = {
+      casa: '<path d="M3 7.500V14.500H6.500V10.500H9.500V14.500H13V7.500L8 3z" fill="#d6d6d6"/>' + li('M1.300 8L8 2 14.700 8', '#f7831d', 2), foto, baja, carpeta,
+      gal: re(3, 3, 13, 13, '#0a5ca8', 2) + re(0, 0, 14, 14, 'url(#a)', 2) + '<path d="M1.500 12L7 6.200 12.500 12z" fill="#fff"/><circle cx="10.500" cy="3.500" r="1.100" fill="#fff"/>',
+      esc: re(0, 2, 16, 12, 'url(#e)', 1.5) + re(2, 4.5, 1.6, 1.6, '#fff') + re(2, 7.5, 1.6, 1.6, '#fff') + re(11, 12, 3.5, 1, '#d8f4ff'),
+      doc: re(2, 0, 12, 16, 'url(#d)', 1.5) + li('M4.500 5h3M4.500 7.500h3M4.500 10h7M4.500 12.300h7', '#fff', 1.1) + re(9, 4.3, 2.8, 3.6, '#fff'),
+      mus: '<circle cx="8" cy="8" r="8" fill="url(#m)"/>' + li('M8 10.700V4.300L11 5.500', '#fff', 1.4) + '<circle cx="6.500" cy="10.700" r="1.900" fill="#fff"/>',
+      vid: re(1, 1, 14, 14, 'url(#p)', 2) + '<path d="M6 5L11 8 6 11z" fill="#fff"/>' + [3, 6.200, 9.400, 12.200].map((y) => re(2.2, y, 1.3, 1.3, '#4c1d95') + re(12.5, y, 1.3, 1.3, '#4c1d95')).join(''),
+      mp4: hoja + '<circle cx="8" cy="9" r="4" fill="#e8622c"/><circle cx="8" cy="9" r="2.600" fill="#222"/><path d="M7.200 7.700L9.500 9 7.200 10.300z" fill="#fff"/>',
+      pdf: hoja + re(1, 7, 11, 5.5, '#d93025', 1) + '<text x="6.500" y="11.400" font-size="4.600" font-weight="700" fill="#fff" text-anchor="middle">PDF</text>',
+      png: hoja + en(3.8, 5.5, re(0, 0, 8.4, 7.5, 'url(#a)', 1) + '<path d="M1 6.700L4.200 3 7.400 6.700z" fill="#fff"/>'),
+      zip: carpeta + re(7, 5, 2.2, 9.5, '#7a5a10') + re(7.4, 9, 1.4, 2, '#fff')
+    };
+    const pin = '<path d="M7.200.8L11.200 4.800 9.900 5.500 8 7.500 7.700 10 5 7.300 1.200 11 .8 10.700 4.500 6.900 2 4.300 4.500 4 6.500 2.100z" fill="#9aa3aa"/>';
+    const cab = (x, y, c = '#fff') => li('M' + x + ' ' + (y - 4) + 'l4 4-4 4', c, 1.3), abajo = (x, y) => li('M' + x + ' ' + y + 'l3 3 3-3', '#b5b5b5');
+    let o = re(0, 0, 1000, 565, '#191919') + re(0, 0, 1000, 40, m(0.75, 8)) + '<path d="M0 40Q6 40 6 34V16Q6 8 14 8H238Q246 8 246 16V34Q246 40 252 40H1000V88H0z" fill="' + m(0.36, 14) + '"/>';
+    o += en(14, 16, baja) + tx(40, 28.5, 'Descargas', { w: 600 }) + li('M222 20l8 8M230 20l-8 8') + li('M264 24h10M269 19v10');
+    o += li('M880 16h10', '#fff', 1) + '<rect x="926.500" y="11.500" width="9" height="9" rx="1" fill="none" stroke="#fff"/>' + li('M972 11l10 10M982 11l-10 10', '#fff', 1);
+    o += li('M19 64h12M24 59l-5 5 5 5', '#7d8288', 1.2) + li('M67 64h12M74 59l5 5-5 5', '#7d8288', 1.2) + li('M121 70V58M116 63l5-5 5 5', '#fff', 1.2) + li('M174.500 62a6 6 0 1 0 .3 3M175 58v4h-4', '#fff', 1.2);
+    o += re(199, 48, 524, 32, m(0.3, 19), 4) + re(731, 48, 259, 32, m(0.3, 19), 4);
+    o += '<rect x="213" y="57" width="14" height="11" rx="2" fill="none" stroke="' + G + '" stroke-width="1.300"/>' + li('M216 71h8') + cab(248, 64) + tx(272, 69, 'Este equipo', { z: 14 }) + cab(363, 64) + tx(386, 69, 'Descargas', { z: 14 });
+    o += tx(746, 69, 'Buscar en Descargas', { z: 14, c: '#c9ccd1' }) + '<circle cx="970" cy="63" r="4.200" fill="none" stroke="#fff" stroke-width="1.200"/>' + li('M973.200 66.200l3.800 3.800', '#fff', 1.2);
+    o += re(0, 88, 1000, 1, L) + re(0, 135, 1000, 1, L) + [105, 398, 596].map((x) => re(x, 97, 1, 32, L)).join('');
+    o += '<circle cx="23" cy="112" r="7.500" fill="none" stroke="' + G + '" stroke-width="1.100"/>' + li('M19.500 112h7M23 108.500v7', B, 1.3) + tx(40, 116.5, 'Nuevo') + abajo(82, 110.5) + li('M127 105l7.500 11M137 105l-7.500 11') + '<g fill="none" stroke="' + B + '" stroke-width="1.200"><circle cx="128" cy="117.500" r="2.500"/><circle cx="136" cy="117.500" r="2.500"/><rect x="178" y="105" width="9" height="11" rx="2"/></g>' + li('M175.500 108.500q-2 0-2 2v6q0 2.500 2.500 2.500h5q2 0 2-1');
+    o += '<g opacity=".45">' + li('M226 119.500h-3q-1.500 0-1.500-1.500v-10.500q0-1.500 1.500-1.500h9q1.500 0 1.500 1.500M225 106v-1.500h5v1.500') + '<rect x="227" y="110" width="8" height="9.500" rx="1.500" fill="none" stroke="' + B + '"/></g>';
+    o += li('M277 106.500h-6q-2 0-2 2v7q0 2 2 2h6M281.500 106.500q2 0 2 2v7q0 2-2 2') + li('M279.200 104v16M277.200 104h4M277.200 120h4M271.500 115l2.500-6.500 2.500 6.500M272.300 113h3.400', B) + li('M322 106h-3q-2 0-2 2v9q0 2 2 2h10q2 0 2-2v-1') + li('M321 115q1-5 6-5v3l5-4.500-5-4.500v3q-6 0-6 8z', B) + li('M365.500 107h13M370 107q0-2.500 2-2.500t2 2.500M367 107l1 12q.1 1 1 1h6q.9 0 1-1l1-12M370.700 110.500v6M373.300 110.500v6');
+    o += li('M420 119v-13M416.500 109.500l3.500-3.500 3.500 3.500') + li('M427.500 105v13M424 114.500l3.500 3.500 3.500-3.500', B) + tx(438, 116.5, 'Ordenar') + abajo(490, 110.5) + li('M526 107h15M526 110.500h15M526 114h15M526 117.500h15', G, 1) + tx(549, 116.5, 'Ver') + abajo(573, 110.5) + [615, 621, 627].map((x) => '<circle cx="' + x + '" cy="112" r="1.500" fill="#fff"/>').join('');
+    o += '<rect x="911.500" y="106.500" width="15" height="11" rx="2.500" fill="none" stroke="' + G + '" stroke-width="1.100"/>' + li('M920.500 106.500h3.500q2.500 0 2.500 2.500v6q0 2.500-2.500 2.500h-3.500zM922.500 109.500h2M922.500 112h2M922.500 114.500h2', B, 1) + tx(935, 116.5, 'Detalles');
+    o += re(0, 141, 137, 31, '#333', 3) + re(9, 220, 120, 1, L) + re(145, 152, 2, 330, '#959595', 1) + re(156, 136, 1, 405, '#2b2b2b');
+    [['casa', 'Inicio', 156], ['gal', 'Galería', 188], ['esc', 'Escritorio', 252, 1], ['baja', 'Descargas', 284, 1], ['doc', 'Documentos', 316, 1], ['foto', 'Imágenes', 348, 1], ['mus', 'Música', 380, 1], ['vid', 'Videos', 412, 1], ['carpeta', 'Proyectos', 444], ['carpeta', 'Trabajo', 476], ['carpeta', 'Facturas', 508]].forEach(([k, n, y, p]) => { o += en(32, y - 8, ic[k]) + tx(53, y + 4.3, n) + (p ? en(123, y - 6, pin) : ''); });
+    o += [429, 573, 693, 773].map((x) => re(x, 136, 1, 26, '#636363')).join('') + li('M498 138l3.500 3 3.500-3', '#8a8a8a') + [[188, 'Nombre'], [436, 'Fecha de modificación'], [580, 'Tipo'], [700, 'Tamaño']].map(([x, n]) => tx(x, 153, n, { c: '#dedede' })).join('');
+    o += li('M165 179l4.500 4.500 4.500-4.500', '#a0a0a0') + tx(179, 186, 'Hoy', { z: 15 }) + '<rect x="172.500" y="196.500" width="597" height="23" fill="#505050" stroke="#c8c8c8"/>';
+    [['mp4', 'Video de referencia.mp4', '5:59 p. m.', 'Archivo MP4', '2.913 KB'], ['png', 'Fondo de pantalla.png', '4:32 p. m.', 'Archivo PNG', '1.246 KB'], ['pdf', 'Guía de estilo.pdf', '2:15 p. m.', 'Documento PDF', '684 KB'], ['zip', 'Iconos.zip', '11:08 a. m.', 'Carpeta comprimida', '318 KB']].forEach((a, i) => { const y = 208 + i * 24, c = i ? '#b9b9b9' : '#e6e6e6'; o += en(176, y - 8, ic[a[0]]) + tx(196, y + 4.3, a[1]) + tx(436, y + 4.3, '22/12/2026 ' + a[2], { c }) + tx(580, y + 4.3, a[3], { c }) + tx(766, y + 4.3, a[4], { c, a: 'end' }); });
+    o += re(0, 541, 1000, 24, '#1c1c1c') + tx(14, 557, '4 elementos') + re(88, 547, 1, 13, '#fff') + tx(98, 557, '1 elemento seleccionado&#160; 2,84 MB') + re(284, 547, 1, 13, '#fff') + '<rect x="944.500" y="542.500" width="22" height="22" fill="#4a4a4a" stroke="#6e6e6e"/>' + li('M950 549h11M950 552.300h11M950 555.600h11M950 559h11', '#fff', 1) + '<rect x="973.500" y="547.500" width="13" height="11" rx="1" fill="none" stroke="#dcdcdc"/>' + re(976, 550, 8, 6, '#fff');
+    const gr = (id, a, b) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"' + '><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="565" viewBox="0 0 1000 565" font-family="\'Segoe UI Variable Text\', \'Segoe UI\', system-ui, sans-serif"><defs>' + gr('a', '#2aa7ee', '#0b62b5') + gr('e', '#3fdbea', '#1271c9') + gr('f', '#ffe38f', '#fbc33c') + gr('d', '#a9bccf', '#64809c') + gr('m', '#f59a4a', '#b5549c') + gr('p', '#b26bf5', '#7a3be0') + '<linearGradient id="v" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="16"><stop stop-color="#37d08a"/><stop offset="1" stop-color="#0fa3a3"/></linearGradient></defs>' + o + '</svg>';
+  }
+  pasoGenio(t) {
+    const dt = Math.min(0.034, Math.max(0, (t - this.tG) / 1000)); this.tG = t;
+    this.gp = Math.min(1, Math.max(0, this.gp + this.gDir * dt / this.gDur)); this.trazar(this.gp);
+    if (this.gDir > 0 ? this.gp < 1 : this.gp > 0) { this.rafG = requestAnimationFrame(this.pasoG); return; }
+    this.rafG = 0; const fin = this.gFin, limpiar = () => { if (!this.rafG && this.lz) { this.lz.getContext('2d').clearRect(0, 0, 1672, 1140); this.sombra.style.opacity = 0; } };
+    fin(); if (this.gDir > 0) limpiar(); else requestAnimationFrame(() => requestAnimationFrame(limpiar));
+  }
+  trazar(p) {
+    const x = this.lz.getContext('2d'), sua = (q) => { q = Math.min(1, Math.max(0, q)); return q * q * (3 - 2 * q); };
+    const a = sua(p / 0.52), b = sua((p - 0.3) / 0.7), pz = this.piezas && this.piezas[1], cx = (pz ? pz.x + pz.w / 2 + (pz.t || 0) : 449) - 320, D = 566, X = 20, Y = 8, W = 800, H = 452;
+    const arriba = Y + (D - Y) * b * b, abajo = Y + H + (D - Y - H) * a, alto = abajo - arriba;
+    x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 836, 570); this.sombra.style.opacity = Math.max(0, 1 - a * 2.2);
+    if (alto < 1) return;
+    x.imageSmoothingQuality = 'medium';
+    for (let y = 0; y < alto; y += 1) {
+      const h = Math.min(1, alto - y), e = a * sua((arriba + y - Y) / (D - Y)), iz = X + (cx - 17 - X) * e, an = W + (34 - W) * e;
+      const sy = y / alto * 904, sh = Math.min(904 - sy, Math.max(1, 904 / alto));
+      x.drawImage(this.foto, 0, sy, 1600, sh, iz, arriba + y, an, h + (y + 1.4 < alto ? 0.4 : 0));
+    }
+  }
+  iniciarGL() {
+    const gl = this.lienzo && this.lienzo.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
+    if (!gl) return false;
+    const vs = '#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fs = `#version 300 es
+precision highp float;
+uniform sampler2D A,B; uniform vec2 ta,tb; uniform float mez,esc,amp,cx,x0,x1,dim; uniform vec4 tinta; out vec4 o;
+const float T=74.,F=130.,R=28.;
+float sd(vec2 p){float q=(p.x-cx)/76.,t=T-amp*exp(-q*q),y=(p.y-t)/(F-t)*(F-T)+T;vec2 h=vec2((x1-x0)*.5,(F-T)*.5),k=abs(vec2(p.x,y)-vec2((x0+x1)*.5,(T+F)*.5))-h+R;return length(max(k,0.))+min(max(k.x,k.y),0.)-R;}
+vec3 uno(sampler2D s,vec2 t,vec2 p){float e=max(1440./t.x,810./t.y);return texture(s,(p-vec2(720.,405.))/(t*e)+.5).rgb;}
+vec3 fondo(vec2 p){vec3 a=uno(B,tb,p);return mez<1.?mix(uno(A,ta,p),a,mez):a;}
+vec3 suave(vec2 p){vec3 c=fondo(p)*2.;for(int i=0;i<8;i++){float g=float(i)*.7854;c+=fondo(p+vec2(cos(g),sin(g))*(i%2==0?2.6:1.5));}return c/10.;}
+void main(){
+ vec2 p=vec2(gl_FragCoord.x,150.*esc-gl_FragCoord.y)/esc,ex=vec2(.5,0.),ey=vec2(0.,.5);
+ float d=sd(p);vec2 g=vec2(sd(p+ex)-sd(p-ex),sd(p+ey)-sd(p-ey));float lg=length(g);d/=max(lg,.4);vec2 n=g/max(lg,.001);
+ float cob=clamp(.5-d*esc,0.,1.);
+ float so=sd(p-vec2(0.,10.)),sombra=.26*(1.-smoothstep(-14.,24.,so))*(1.-cob);
+ if(cob<=0.){o=vec4(0.,0.,0.,sombra);return;}
+ float u=clamp(1.+d/23.5,0.,1.),q=(1.-sqrt(1.-u*u))*49.*smoothstep(0.,.5,lg);
+ vec2 z=p+vec2(240.,660.);
+ vec3 c=vec3(suave(z-n*q).r,suave(z-n*q*.95).g,suave(z-n*q*.9).b)*dim;
+ c=clamp(mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.5),0.,1.);
+ c=mix(c,tinta.rgb,tinta.a);
+ float f=(p.x-x0)/(x1-x0);
+ c+=(1.-c)*(.09*(1.-smoothstep(0.,.4,f))+.05*smoothstep(.7,1.,f)+.1*exp(d/6.)+.1*smoothstep(118.,130.,p.y));
+ float luz=.24+.68*pow(abs(dot(n,normalize(vec2(-.75,-1.)))),3.),filo=smoothstep(-1.9,-.9,d);
+ c+=(1.-c)*filo*luz;
+ o=vec4(c*cob,cob+sombra);
+}`;
+    const pr = gl.createProgram();
+    [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([ty, src]) => { const sh = gl.createShader(ty); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh); });
+    gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const e = 2; this.lienzo.width = 960 * e; this.lienzo.height = 150 * e; gl.viewport(0, 0, 960 * e, 150 * e);
+    const U = {}; ['A', 'B', 'ta', 'tb', 'mez', 'esc', 'amp', 'cx', 'x0', 'x1', 'dim', 'tinta'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+    gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1); gl.uniform1f(U.esc, e);
+    this.lienzo.addEventListener('webglcontextlost', () => { this.sinGL = true; this.anima(); });
+    this.gl = gl; this.U = U; this.tex = {};
+    return true;
+  }
+  textura(k) {
+    if (this.tex[k]) return this.tex[k];
+    const gl = this.gl, im = this.imgs[k], x = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, x);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return (this.tex[k] = { x, w: im.naturalWidth, h: im.naturalHeight });
+  }
+  // Dibuja el vidrio del dock. Sin WebGL queda un desenfoque recortado con la misma ola.
+  pintar(f, dt) {
+    const k = this.fondoActual;
+    if (!this.sinGL && !this.imgs[k]) return false;
+    try {
+      if (!this.sinGL && !this.gl && !this.iniciarGL()) this.sinGL = true;
+      if (!this.sinGL) this.textura(k);
+    } catch (e) { this.sinGL = true; }
+    if (this.sinGL) {
+      const top = (x) => 74 - f.amp * Math.exp(-(((x - f.cx) / 76) ** 2)); let p = 'M' + (f.x0 + 28) + ' 130A28 28 0 0 1 ' + (f.x0 + 28) + ' ' + top(f.x0 + 28).toFixed(1);
+      for (let x = f.x0 + 36; x < f.x1 - 28; x += 8) p += 'L' + x.toFixed(1) + ' ' + top(x).toFixed(1);
+      p += 'L' + (f.x1 - 28) + ' ' + top(f.x1 - 28).toFixed(1) + 'A28 28 0 0 1 ' + (f.x1 - 28) + ' 130Z';
+      if (this.respaldo) { this.respaldo.style.display = 'block'; this.respaldo.style.clipPath = "path('" + p + "')"; } if (this.lienzo) this.lienzo.style.display = 'none';
+      return false;
+    }
+    const gl = this.gl, U = this.U;
+    if (k !== this.kB) { this.kA = this.kB || k; this.kB = k; this.mez = this.kA === k ? 1 : 0; }
+    this.mez = Math.min(1, this.mez + dt / 0.8);
+    const meta = this.tintaMeta, a = 1 - Math.exp(-dt * 7), dimT = this.state.faro ? 0.82 : 1; let dif = Math.abs(dimT - this.dim);
+    if (!this.tinta) this.tinta = meta.slice(); this.tinta = this.tinta.map((v, i) => { dif = Math.max(dif, Math.abs(meta[i] - v)); return v + (meta[i] - v) * a; });
+    this.dim += (dimT - this.dim) * a;
+    const ta = this.textura(this.kA), tb = this.textura(k), e = this.mez * this.mez * (3 - 2 * this.mez);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ta.x); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tb.x);
+    gl.uniform2f(U.ta, ta.w, ta.h); gl.uniform2f(U.tb, tb.w, tb.h); gl.uniform1f(U.mez, e); gl.uniform1f(U.dim, this.dim); gl.uniform4fv(U.tinta, this.tinta);
+    ['x0', 'x1', 'cx', 'amp'].forEach((n) => gl.uniform1f(U[n], f[n]));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return this.mez < 1 || dif > 0.004;
+  }
+  alturaIsla(tab) { return { musica: 194, claude: 192, engram: 192, controles: 188, fondo: 194 }[tab]; }
+  // Lente convexo: cerca del borde, la imagen de atrás se toma de más adentro; los tres canales se separan un poco.
+  lente(key, W, H, w, h, r, B, A, isla) {
+    if (this.lentes[key]) return this.lentes[key];
+    const id = 'lente' + Math.random().toString(36).slice(2, 9), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const cx = cv.getContext('2d'), im = cx.createImageData(W, H), d = im.data, x0 = W / 2, hy = isla ? h : h / 2, y0 = isla ? 0 : h / 2;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const px = x + 0.5 - x0, py = y + 0.5 - y0, qx = Math.abs(px) - w / 2 + r, qy = (isla ? py : Math.abs(py)) - hy + r;
+      const ax = Math.max(qx, 0), ay = Math.max(qy, 0), l = Math.hypot(ax, ay), dist = r - l - Math.min(Math.max(qx, qy), 0);
+      let nx = 0, ny = 0;
+      if (l > 0) { nx = ax / l; ny = ay / l; } else if (qx > qy) nx = 1; else ny = 1;
+      if (px < 0) nx = -nx; if (!isla && py < 0) ny = -ny;
+      const t = dist < 0 ? (isla ? 0 : 1) : Math.max(0, 1 - dist / B), m = 1 - Math.sqrt(1 - t * t), o = (y * W + x) * 4;
+      d[o] = 128 - 127 * nx * m; d[o + 1] = 128 - 127 * ny * m; d[o + 2] = 128; d[o + 3] = 255;
+    }
+    cx.putImageData(im, 0, 0);
+    const url = cv.toDataURL(), S = 'http://www.w3.org/2000/svg', el = (n, a, p) => { const e = document.createElementNS(S, n); Object.keys(a).forEach((k) => e.setAttribute(k, a[k])); p.appendChild(e); return e; };
+    const f = el('filter', { id, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H, 'color-interpolation-filters': 'sRGB' }, this.defs);
+    el('feImage', { href: url, x: 0, y: 0, width: W, height: H, preserveAspectRatio: 'none', result: 'mapa' }, f);
+    [['r', 1, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'], ['g', 0.95, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0'], ['b', 0.9, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0']].forEach(([c, k, v]) => {
+      el('feDisplacementMap', { in: 'SourceGraphic', in2: 'mapa', scale: (A * 2 * k).toFixed(2), xChannelSelector: 'R', yChannelSelector: 'G', result: c + '0' }, f);
+      el('feColorMatrix', { in: c + '0', type: 'matrix', values: v, result: c }, f);
+    });
+    el('feBlend', { in: 'r', in2: 'g', mode: 'screen', result: 'rg' }, f); el('feBlend', { in: 'rg', in2: 'b', mode: 'screen' }, f);
+    const lista = new Image(); lista.src = url;
+    return (this.lentes[key] = lista.decode().catch(() => {}).then(() => 'url(#' + id + ')'));
+  }
+  poner(el, p) { el._lente = p; p.then((v) => { if (el._lente === p) el.style.setProperty('--lente', v); }); }
+  vestir() {
+    if (!this.refracta || !this.defs) return;
+    const raiz = this.defs.parentNode;
+    if (!this.ro) this.ro = new ResizeObserver((es) => es.forEach(({ target: e }) => {
+      const w = e.offsetWidth, h = e.offsetHeight; if (!w || !h) return;
+      const r = Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, h / 2), B = Math.min(28, h * 0.42);
+      this.poner(e, this.lente([w, h, r].join('x'), w, h, w, h, r, B, B * 2.1));
+    }));
+    raiz.querySelectorAll('.fx').forEach((e) => { if (!e._visto) { e._visto = true; this.ro.observe(e); } });
+    const isla = raiz.querySelector('.isla'), S = this.state, abre = (S.fija || S.hover) && !S.faro, h = abre ? this.alturaIsla(S.tab) : 42;
+    if (isla && isla._h !== h) {
+      const antes = isla._h; isla._h = h; clearTimeout(this.cambioLente);
+      const p = abre ? this.lente('isla' + h, 640, 270, 460, h, 32, 32, 66, true) : this.lente('isla42', 640, 270, 260, 42, 18, 17, 34, true);
+      if (abre || !antes) this.poner(isla, p); else this.cambioLente = setTimeout(() => this.poner(isla, p), 380);
+    }
+  }
+  // Tinte adaptable: el mínimo que deja leer texto blanco sobre lo que hay detrás de esa superficie.
+  tinte(k, H, T, x, y, w, h) {
+    const d = this.px[k], l = 0.12, a0 = T / 100 * l, c = (n) => { const q = (n + H / 30) % 12; return l - a0 * Math.max(-1, Math.min(q - 3, 9 - q, 1)); }, base = [c(0), c(8), c(4)];
+    const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), lum = (p, a) => [0.2126, 0.7152, 0.0722].reduce((z, q, i) => z + q * lin(p[i] * (1 - a) + base[i] * a), 0);
+    let a = 0.5;
+    if (d) {
+      const ps = [];
+      for (let j = Math.floor(y / 22.5); j < Math.min(36, (y + h) / 22.5); j++) for (let i = Math.floor(x / 22.5); i < Math.min(64, (x + w) / 22.5); i++) { const o = (j * 64 + i) * 4; ps.push([d[o] / 255, d[o + 1] / 255, d[o + 2] / 255]); }
+      ps.sort((p, q) => lum(p, 0) - lum(q, 0));
+      const p = ps[Math.floor(ps.length * 0.9)];
+      for (a = 0.1; a < 0.8 && lum(p, a) > 0.14; a += 0.02);
+    }
+    this.ultimo = [...base, a];
+    return 'hsla(' + H + ', ' + T + '%, 12%, ' + a.toFixed(2) + ')';
+  }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o), W = this.walls(), WK = Object.keys(W);
+    const f = W[S.f ?? this.props.fondo] ? (S.f ?? this.props.fondo) : 'nieve', t = this.theme(S.pal[f] ?? W[f].fb);
+    const abierta = (S.fija || S.hover) && !S.faro, tab = S.tab, fijar = (o) => { clearTimeout(this.cierre); set({ fija: true, ...o }); }, ver = (k) => () => fijar({ tab: k, fija: true, faro: false, q: '' });
+    const forma = abierta ? this.forma(460, this.alturaIsla(tab), 16, 32) : this.forma(260, 42, 12, 18);
+    const vid = (x, y, w, h) => this.tinte(f, t.H, t.T, x, y, w, h);
+    const v = { musica: vid(28, 662, 300, 128), sistema: vid(1156, 28, 256, 114), semana: vid(1156, 157, 256, 115), pendientes: vid(1156, 287, 256, 208), dock: vid(367, 734, 706, 56), faro: vid(400, 152, 640, 568), isla: abierta ? 'linear-gradient(180deg, ' + vid(410, 0, 460, 90) + ' 60px, ' + vid(410, 90, 460, 102) + ' 120px)' : 'linear-gradient(' + vid(510, 0, 260, 42) + ' 0 0)' };
+    const ar = (l, a) => 'hsla(' + t.H + ', ' + t.T + '%, ' + l + '%, ' + a + ')';
+    this.aro = [[0, ar(90, 0.95)], [0.3, ar(80, 0.62)], [0.7, ar(76, 0.5)], [1, ar(84, 0.85)]];
+    v.aro = 'linear-gradient(163deg, ' + this.aro.map(([p, k]) => k + ' ' + p * 100 + '%').join(', ') + ')';
+    v.sombra = '0 0 0 1px rgba(0,0,0,.34), 0 0 36px ' + ar(62, 0.16) + ', 0 26px 60px rgba(0,0,0,.46)';
+    if (this.tono !== t.H + '/' + t.T) { this.tono = t.H + '/' + t.T; this.captura = new Image(); this.captura.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(this.explorador(t.H, t.T)); }
+    vid(367, 734, 706, 56); this.tintaMeta = this.ultimo; this.fondoActual = f;
+    const D = {
+      win: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+      folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+      globe: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3 3.5 3 14.500 0 18M12 3c-3 3.5-3 14.500 0 18',
+      bag: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2', term: 'M5 7l5 5-5 5M12 17h7',
+      target: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+      graph: 'M4 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M16 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 6.300l8 1.400M6.600 7.900l2.800 8.200M16.800 9.600l-5.500 6.900',
+      spark: 'M12 3v18M3 12h18M5.600 5.600l12.800 12.800M18.400 5.600 5.600 18.400', down: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+      code: 'M8 8l-4 4 4 4M16 8l4 4-4 4', chat: 'M4 5h16v11H9l-5 4z', mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+      sliders: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
+      gear: 'M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100',
+      music: 'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M21 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+      photo: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6', video: 'M3 6h13v12H3zM16 10l5-3v10l-5-3z', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+      moon: 'M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500', restart: 'M4 12a8 8 0 1 0 2.300-5.700M4 4v4h4', power: 'M12 3v9M6.300 6.300a8 8 0 1 0 11.400 0',
+      image: 'M3 5h18v14H3zM21 15l-5-5-9 9', capture: 'M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M9 12h6M12 9v6'
+    };
+    const cerrar = () => set({ faro: false, q: '' });
+    const catalog = [
+      ['Terminal', 'Desarrollo', '#1c2230', D.term], ['Editor de código', 'Desarrollo', '#1d4ed8', D.code], ['Claude', 'Desarrollo', '#D97757', D.spark], ['record-mind', 'Desarrollo', '#475569', D.target], ['Engram View', 'Desarrollo', '#6d28d9', D.graph],
+      ['Navegador', 'Internet', '#0e7490', D.globe], ['Discord', 'Internet', '#4f46e5', D.chat], ['Correo', 'Internet', '#0369a1', D.mail],
+      ['Explorador de archivos', 'Sistema', '#d97706', D.folder], ['Tienda', 'Sistema', '#2563eb', D.bag], ['Configuración', 'Sistema', '#475569', D.gear], ['Descargas', 'Sistema', '#64748b', D.down],
+      ['Spotify', 'Multimedia', '#15803d', D.music], ['Fotos', 'Multimedia', '#be185d', D.photo], ['Videos', 'Multimedia', '#b91c1c', D.video]
+    ].map(([name, cat, bg, d]) => ({ name, cat, bg, d }));
+    const cmds = [
+      { name: 'Cambiar fondo', d: D.image, act: () => fijar({ faro: false, q: '', f: WK[(WK.indexOf(f) + 1) % WK.length], tab: 'fondo', fija: true }) },
+      { name: 'Capturar pendiente en record-mind', d: D.capture, act: () => { cerrar(); if (this.cap) this.cap.focus(); } },
+      { name: 'Bloquear', d: D.lock }, { name: 'Suspender', d: D.moon }, { name: 'Reiniciar', d: D.restart }, { name: 'Apagar', d: D.power }
+    ];
+    const norm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const q = S.q, isCmd = q.trim().startsWith('>'), qq = norm(isCmd ? q.trim().slice(1).trim() : q.trim());
+    const fuzzy = (name) => { const n = norm(name); if (!qq) return 1; if (n.startsWith(qq)) return 3; if (n.includes(qq)) return 2; let i = 0; for (const ch of n) { if (ch === qq[i]) i++; if (i === qq.length) return 1; } return 0; };
+    const res = (isCmd ? cmds.map((c) => ({ ...c, cat: 'Comando', tile: t.ctrl })) : qq ? catalog.map((a) => ({ ...a, tile: a.bg, act: a.name === 'Explorador de archivos' ? () => abrirExp() : undefined })) : [])
+      .map((x) => ({ ...x, sc: fuzzy(x.name) })).filter((x) => x.sc > 0).sort((a, b) => b.sc - a.sc).slice(0, 6)
+      .map((x, i) => ({ name: x.name, cat: x.cat, d: x.d, tile: x.tile, ink: '#fff', hint: i ? '' : 'Enter', bg: i ? 'transparent' : t.ctrl, run: x.act ?? cerrar }));
+    const buscando = isCmd || qq.length > 0;
+    const pin = (n, x) => { const a = catalog.find((c) => c.name === n); return { name: n, bg: a.bg, d: a.d, sz: 20, sw: 1.9, fill: 'none', open: undefined, run: false, ...x }; };
+    // Explorador: '' cerrado, 'min' minimizado, 'sube' restaurándose, 'abre' abierto, 'sale' cerrándose. Con Mayús, el efecto va en cámara lenta.
+    const minimizar = (e) => { clearTimeout(this.finExp); this.genio(1, () => {}, e && e.shiftKey); set({ exp: 'min' }); };
+    const cerrarExp = () => { clearTimeout(this.finExp); set({ exp: 'sale' }); this.finExp = setTimeout(() => set({ exp: '' }), this.quieto.matches ? 0 : 190); };
+    const abrirExp = (e) => {
+      clearTimeout(this.finExp); clearTimeout(this.finBrinco);
+      const va = this.genio(-1, () => set({ exp: 'abre' }), e && e.shiftKey);
+      set({ exp: va ? 'sube' : 'abre', faro: false, q: '', brinca: S.exp === '' }); this.finBrinco = setTimeout(() => set({ brinca: false }), 640);
+    };
+    const ex = { on: S.exp === 'abre' || S.exp === 'sale', img: this.captura.src, cls: 'vw' + (S.exp === 'sale' ? ' vcierra' : ''), min: minimizar, cerrar: cerrarExp };
+    const apps = [
+      { name: 'Faro · buscar y abrir apps', bg: S.faro ? t.ctrl : 'transparent', d: D.win, sz: 27, sw: 1, fill: '#fff', run: false, open: () => this.setState((st) => ({ faro: !st.faro, q: '' })) },
+      pin('Explorador de archivos', { run: S.exp !== '' && S.exp !== 'sale', an: S.brinca ? 'salta' : '', open: S.exp === 'abre' || S.exp === 'sube' ? minimizar : abrirExp }), pin('Navegador', { run: true }), pin('Tienda'), pin('Terminal'), pin('record-mind', { run: true }), pin('Engram View'), pin('Claude', { run: true, open: ver('claude') })
+    ];
+    const hoy = new Date(), es = (o) => hoy.toLocaleDateString('es-CO', o), May = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+    const lunes = new Date(hoy); lunes.setDate(hoy.getDate() - ((hoy.getDay() + 6) % 7));
+    const mm = (n) => Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+    let onda = 'M0 9'; for (let x = 0; x < 504; x += 12) onda += 'Q' + (x + 6) + ' ' + ((x / 12) % 2 ? 16 : 2) + ' ' + (x + 12) + ' 9';
+    const pide = S.permiso === 'pide';
+    const linea = (ys) => 'M2 ' + ys[0] + ys.slice(1).map((y, i) => 'L' + (2 + (i + 1) * 120 / (ys.length - 1)).toFixed(1) + ' ' + y).join('');
+    const ms = [['CPU', '6%', '#fff', [12, 12, 11, 12, 10, 12, 12, 11, 12]], ['GPU', '25%', t.accent, [12, 11, 12, 9, 10, 10, 8, 9, 9]], ['RAM', '64%', '#ffc46b', [8, 8, 7, 8, 8, 6, 6, 5, 5]]];
+    return {
+      t, v, ex, setDefs: this.setDefs, setDock: this.setDock, setLienzo: this.setLienzo, setRespaldo: this.setRespaldo, setGenio: this.setGenio, setSombra: this.setSombra, olaMueve: this.olaMueve, olaSale: this.olaSale, olaFoco: this.olaFoco, olaPierde: this.olaPierde, hoy: { dia: May(es({ weekday: 'long' })), fecha: es({ day: 'numeric', month: 'long', year: 'numeric' }), hora: hoy.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }), num: hoy.getDate(), corto: es({ weekday: 'short' }).replace('.', '').toUpperCase(), mes: es({ month: 'short' }).replace('.', '').toUpperCase(), num2: hoy.getDate() + '/' + (hoy.getMonth() + 1) + '/' + hoy.getFullYear() },
+      semana: ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((l, i) => { const d = new Date(lunes); d.setDate(lunes.getDate() + i); const on = d.getDate() === hoy.getDate(); return { l, n: d.getDate(), bg: on ? '#fff' : 'transparent', fg: on ? t.ink : '#fff' }; }),
+      sistema: ms.map(([k, v, c, ys]) => ({ k, v, c, d: linea(ys), y: ys[ys.length - 1] })),
+      walls: WK.map((k) => ({ src: W[k].src, alt: k === f ? W[k].alt : '', op: k === f ? 1 : 0, label: W[k].label, on: k === f, aro: k === f ? '#fff' : 'transparent', pick: () => set({ f: k }) })),
+      arte: { src: W[f].src, pos: W[f].pos },
+      clip: "path('" + forma + "')", forma, abierta, cerrada: !abierta,
+      entra: this.entrar, sale: this.salir, agarra: this.agarrar, soltar: this.clicEscritorio, abrir: () => fijar({}),
+      enMusica: tab === 'musica', enClaude: tab === 'claude', enEngram: tab === 'engram', enControles: tab === 'controles', enFondo: tab === 'fondo',
+      verMusica: ver('musica'), verClaude: ver('claude'), verControles: ver('controles'), verFondo: ver('fondo'), fondoBg: tab === 'fondo' ? t.ctrl : 'transparent',
+      tabs: [['musica', 'Música', D.music], ['claude', 'Claude Code', D.spark], ['engram', 'Memoria de Engram', D.graph], ['controles', 'Controles', D.sliders]].map(([k, name, d]) => ({ name, d, on: k === tab, op: k === tab ? 1 : 0.7, pt: k === tab ? '#fff' : 'transparent', pick: () => set({ tab: k }) })),
+      icoNota: D.music, icoPlay: S.suena ? 'M6.500 5h4v14h-4zM13.500 5h4v14h-4z' : 'M7 4.500v15l12.500-7.500z', lblPlay: S.suena ? 'Pausar' : 'Reproducir',
+      play: () => this.setState((st) => ({ suena: !st.suena })), inicioCancion: () => set({ seg: 0, suena: true }),
+      disco: S.suena ? 58 : 22, gira: S.suena ? 'running' : 'paused', amp: S.suena ? 'scaleY(1)' : 'scaleY(0.02)', onda,
+      seg: S.seg, pct: (S.seg / 218 * 100).toFixed(2), tIni: mm(S.seg), tFin: '-' + mm(218 - S.seg), buscarSeg: (e) => set({ seg: +e.target.value }),
+      puntos: Array.from({ length: 12 }, (_, i) => { const r = Math.floor(i / 4); return { op: S.suena || r === 2 ? 1 : 0.16, an: S.suena && r < 2 ? 'pt' : 'none', du: (0.7 + ((i * 7) % 5) * 0.14 + (r ? 0.5 : 0)).toFixed(2) + 's', de: '-' + ((i * 5) % 7) * 0.13 + 's' }; }),
+      est: pide ? { c: '#ffb84d', txt: 'Claude pide permiso' } : { c: '#6ee7a0', txt: 'Claude trabajando' }, avisoC: pide ? '#ffb84d' : 'transparent',
+      sesiones: [
+        { n: 'record-mind', e: pide ? 'Quiere ejecutar cargo build' : S.permiso === 'si' ? 'Compilando la versión de entrega' : 'En pausa hasta que respondas', c: pide ? '#ffb84d' : S.permiso === 'si' ? '#6ee7a0' : 'rgba(255,255,255,.45)', pide, si: () => set({ permiso: 'si' }), no: () => set({ permiso: 'no' }) },
+        { n: 'archipel', e: 'Trabajando · renombra los crates de Muelle', c: '#6ee7a0', pide: false }, { n: 'engram-view', e: 'Terminó hace 12 min', c: 'rgba(255,255,255,.45)', pide: false }
+      ],
+      niveles: [['Volumen', 'vol'], ['Brillo', 'bri']].map(([n, k]) => ({ n, v: S[k], set: (e) => set({ [k]: +e.target.value }) })),
+      modos: Object.keys(S.modos).map((n) => ({ n, on: S.modos[n], bg: S.modos[n] ? t.accent : t.ctrl, fg: S.modos[n] ? t.ink : '#fff', toggle: () => set({ modos: { ...S.modos, [n]: !S.modos[n] } }) })),
+      quedan: S.tareas.filter((x) => !x[1]).length,
+      tareas: S.tareas.map(([txt, ok], i) => ({ txt, hecho: ok, bg: ok ? '#fff' : 'transparent', ck: ok ? t.ink : 'transparent', td: ok ? 'line-through' : 'none', op: ok ? 0.7 : 1, toggle: () => set({ tareas: S.tareas.map((x, j) => (j === i ? [x[0], !x[1]] : x)) }) })),
+      nuevo: S.nuevo, onNuevo: (e) => set({ nuevo: e.target.value }), setCap: this.setCap,
+      onNuevoKey: (e) => { if (e.key === 'Enter' && S.nuevo.trim()) set({ nuevo: '', tareas: [[S.nuevo.trim(), false], ...S.tareas].slice(0, 6) }); },
+      apps, tipVis: S.faro ? 'hidden' : 'visible', faro: S.faro, q, cerrar, res, buscando, inicio: !buscando, sinRes: buscando && !res.length, tituloRes: isCmd ? 'Comandos' : 'Resultados',
+      onQ: (e) => set({ q: e.target.value }), onKey: (e) => { if (e.key === 'Escape') cerrar(); if (e.key === 'Enter' && res[0]) res[0].run(); }, setInput: this.setInput,
+      proyectos: [['record-mind', 'Rust · Tauri'], ['engram-view', 'Electron'], ['arkevo', 'Sitio de Arkevo'], ['deskia', 'Escritorio']].map(([name, sub]) => ({ name, sub, run: cerrar })),
+      cats: ['todas', 'Desarrollo', 'Internet', 'Sistema', 'Multimedia'].map((k) => ({ label: k === 'todas' ? 'Todas' : k, fg: k === S.cat ? t.ink : '#fff', bg: k === S.cat ? t.accent : t.ctrl, pick: () => set({ cat: k }) })),
+      grid: catalog.filter((a) => S.cat === 'todas' || a.cat === S.cat).map((a) => ({ ...a, run: a.name === 'Explorador de archivos' ? abrirExp : cerrar })),
+      energia: cmds.slice(2).map((c) => ({ name: c.name, d: c.d, run: cerrar }))
+    };
+  }
+}
+</script>
+</body>
+</html>

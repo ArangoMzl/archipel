@@ -110,7 +110,7 @@ fn state() -> MutexGuard<'static, State> {
 }
 
 fn root() -> Option<PathBuf> {
-    Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Muelle\\Shelf"))
+    Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Archipel\\Shelf"))
 }
 
 /// Tells `window` of every change from now on; 0 stops telling.

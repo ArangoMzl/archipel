@@ -32,9 +32,9 @@ use windows::{
 };
 
 /// The dock's control window: `muelle_shell::dock_link::DOCK_WINDOW_CLASS`.
-const DOCK_WINDOW_CLASS: PCWSTR = w!("MuelleWindow");
+const DOCK_WINDOW_CLASS: PCWSTR = w!("ArchipelWindow");
 /// The message the dock waits for: `muelle::minimize_hook::MESSAGE`.
-const PRE_MINIMIZE: PCWSTR = w!("Muelle.PreMinimize");
+const PRE_MINIMIZE: PCWSTR = w!("Archipel.PreMinimize");
 /// The longest a minimize waits for the dock. A busy dock gives up the
 /// stand-in, never the minimize; a hung one is skipped at once.
 const TIMEOUT_MS: u32 = 150;

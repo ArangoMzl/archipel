@@ -46,7 +46,7 @@ fn intervals_are_bounded_and_unknown_values_cannot_reach_windows() {
 
 #[test]
 fn only_the_gallery_source_is_owned_not_other_windows_slideshows() {
-    let root = Path::new(r"C:\Users\User\AppData\Local\Muelle\Wallpapers");
+    let root = Path::new(r"C:\Users\User\AppData\Local\Archipel\Wallpapers");
     assert!(owns(root, &[root.to_path_buf()]));
     assert!(owns(
         root,

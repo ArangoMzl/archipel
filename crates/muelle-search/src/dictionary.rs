@@ -438,7 +438,7 @@ mod tests {
     fn real_dictionary() {
         let local = std::env::var("LOCALAPPDATA").unwrap();
         let dictionary =
-            Dictionary::open([PathBuf::from(local).join("Muelle\\dictionary")]).unwrap();
+            Dictionary::open([PathBuf::from(local).join("Archipel\\dictionary")]).unwrap();
         for word in [
             "serendipity",
             "dogs",

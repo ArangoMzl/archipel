@@ -287,7 +287,7 @@ impl MultiWindowView {
         // `view` owns the HWND even if subsequent graphics setup fails.
         let hwnd = unsafe {
             let instance = GetModuleHandleW(None)?;
-            let class = w!("MuelleMultiWindowView");
+            let class = w!("ArchipelMultiWindowView");
             RegisterClassW(&WNDCLASSW {
                 lpfnWndProc: Some(multi_window_view_proc),
                 hInstance: instance.into(),
@@ -298,7 +298,7 @@ impl MultiWindowView {
             CreateWindowExW(
                 WS_EX_NOREDIRECTIONBITMAP | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                 class,
-                w!("Muelle window previews"),
+                w!("Archipel window previews"),
                 WS_POPUP,
                 0,
                 0,
@@ -968,7 +968,7 @@ mod tests {
                 CreateWindowExW(
                     WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                     w!("STATIC"),
-                    w!("Muelle preview test"),
+                    w!("Archipel preview test"),
                     WS_OVERLAPPEDWINDOW,
                     -32000,
                     -32000,

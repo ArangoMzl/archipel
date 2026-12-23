@@ -65,6 +65,9 @@ import { WallpaperGallery } from "./WallpaperGallery";
 import { WeatherSettings } from "./WeatherSettings";
 import { type Texts, LANGUAGE_OPTIONS, resolveLanguage, textsFor } from "./i18n";
 
+/** Archipel has no releases or signing key yet: nothing to check. */
+const UPDATES_AVAILABLE = false;
+
 type UpdateState =
   | { kind: "off" }
   | { kind: "checking" }
@@ -532,7 +535,7 @@ export function App() {
             <SettingIcon name="external" size={12} />
           </button>
           {projectError ? <p className="project-error" role="alert">{t.githubError}</p> : null}
-          <div className="sidebar-version"><span>Muelle</span><span>{version ? `v${version}` : ""}</span></div>
+          <div className="sidebar-version"><span>Archipel</span><span>{version ? `v${version}` : ""}</span></div>
         </footer>
       </aside>
 
@@ -1433,7 +1436,7 @@ export function App() {
                   />
                 </Row>
               </Card>
-              <Card title={t.updates}>
+              {UPDATES_AVAILABLE && <Card title={t.updates}>
                 <Row icon={<SettingIcon name="updates" />} label={t.checkUpdates} hint={t.checkUpdatesHint}>
                   <Toggle
                     label={t.checkUpdates}
@@ -1464,7 +1467,7 @@ export function App() {
                     </button>
                   )}
                 </Row>
-              </Card>
+              </Card>}
               <Card>
                 <Row
                   icon={<SettingIcon name="clipboard" />}

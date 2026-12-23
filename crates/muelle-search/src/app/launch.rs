@@ -730,7 +730,7 @@ mod tests {
             unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }
         }
 
-        let class = w!("MuelleLaunchZOrderTest");
+        let class = w!("ArchipelLaunchZOrderTest");
         // SAFETY: Test-local off-screen 1x1 topmost windows destroyed before returning.
         let (card, dock_visual, launcher, mirror) = unsafe {
             let instance = GetModuleHandleW(None)?;

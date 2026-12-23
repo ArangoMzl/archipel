@@ -94,7 +94,7 @@ mod tests {
             CreateWindowExW(
                 WINDOW_EX_STYLE::default(),
                 w!("STATIC"),
-                w!("Muelle host recovery test"),
+                w!("Archipel host recovery test"),
                 WS_POPUP,
                 0,
                 0,

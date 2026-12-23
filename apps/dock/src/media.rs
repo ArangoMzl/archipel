@@ -1472,7 +1472,7 @@ mod native_probe {
             !explorer.is_empty() && explorer != "Microsoft.Windows",
             "{explorer}"
         );
-        assert_eq!(source_name("Muelle.NoSuchApp"), "Muelle");
+        assert_eq!(source_name("Archipel.NoSuchApp"), "Archipel");
     }
 
     #[test]

@@ -44,9 +44,9 @@ use windows::{
     core::{BSTR, HSTRING, Interface, Owned, PCWSTR, PWSTR, w},
 };
 
-const RUN_VALUE: PCWSTR = w!("Muelle");
+const RUN_VALUE: PCWSTR = w!("Archipel");
 const RUN_KEY: PCWSTR = w!(r"Software\Microsoft\Windows\CurrentVersion\Run");
-const MUELLE_KEY: PCWSTR = w!(r"Software\Muelle");
+const MUELLE_KEY: PCWSTR = w!(r"Software\Archipel");
 const MARKER_VALUE: PCWSTR = w!("Autostart");
 
 /// Starts `exe` at every sign-in, or stops doing so (`None`).
@@ -306,7 +306,7 @@ struct ConfigurationLock(Owned<HANDLE>);
 
 impl ConfigurationLock {
     fn acquire(sid: &str) -> windows::core::Result<Self> {
-        let name = HSTRING::from(format!("Global\\Muelle.Autostart.{sid}"));
+        let name = HSTRING::from(format!("Global\\Archipel.Autostart.{sid}"));
         // SAFETY: The handle is owned here. Only the successful wait gives
         // ownership of the mutex, which Drop releases on this same thread.
         unsafe {
@@ -357,12 +357,12 @@ fn run_approved() -> bool {
 }
 
 fn task_name(sid: &str) -> BSTR {
-    BSTR::from(format!("Muelle ({sid})"))
+    BSTR::from(format!("Archipel ({sid})"))
 }
 
 fn legacy_task_name() -> BSTR {
     BSTR::from(format!(
-        "Muelle ({})",
+        "Archipel ({})",
         env::var("USERNAME").unwrap_or_default()
     ))
 }
@@ -459,8 +459,8 @@ fn task_xml(user: &str, exe: &str) -> String {
         r#"<?xml version="1.0" encoding="UTF-16"?>
 <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
-    <Author>Muelle</Author>
-    <Description>Starts the Muelle dock when you sign in. Turn it off in Muelle Settings.</Description>
+    <Author>Archipel</Author>
+    <Description>Starts the Archipel dock when you sign in. Turn it off in Archipel Settings.</Description>
   </RegistrationInfo>
   <Triggers>
     <LogonTrigger>
@@ -614,8 +614,8 @@ mod tests {
 
     #[test]
     fn task_xml_should_escape_the_path_and_keep_normal_priority() {
-        let xml = task_xml(r"PC\Ana", r"C:\Apps & Tools\muelle.exe");
-        assert!(xml.contains(r"<Command>C:\Apps &amp; Tools\muelle.exe</Command>"));
+        let xml = task_xml(r"PC\Ana", r"C:\Apps & Tools\archipel.exe");
+        assert!(xml.contains(r"<Command>C:\Apps &amp; Tools\archipel.exe</Command>"));
         assert!(xml.contains(r"<UserId>PC\Ana</UserId>"));
         assert!(xml.contains("<Priority>4</Priority>"));
         assert!(xml.contains("<LogonTrigger>"));
@@ -661,7 +661,7 @@ mod tests {
         let sid = user_sid()?;
         let exe = env::current_exe()?.to_string_lossy().into_owned();
         let name = BSTR::from(format!(
-            "Muelle autostart test {} {}",
+            "Archipel autostart test {} {}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -740,7 +740,7 @@ mod tests {
                 unsafe {
                     task.SetEnabled(true.into())?;
                 }
-                upgrade_task(folder, &name, r"C:\Other\muelle.exe", &sid)?;
+                upgrade_task(folder, &name, r"C:\Other\archipel.exe", &sid)?;
                 assert_eq!(
                     restart_count()?,
                     0,

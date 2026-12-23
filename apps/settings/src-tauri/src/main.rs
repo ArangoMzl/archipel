@@ -25,7 +25,7 @@ use tauri_plugin_updater::{Update, UpdaterExt};
 
 /// The dock is installed next to this app.
 fn dock_exe() -> io::Result<PathBuf> {
-    Ok(env::current_exe()?.with_file_name("muelle.exe"))
+    Ok(env::current_exe()?.with_file_name("archipel.exe"))
 }
 
 #[tauri::command]
@@ -238,7 +238,7 @@ struct Progress {
     total: Option<u64>,
 }
 
-const RELEASES: &str = "https://github.com/crafter-station/Muelle/releases/";
+const RELEASES: &str = "https://github.com/ArangoMzl/archipel/releases/";
 
 /// The update manifest is not signed (only the installer is), so the only
 /// link it may open is a release page of this repository.
@@ -258,8 +258,7 @@ fn open_release_notes(url: String) -> Result<(), String> {
 #[tauri::command]
 async fn open_repository() -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(|| {
-        launcher::open("https://github.com/crafter-station/Muelle")
-            .map_err(|error| error.to_string())
+        launcher::open("https://github.com/ArangoMzl/archipel").map_err(|error| error.to_string())
     })
     .await
     .map_err(|error| error.to_string())?
@@ -445,7 +444,6 @@ fn show_window(app: &AppHandle, point: Option<(i32, i32)>) {
 }
 
 fn main() {
-    muelle_config::migrate_legacy_folder();
     let background = env::args().any(|arg| arg == UPDATE_ARG);
     // The Start menu entry opens this app: it also brings back a dock the user quit.
     if !background

@@ -47,14 +47,14 @@ use windows::{
     core::{HSTRING, s, w},
 };
 
-const DLL: &str = "muelle_hook.dll";
+const DLL: &str = "archipel_hook.dll";
 
 /// The message `muelle_cbt_proc` sends the dock's window: `wParam` is the
 /// window about to minimize.
 pub fn message() -> u32 {
     static MESSAGE: OnceLock<u32> = OnceLock::new();
     // SAFETY: Registers a constant name.
-    *MESSAGE.get_or_init(|| unsafe { RegisterWindowMessageW(w!("Muelle.PreMinimize")) })
+    *MESSAGE.get_or_init(|| unsafe { RegisterWindowMessageW(w!("Archipel.PreMinimize")) })
 }
 
 struct Hook {
@@ -89,7 +89,7 @@ pub fn set_enabled(on: bool) {
 fn start() -> Option<Hook> {
     let path = std::env::current_exe().ok()?.with_file_name(DLL);
     if !path.is_file() {
-        muelle_shell::log::line("genio: falta muelle_hook.dll; solo el evento de minimizar");
+        muelle_shell::log::line("genio: falta archipel_hook.dll; solo el evento de minimizar");
         return None;
     }
     let (sender, started) = mpsc::channel();
@@ -116,7 +116,7 @@ fn run(path: &std::path::Path, started: &mpsc::Sender<Option<u32>>) {
         // Makes the queue `set_enabled` posts to.
         let _ = PeekMessageW(&mut msg, None, WM_USER, WM_USER, PM_NOREMOVE);
         let Ok(library) = LoadLibraryW(&HSTRING::from(path.as_os_str())) else {
-            muelle_shell::log::line("genio: no se pudo cargar muelle_hook.dll");
+            muelle_shell::log::line("genio: no se pudo cargar archipel_hook.dll");
             let _ = started.send(None);
             return;
         };

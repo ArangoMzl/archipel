@@ -106,7 +106,7 @@ fn main() -> Result<()> {
             Ok(())
         }
         ["--autostart", "on"] => {
-            let exe = env::current_exe().context("no se pudo localizar muelle.exe")?;
+            let exe = env::current_exe().context("no se pudo localizar archipel.exe")?;
             Ok(autostart::set(Some(&exe.to_string_lossy()))?)
         }
         ["--autostart", "off"] => Ok(autostart::set(None)?),
@@ -134,7 +134,7 @@ fn main() -> Result<()> {
 
 fn run_dock(recovered: bool) -> Result<()> {
     // SAFETY: The static name is valid; the handle is released when the process exits.
-    let _single = unsafe { Owned::new(CreateMutexW(None, false, w!("Local\\Muelle.Dock"))?) };
+    let _single = unsafe { Owned::new(CreateMutexW(None, false, w!("Local\\Archipel.Dock"))?) };
     // SAFETY: Reads the thread's last error immediately after the call.
     if unsafe { GetLastError() } == ERROR_ALREADY_EXISTS {
         guard::recover_existing()?;

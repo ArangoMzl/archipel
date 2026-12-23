@@ -818,7 +818,7 @@ mod attention_tests {
             CreateWindowExW(
                 WS_EX_TOOLWINDOW,
                 w!("STATIC"),
-                w!("Muelle badge receiver test"),
+                w!("Archipel badge receiver test"),
                 WS_POPUP,
                 -32000,
                 -32000,
@@ -834,7 +834,7 @@ mod attention_tests {
             CreateWindowExW(
                 WS_EX_APPWINDOW | WS_EX_NOACTIVATE,
                 w!("STATIC"),
-                w!("Muelle native attention test"),
+                w!("Archipel native attention test"),
                 WS_OVERLAPPEDWINDOW,
                 -32000,
                 -32000,

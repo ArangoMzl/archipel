@@ -135,7 +135,7 @@ pub(super) fn create_visual_surface(
         let visual = CreateWindowExW(
             style,
             VISUAL_WINDOW_CLASS,
-            w!("Muelle"),
+            w!("Archipel"),
             WS_POPUP,
             0,
             0,
@@ -262,7 +262,7 @@ pub fn run() -> Result<()> {
         let input = CreateWindowExW(
             base | WINDOW_EX_STYLE::default(),
             class,
-            w!("Muelle"),
+            w!("Archipel"),
             WS_POPUP,
             0,
             0,
@@ -276,7 +276,6 @@ pub fn run() -> Result<()> {
         let (visual, target) = create_visual_surface(&gfx, false)?;
 
         muelle_shell::log::line("inicio: configuración y servicios de Windows");
-        muelle_config::migrate_legacy_folder();
         let config = load_config();
         strings::set_language(config.language);
         crate::appearance::set(config.appearance);
@@ -646,7 +645,7 @@ impl App {
         self.schedule_update();
         let settings = env::current_exe()
             .ok()
-            .map(|exe| exe.with_file_name("muelle-settings.exe"))
+            .map(|exe| exe.with_file_name("archipel-settings.exe"))
             .filter(|path| path.exists());
         if let Some(settings) = settings
             && let Err(error) = std::process::Command::new(settings).arg("--update").spawn()

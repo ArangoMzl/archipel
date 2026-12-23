@@ -2066,7 +2066,7 @@ mod tests {
                     CreateWindowExW(
                         WS_EX_TOOLWINDOW,
                         w!("STATIC"),
-                        &HSTRING::from(format!("Muelle stacking test {index}")),
+                        &HSTRING::from(format!("Archipel stacking test {index}")),
                         WS_OVERLAPPEDWINDOW,
                         x,
                         40,

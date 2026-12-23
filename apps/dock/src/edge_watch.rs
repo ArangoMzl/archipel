@@ -321,7 +321,7 @@ mod tests {
             let window = CreateWindowExW(
                 Default::default(),
                 w!("STATIC"),
-                w!("Muelle edge test"),
+                w!("Archipel edge test"),
                 WS_POPUP,
                 0,
                 0,

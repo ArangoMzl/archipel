@@ -516,7 +516,7 @@ fn create(r: RECT) -> Result<HWND> {
     static CLASS: OnceLock<()> = OnceLock::new();
     unsafe {
         let instance = GetModuleHandleW(None)?;
-        let class = w!("MuelleWeather");
+        let class = w!("ArchipelWeather");
         CLASS.get_or_init(|| {
             RegisterClassW(&WNDCLASSW {
                 lpfnWndProc: Some(procedure),

@@ -29,7 +29,7 @@ use windows::{
 const PROPERTY: PCWSTR = w!("TaskbandHWND");
 /// The class of the window that takes the calls, so the watchdog can tell
 /// a property left behind by a dock that died.
-pub const WINDOW_CLASS: PCWSTR = w!("MuelleTaskband");
+pub const WINDOW_CLASS: PCWSTR = w!("ArchipelTaskband");
 
 /// `ITaskbarList3::SetOverlayIcon`: the button's window in `wParam`, the icon
 /// in `lParam` (null to remove it). The caller may destroy the icon once the

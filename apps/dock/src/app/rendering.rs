@@ -966,7 +966,7 @@ mod placement_tests {
             unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }
         }
 
-        let class = w!("MuelleDockStackZOrderTest");
+        let class = w!("ArchipelDockStackZOrderTest");
         let rect = RECT {
             left: -32_000,
             top: -32_000,

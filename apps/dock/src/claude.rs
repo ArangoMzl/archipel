@@ -30,7 +30,7 @@ use windows::{
 /// Tells the dock that the notices changed.
 pub const CHANGED: u32 = WM_APP + 40;
 /// The command line that makes Muelle act as Claude Code's hook.
-pub const FLAG: &str = "--claude-hook";
+pub const FLAG: &str = "--archipel-claude-hook";
 /// Used by the uninstaller: takes the hooks out of Claude Code's settings.
 pub const REMOVE_FLAG: &str = "--remove-claude-hooks";
 
@@ -62,7 +62,7 @@ pub struct Notice {
 }
 
 fn directory() -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("Muelle\\claude"))
+    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("Archipel\\claude"))
 }
 
 fn now_ms() -> u64 {
@@ -422,7 +422,7 @@ fn edit_file(path: &Path, exe: Option<&String>) -> Result<bool, String> {
     if *object == before {
         return Ok(false);
     }
-    let backup = path.with_extension("json.bak-muelle");
+    let backup = path.with_extension("json.bak-archipel");
     if path.exists() && !backup.exists() {
         std::fs::copy(path, backup).map_err(|error| error.to_string())?;
     }
@@ -542,7 +542,7 @@ mod tests {
         let path = dir.join("settings.json");
         let original = "{\n  \"model\": \"opus\",\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"mine.exe\"\n          }\n        ]\n      }\n    ]\n  },\n  \"env\": {}\n}\n";
         std::fs::write(&path, original)?;
-        let exe = "C:\\Muelle\\muelle.exe".to_owned();
+        let exe = "C:\\Archipel\\archipel.exe".to_owned();
         assert!(edit_file(&path, Some(&exe)).map_err(anyhow::Error::msg)?);
         assert!(!edit_file(&path, Some(&exe)).map_err(anyhow::Error::msg)?);
         let added: Value = serde_json::from_str(&std::fs::read_to_string(&path)?)?;

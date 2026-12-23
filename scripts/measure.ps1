@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Measures Muelle resource usage.
+  Measures Archipel resource usage.
 
 .DESCRIPTION
   Starts a release build of the dock, measures startup time, then records memory,
@@ -14,7 +14,7 @@
   cargo build --release -p muelle; ./scripts/measure.ps1
 #>
 param(
-    [string]$Exe = (Join-Path $env:USERPROFILE '.cargo-target\muelle\release\muelle.exe'),
+    [string]$Exe = (Join-Path $PSScriptRoot '..\target\release\archipel.exe'),
     [int]$IdleSeconds = 10,
     # Startup work (icon cache, taskbar, status watches) settles over the first
     # seconds; sampling earlier counts it as idle use.
@@ -32,19 +32,19 @@ public static class MuelleMeasure {
 '@
 
 if (-not (Test-Path $Exe)) { throw "No existe $Exe. Compila antes: cargo build --release -p muelle" }
-if (Get-Process muelle -ErrorAction SilentlyContinue) { throw 'Ya hay un dock en marcha: ciérralo con `muelle --quit`.' }
+if (Get-Process archipel -ErrorAction SilentlyContinue) { throw 'Ya hay un dock en marcha: ciérralo con `muelle --quit`.' }
 
 $clock = [Diagnostics.Stopwatch]::StartNew()
 Start-Process $Exe -WindowStyle Hidden | Out-Null
 $visibleMs = $null
 while ($clock.ElapsedMilliseconds -lt 10000) {
-    $h = [MuelleMeasure]::FindWindow('MuelleWindow', [NullString]::Value)
+    $h = [MuelleMeasure]::FindWindow('ArchipelWindow', [NullString]::Value)
     if ($h -ne [IntPtr]::Zero -and [MuelleMeasure]::IsWindowVisible($h)) { $visibleMs = $clock.ElapsedMilliseconds; break }
     Start-Sleep -Milliseconds 5
 }
 
 Start-Sleep -Seconds $WarmSeconds   # Let startup and memory trimming finish.
-$procs = Get-CimInstance Win32_Process -Filter "Name='muelle.exe'"
+$procs = Get-CimInstance Win32_Process -Filter "Name='archipel.exe'"
 $cpuBefore = @{}
 foreach ($p in $procs) { $cpuBefore[$p.ProcessId] = (Get-Process -Id $p.ProcessId).TotalProcessorTime }
 Start-Sleep -Seconds $IdleSeconds

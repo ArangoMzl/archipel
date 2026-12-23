@@ -68,7 +68,7 @@ fn original_preference(saved: Option<bool>, known: Option<bool>, current: bool) 
 
 fn state_file() -> PathBuf {
     PathBuf::from(env::var_os("LOCALAPPDATA").unwrap_or_default())
-        .join("Muelle")
+        .join("Archipel")
         .join("taskbar-original")
 }
 
@@ -679,7 +679,7 @@ mod tests {
             let window = CreateWindowExW(
                 Default::default(),
                 w!("STATIC"),
-                w!("Muelle taskbar test"),
+                w!("Archipel taskbar test"),
                 WS_POPUP,
                 0,
                 0,

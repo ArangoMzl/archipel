@@ -5,7 +5,7 @@
 fn main() -> anyhow::Result<()> {
     let arg = std::env::args()
         .nth(1)
-        .ok_or_else(|| anyhow::anyhow!("usage: spike_autostart <muelle.exe path | off>"))?;
+        .ok_or_else(|| anyhow::anyhow!("usage: spike_autostart <archipel.exe path | off>"))?;
     let target = (arg != "off").then_some(arg.as_str());
     match muelle_shell::autostart::set(target) {
         Ok(()) => println!("ok; is_enabled = {}", muelle_shell::autostart::is_enabled()),

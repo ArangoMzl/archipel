@@ -5,16 +5,16 @@
     "targets": [
       "nsis"
     ],
-    "publisher": "Muelle",
+    "publisher": "Archipel",
     "copyright": "Copyright (c) 2026 Muelle contributors",
-    "homepage": "https://github.com/crafter-station/Muelle",
+    "homepage": "https://github.com/ArangoMzl/archipel",
     "shortDescription": "Dock estilo macOS para Windows",
     "category": "Utility",
     "externalBin": [
-      "binaries/muelle"
+      "binaries/archipel"
     ],
     "resources": {
-      "binaries/muelle_hook.dll": "muelle_hook.dll"
+      "binaries/archipel_hook.dll": "archipel_hook.dll"
     },
     "windows": {
       "nsis": {
@@ -30,6 +30,6 @@
         "installerIcon": "icons/icon.ico"
       }
     },
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": false
   }
 }

@@ -11,9 +11,9 @@ use windows::{
     core::{PCWSTR, w},
 };
 
-pub const DOCK_WINDOW_CLASS: PCWSTR = w!("MuelleWindow");
+pub const DOCK_WINDOW_CLASS: PCWSTR = w!("ArchipelWindow");
 /// Name of the registered window message meaning "the configuration file changed".
-pub const CONFIG_CHANGED: PCWSTR = w!("Muelle.ConfigChanged");
+pub const CONFIG_CHANGED: PCWSTR = w!("Archipel.ConfigChanged");
 /// A direct selection in Settings requests a finite preview after reloading.
 pub const PREVIEW_MASCOT: usize = 1;
 /// `true` if a dock is running in this session.

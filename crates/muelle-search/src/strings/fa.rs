@@ -62,7 +62,7 @@ pub const STRINGS: Strings = Strings {
     verb: "فعل",
     adjective: "صفت",
     adverb: "قید",
-    own_settings: "تنظیمات جستجوی Muelle",
+    own_settings: "تنظیمات جستجوی Archipel",
     own_settings_note: "ترجیحات این پنجرهٔ جستجو",
     pages: [
         "نمایشگر",

@@ -37,7 +37,7 @@ pub fn line(text: &str) {
             .name("muelle-log".into())
             .spawn(move || {
                 let path = env::var_os("LOCALAPPDATA")
-                    .map(|folder| Path::new(&folder).join("Muelle").join("muelle.log"));
+                    .map(|folder| Path::new(&folder).join("Archipel").join("archipel.log"));
                 for message in receiver {
                     match message {
                         Message::Line(now, text) => {
@@ -100,7 +100,7 @@ mod tests {
     #[test]
     fn rotation_replaces_the_previous_backup_and_bounds_both_files() -> std::io::Result<()> {
         let folder = env::temp_dir().join(format!("muelle-log-test-{}", std::process::id()));
-        let path = folder.join("muelle.log");
+        let path = folder.join("archipel.log");
         let message = "a".repeat(LINE_LIMIT);
         for _ in 0..200 {
             write_record(&path, SYSTEMTIME::default(), &message)?;

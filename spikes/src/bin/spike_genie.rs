@@ -70,7 +70,7 @@ fn churn(first: HWND, cycles: u32) {
             };
             let Ok(extra) = CreateWindowExW(
                 Default::default(),
-                w!("MuelleSpikeGenie"),
+                w!("ArchipelSpikeGenie"),
                 w!("Genie spike churn"),
                 WS_OVERLAPPEDWINDOW,
                 400,
@@ -117,7 +117,7 @@ fn main() {
         let Ok(instance) = GetModuleHandleW(None) else {
             return;
         };
-        let class = w!("MuelleSpikeGenie");
+        let class = w!("ArchipelSpikeGenie");
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(proc),
             hInstance: instance.into(),

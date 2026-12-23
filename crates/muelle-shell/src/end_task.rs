@@ -359,7 +359,7 @@ mod tests {
             CreateWindowExW(
                 WS_EX_TOOLWINDOW,
                 windows::core::w!("STATIC"),
-                windows::core::w!("Muelle frozen end-task fixture"),
+                windows::core::w!("Archipel frozen end-task fixture"),
                 WS_OVERLAPPEDWINDOW,
                 -32000,
                 -32000,
@@ -390,7 +390,7 @@ mod tests {
                     let added = CreateWindowExW(
                         WS_EX_APPWINDOW | WS_EX_NOACTIVATE,
                         windows::core::w!("STATIC"),
-                        windows::core::w!("Muelle extra window test"),
+                        windows::core::w!("Archipel extra window test"),
                         WS_OVERLAPPEDWINDOW,
                         -32000,
                         -32000,

@@ -114,6 +114,10 @@ pub struct Config {
     /// Genie effect when minimizing. On by default; while enabled, the dock
     /// turns off the system's own window transitions (see plan, "Efecto genio").
     pub genie: bool,
+    /// Load `archipel_hook.dll` into other programs to hear of a minimize
+    /// before it happens. Off by default: Archipel does not inject code unless
+    /// asked; without it the genie flies from the minimize event.
+    pub minimize_hook: bool,
     /// How long the genie takes (issue #27). `Normal` is the original speed.
     pub genie_speed: GenieSpeed,
     /// Minimized windows get a live thumbnail in the right section of the
@@ -557,6 +561,7 @@ impl Default for Config {
             pin_explorer: true,
             magnified_size: 77,
             genie: true,
+            minimize_hook: false,
             genie_speed: GenieSpeed::Fast,
             show_minimized: false,
             show_other_workspaces: false,
@@ -625,8 +630,9 @@ impl Default for Config {
             mascot_character: MascotCharacter::Santa,
             mascot_always_visible: true,
             mascot_break_reminder: false,
-            check_updates: true,
-            auto_update: true,
+            // Archipel has no releases yet: nothing to look for.
+            check_updates: false,
+            auto_update: false,
             language: Language::Auto,
             appearance: Appearance::Auto,
             menu_bar_appearance: None,

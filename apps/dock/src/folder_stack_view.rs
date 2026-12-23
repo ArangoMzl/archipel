@@ -1376,7 +1376,7 @@ fn scrollbar_thumb_height(viewport_height: f32, content_height: f32, min_height:
 }
 
 fn create_window() -> Result<HWND> {
-    let class = w!("MuelleFolderStackView");
+    let class = w!("ArchipelFolderStackView");
     // SAFETY: Registers a lightweight popup class and creates an owned HWND.
     unsafe {
         let instance = GetModuleHandleW(None)?;

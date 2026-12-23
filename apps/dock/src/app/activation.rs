@@ -424,7 +424,7 @@ impl App {
             crate::minimize_hook::set_enabled(false);
             return;
         }
-        crate::minimize_hook::set_enabled(true);
+        crate::minimize_hook::set_enabled(self.config.minimize_hook);
         self.schedule_stand_in();
         let windows = &self.windows;
         self.calmed

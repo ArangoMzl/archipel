@@ -62,7 +62,7 @@ pub const STRINGS: Strings = Strings {
     verb: "fiil",
     adjective: "sıfat",
     adverb: "zarf",
-    own_settings: "Muelle Arama Ayarları",
+    own_settings: "Archipel Arama Ayarları",
     own_settings_note: "Bu arama penceresinin tercihleri",
     pages: [
         "Ekran",

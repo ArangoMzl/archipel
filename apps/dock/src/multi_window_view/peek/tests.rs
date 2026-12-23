@@ -213,7 +213,7 @@ fn native_peek_releases_its_window_and_thumbnail_without_touching_sources() -> R
         CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
             w!("STATIC"),
-            w!("Muelle peek test"),
+            w!("Archipel peek test"),
             WS_OVERLAPPEDWINDOW,
             -32000,
             -32000,
@@ -229,7 +229,7 @@ fn native_peek_releases_its_window_and_thumbnail_without_touching_sources() -> R
         CreateWindowExW(
             WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST,
             w!("STATIC"),
-            w!("Muelle picker test"),
+            w!("Archipel picker test"),
             WS_POPUP,
             -32000,
             -31500,

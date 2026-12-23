@@ -251,14 +251,14 @@ fn live_browser_profiles_publish_usable_metadata() -> Result<(), Box<dyn std::er
 }
 
 #[test]
-#[ignore = "Read-only diagnostic of previously published browser icon locations in Muelle's cache"]
+#[ignore = "Read-only diagnostic of previously published browser icon locations in Archipel's cache"]
 fn cached_browser_profile_avatars_can_be_separated() -> Result<(), Box<dyn std::error::Error>> {
     use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize};
     unsafe {
         CoInitializeEx(None, COINIT_APARTMENTTHREADED).ok()?;
     }
     let folder = PathBuf::from(std::env::var_os("LOCALAPPDATA").ok_or("local app data")?)
-        .join("Muelle/icons");
+        .join("Archipel/icons");
     for entry in fs::read_dir(folder)?
         .filter_map(Result::ok)
         .filter(|entry| entry.file_name().to_string_lossy().starts_with("profile-"))

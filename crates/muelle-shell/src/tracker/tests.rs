@@ -146,7 +146,7 @@ fn fullscreen_geometry_should_follow_content_instead_of_maximized_style()
             }
         }
     }
-    let class = w!("MuelleFullscreenGeometryTest");
+    let class = w!("ArchipelFullscreenGeometryTest");
     // Small virtual displays avoid Windows' maximum tracking-size limit
     // on test machines with smaller monitors or different DPI settings.
     const SCREEN: RECT = RECT {
@@ -367,7 +367,7 @@ fn blocking_browser_should_move_behind_both_windows_of_the_selected_app()
         let window = Fixture(CreateWindowExW(
             ex,
             w!("STATIC"),
-            w!("Muelle browser ordering test"),
+            w!("Archipel browser ordering test"),
             WS_POPUP,
             x,
             100,
@@ -537,18 +537,18 @@ fn normalize_id_should_keep_packaged_app_ids_untouched() {
 
 #[test]
 fn own_executable_matches_shell_workers_but_not_settings() {
-    let own = Some(r"C:\Program Files\Muelle\muelle.exe");
+    let own = Some(r"C:\Program Files\Archipel\archipel.exe");
     assert!(is_own_executable(
-        r"c:\program files\muelle\MUELLE.EXE",
+        r"c:\program files\archipel\archipel.exe",
         own
     ));
     assert!(!is_own_executable(
-        r"C:\Program Files\Muelle\muelle-settings.exe",
+        r"C:\Program Files\Archipel\archipel-settings.exe",
         own
     ));
     assert!(!is_own_executable(r"C:\Windows\explorer.exe", own));
     assert!(!is_own_executable(
-        r"C:\Program Files\Muelle\muelle.exe",
+        r"C:\Program Files\Archipel\archipel.exe",
         None
     ));
 }
@@ -583,7 +583,7 @@ fn request_close_window_posts_sc_close_and_reaches_wm_close_via_default_proc()
         unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }
     }
 
-    let class_name = w!("MuelleCloseWindowProbe");
+    let class_name = w!("ArchipelCloseWindowProbe");
     let wc = WNDCLASSW {
         lpfnWndProc: Some(probe_proc),
         lpszClassName: class_name,

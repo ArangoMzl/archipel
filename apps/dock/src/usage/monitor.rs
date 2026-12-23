@@ -48,7 +48,7 @@ fn cache_path() -> Option<PathBuf> {
     if cfg!(test) {
         return None;
     }
-    Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Muelle\\usage.json"))
+    Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Archipel\\usage.json"))
 }
 
 /// A reading whose main window has already reset says nothing any more.

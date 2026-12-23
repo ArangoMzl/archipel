@@ -9,7 +9,7 @@ license.workspace = true
 workspace = true
 
 [lib]
-name = "muelle_hook"
+name = "archipel_hook"
 crate-type = ["cdylib"]
 
 [dependencies]

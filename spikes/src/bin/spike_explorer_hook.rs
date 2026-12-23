@@ -53,7 +53,7 @@ fn note(text: String) {
 unsafe extern "system" fn dock_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
     // SAFETY: Registered message name; read-only window queries.
     unsafe {
-        if msg == RegisterWindowMessageW(w!("Muelle.PreMinimize")) {
+        if msg == RegisterWindowMessageW(w!("Archipel.PreMinimize")) {
             let target = HWND(wp.0 as *mut _);
             let mut class = [0u16; 64];
             let n = GetClassNameW(target, &mut class) as usize;
@@ -130,13 +130,13 @@ fn main() {
         let class = WNDCLASSW {
             lpfnWndProc: Some(dock_proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleWindow"),
+            lpszClassName: w!("ArchipelWindow"),
             ..Default::default()
         };
         RegisterClassW(&class);
         let Ok(dock) = CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-            w!("MuelleWindow"),
+            w!("ArchipelWindow"),
             w!("spike"),
             WS_POPUP,
             0,
@@ -201,7 +201,7 @@ fn main() {
                     0,
                     SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
                 );
-                let found = FindWindowW(w!("MuelleWindow"), None).unwrap_or_default();
+                let found = FindWindowW(w!("ArchipelWindow"), None).unwrap_or_default();
                 if let Ok(mut log) = LOG.lock() {
                     log.clear();
                 }

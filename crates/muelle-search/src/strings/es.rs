@@ -62,7 +62,7 @@ pub const STRINGS: Strings = Strings {
     verb: "verbo",
     adjective: "adjetivo",
     adverb: "adverbio",
-    own_settings: "Ajustes de búsqueda de Muelle",
+    own_settings: "Ajustes de búsqueda de Archipel",
     own_settings_note: "Preferencias de esta ventana de búsqueda",
     pages: [
         "Pantalla",

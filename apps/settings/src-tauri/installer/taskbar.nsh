@@ -1,4 +1,4 @@
-; Restoration belongs to the uninstaller too: muelle.exe may have been removed.
+; Restoration belongs to the uninstaller too: archipel.exe may have been removed.
 ; All calls use the installer's pointer width, not the OS's architecture.
 Var MuelleTaskbarRestored
 Var MuelleDockStopped
@@ -33,9 +33,9 @@ Var MuelleDockStopped
   ; Preserve the calling installer's registers; the result has its own variable.
   System::Store "S"
   StrCpy $MuelleTaskbarRestored 1
-  ; No record means Muelle never took over, or its verified restorer already
+  ; No record means Archipel never took over, or its verified restorer already
   ; completed. Do not alter another desktop tool's styles or guess a preference.
-  ${If} ${FileExists} "$LOCALAPPDATA\Muelle\taskbar-original"
+  ${If} ${FileExists} "$LOCALAPPDATA\Archipel\taskbar-original"
     System::Call 'user32::FindWindowW(w "Shell_TrayWnd", p 0)p.r1'
     StrCpy $5 $1
     ${If} $1 <> 0
@@ -50,7 +50,7 @@ Var MuelleDockStopped
       !insertmacro MUELLE_REVEAL_TASKBAR
     ${Loop}
     ClearErrors
-    FileOpen $0 "$LOCALAPPDATA\Muelle\taskbar-original" r
+    FileOpen $0 "$LOCALAPPDATA\Archipel\taskbar-original" r
     ${If} ${Errors}
       StrCpy $MuelleTaskbarRestored 0
     ${Else}
@@ -100,7 +100,7 @@ Var MuelleDockStopped
     ${EndIf}
     ${If} $MuelleTaskbarRestored = 1
       ClearErrors
-      Delete "$LOCALAPPDATA\Muelle\taskbar-original"
+      Delete "$LOCALAPPDATA\Archipel\taskbar-original"
       ${If} ${Errors}
         StrCpy $MuelleTaskbarRestored 0
       ${EndIf}

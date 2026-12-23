@@ -20,9 +20,9 @@ try {
     # Tauri bundles sidecars from src-tauri/binaries/<name>-<target triple>.exe.
     $binaries = Join-Path $root 'apps/settings/src-tauri/binaries'
     New-Item -ItemType Directory -Force $binaries -ErrorAction Stop | Out-Null
-    Copy-Item (Join-Path $target 'release/muelle.exe') (Join-Path $binaries "muelle-$triple.exe") -Force -ErrorAction Stop
-    # The genie's minimize hook, installed next to muelle.exe (a bundle resource).
-    Copy-Item (Join-Path $target 'release/muelle_hook.dll') (Join-Path $binaries 'muelle_hook.dll') -Force -ErrorAction Stop
+    Copy-Item (Join-Path $target 'release/archipel.exe') (Join-Path $binaries "archipel-$triple.exe") -Force -ErrorAction Stop
+    # The genie's minimize hook, installed next to archipel.exe (a bundle resource).
+    Copy-Item (Join-Path $target 'release/archipel_hook.dll') (Join-Path $binaries 'archipel_hook.dll') -Force -ErrorAction Stop
 
     $configs = @('--config', 'src-tauri/tauri.bundle.conf.json')
     if (-not $env:TAURI_SIGNING_PRIVATE_KEY) {

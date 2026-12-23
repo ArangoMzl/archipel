@@ -411,7 +411,7 @@ impl GroupView {
         // `view` owns the HWND even if the graphics setup below fails.
         let hwnd = unsafe {
             let instance = GetModuleHandleW(None)?;
-            let class = w!("MuelleGroupView");
+            let class = w!("ArchipelGroupView");
             RegisterClassW(&WNDCLASSW {
                 lpfnWndProc: Some(group_view_proc),
                 hInstance: instance.into(),
@@ -422,7 +422,7 @@ impl GroupView {
             CreateWindowExW(
                 WS_EX_NOREDIRECTIONBITMAP | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
                 class,
-                w!("Muelle group"),
+                w!("Archipel group"),
                 WS_POPUP,
                 0,
                 0,
@@ -934,7 +934,7 @@ impl DragGhost {
         // the HWND as soon as it exists.
         let hwnd = unsafe {
             let instance = GetModuleHandleW(None)?;
-            let class = w!("MuelleDragGhost");
+            let class = w!("ArchipelDragGhost");
             RegisterClassW(&WNDCLASSW {
                 lpfnWndProc: Some(ghost_proc),
                 hInstance: instance.into(),
@@ -951,7 +951,7 @@ impl DragGhost {
                     | WS_EX_TOOLWINDOW
                     | WS_EX_NOACTIVATE,
                 class,
-                w!("Muelle"),
+                w!("Archipel"),
                 WS_POPUP,
                 0,
                 0,

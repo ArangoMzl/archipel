@@ -254,9 +254,9 @@ fn load_should_give_older_files_the_new_behavior_defaults() {
     let config = load(&path).ok().flatten().unwrap_or_default();
     assert_eq!(config.icon_size, 56);
     assert!(config.show_indicators && config.show_recents && config.bounce_on_open);
-    assert!(config.check_updates);
-    // Files from before automatic updates get them, like new installs.
-    assert!(config.auto_update);
+    // Archipel: nothing to update from, and no code in other programs.
+    assert!(!config.check_updates && !config.auto_update);
+    assert!(!config.minimize_hook);
     assert!(config.ai_usage);
     assert!(config.menu_bar_music);
     assert!(!config.accessory_battery);
@@ -293,12 +293,12 @@ fn load_should_read_show_minimized() {
 }
 
 #[test]
-fn load_should_read_turned_off_update_checks() {
+fn load_should_read_opted_in_update_checks_and_minimize_hook() {
     let path = scratch("no-update-checks");
     save(&path, &Config::default()).ok();
-    fs::write(&path, r#"{"checkUpdates":false}"#).ok();
+    fs::write(&path, r#"{"checkUpdates":true,"minimizeHook":true}"#).ok();
     let config = load(&path).ok().flatten().unwrap_or_default();
-    assert!(!config.check_updates);
+    assert!(config.check_updates && config.minimize_hook);
 }
 
 #[test]

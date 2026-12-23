@@ -6,6 +6,7 @@ dist/
 *.log
 ejemplos/**
 plan.md
+!/PLAN.md
 FIRMA-DE-CODIGO.md
 .tools/
 ISSUES.md

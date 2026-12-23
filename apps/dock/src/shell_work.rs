@@ -114,7 +114,7 @@ impl Action {
         let owner = HWND::default();
         match self {
             Self::Settings { page, point } => {
-                let settings = env::current_exe()?.with_file_name("muelle-settings.exe");
+                let settings = env::current_exe()?.with_file_name("archipel-settings.exe");
                 let mut command = Command::new(settings);
                 command.arg(format!("--display-point={},{}", point.0, point.1));
                 match page {
@@ -267,7 +267,7 @@ fn notify_failure(message: &'static str) {
                 MessageBoxW(
                     None,
                     &windows::core::HSTRING::from(message),
-                    windows::core::w!("Muelle"),
+                    windows::core::w!("Archipel"),
                     MB_OK | MB_ICONWARNING,
                 );
             }

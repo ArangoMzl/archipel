@@ -301,7 +301,7 @@ pub fn run(dock_id: u32) -> Result<()> {
     unsafe {
         // Only one search process at a time. A restarted dock may start the
         // new one before the old one has noticed, so wait for it briefly.
-        let mutex = CreateMutexW(None, false, w!("Local\\Muelle.Search"))?;
+        let mutex = CreateMutexW(None, false, w!("Local\\Archipel.Search"))?;
         let owned = WaitForSingleObject(mutex, 10_000);
         if owned.0 != 0 && owned.0 != 0x80 {
             return Ok(());
@@ -331,7 +331,7 @@ pub fn run(dock_id: u32) -> Result<()> {
         let window = CreateWindowExW(
             WS_EX_NOREDIRECTIONBITMAP | WS_EX_TOOLWINDOW | WS_EX_TOPMOST,
             search_link::SEARCH_WINDOW_CLASS,
-            w!("Muelle Search"),
+            w!("Archipel Search"),
             WS_POPUP,
             0,
             0,
@@ -1654,7 +1654,7 @@ fn open_settings(window: HWND) {
     hand_over_foreground();
     let settings = std::env::current_exe()
         .ok()
-        .map(|exe| exe.with_file_name("muelle-settings.exe"))
+        .map(|exe| exe.with_file_name("archipel-settings.exe"))
         .filter(|path| path.is_file());
     if let Some(settings) = settings
         && let Err(error) = std::process::Command::new(settings)

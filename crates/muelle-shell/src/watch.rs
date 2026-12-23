@@ -179,7 +179,7 @@ mod tests {
     #[ignore = "Native registry notification test; writes only a temporary test key"]
     fn native_shared_notifications_do_not_duplicate_waits_and_can_rearm() -> Result<()> {
         let path = HSTRING::from(format!(
-            r"Software\MuelleRegistryWatchTest-{}-{}",
+            r"Software\ArchipelRegistryWatchTest-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -215,7 +215,7 @@ mod tests {
             CreateWindowExW(
                 Default::default(),
                 w!("STATIC"),
-                w!("Muelle watch test"),
+                w!("Archipel watch test"),
                 WS_POPUP,
                 -32000,
                 -32000,

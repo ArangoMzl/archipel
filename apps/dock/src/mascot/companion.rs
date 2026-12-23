@@ -80,7 +80,7 @@ static TRACKING: AtomicIsize = AtomicIsize::new(0);
 /// hover and click make it react. While it walks or hops away it is hidden.
 fn create_hit_window(owner: Option<HWND>) -> Result<HWND> {
     static CLASS: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-    let class = w!("MuelleMascotHit");
+    let class = w!("ArchipelMascotHit");
     // SAFETY: The class is registered once; the window is destroyed with
     // its companion.
     unsafe {

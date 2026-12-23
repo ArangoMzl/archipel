@@ -395,7 +395,7 @@ mod native_tests {
             CreateWindowExW(
                 WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
                 w!("STATIC"),
-                w!("Muelle stand-in test"),
+                w!("Archipel stand-in test"),
                 WS_POPUP,
                 100,
                 100,

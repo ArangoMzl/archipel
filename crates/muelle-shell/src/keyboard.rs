@@ -679,7 +679,7 @@ mod tests {
             let window = CreateWindowExW(
                 Default::default(),
                 w!("STATIC"),
-                w!("Muelle keyboard test"),
+                w!("Archipel keyboard test"),
                 WS_POPUP,
                 0,
                 0,

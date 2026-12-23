@@ -99,7 +99,7 @@ struct PersistedPlayback {
 
 impl PersistedPlayback {
     fn default_path() -> Option<PathBuf> {
-        Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Muelle\\local-music.json"))
+        Some(PathBuf::from(env::var_os("LOCALAPPDATA")?).join("Archipel\\local-music.json"))
     }
 
     fn load_from(path: &Path) -> Option<Self> {

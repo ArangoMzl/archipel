@@ -60,11 +60,11 @@ const REPLACE_AGAIN_AFTER: Duration = Duration::from_secs(10 * 60);
 const CLOSE_TIMEOUT_MS: u32 = 8_000;
 
 fn recovery_event(pid: u32) -> HSTRING {
-    HSTRING::from(format!("Local\\Muelle.Recover.{pid}"))
+    HSTRING::from(format!("Local\\Archipel.Recover.{pid}"))
 }
 
 fn ready_event(pid: u32) -> HSTRING {
-    HSTRING::from(format!("Local\\Muelle.GuardReady.{pid}"))
+    HSTRING::from(format!("Local\\Archipel.GuardReady.{pid}"))
 }
 
 pub struct Channels {
@@ -86,7 +86,7 @@ pub fn request_restart(pid: u32) -> Result<()> {
         // covers device creation failing before the child guard has started.
         anyhow::ensure!(
             WaitForSingleObject(*ready, 2_000) == WAIT_OBJECT_0,
-            "el guardián de Muelle no confirmó que esté preparado"
+            "el guardián de Archipel no confirmó que esté preparado"
         );
         let event = Owned::new(OpenEventW(EVENT_MODIFY_STATE, false, &recovery_event(pid))?);
         SetEvent(*event)?;
@@ -104,7 +104,7 @@ pub fn recover_existing() -> Result<()> {
             unsafe {
                 GetWindowThreadProcessId(window, Some(&mut pid));
             }
-            request_restart(pid).context("no se pudo recuperar la instancia de Muelle")?;
+            request_restart(pid).context("no se pudo recuperar la instancia de Archipel")?;
             muelle_shell::log::line(
                 "segunda apertura: se solicita recuperar la instancia existente",
             );
@@ -112,7 +112,7 @@ pub fn recover_existing() -> Result<()> {
         }
         std::thread::sleep(Duration::from_millis(100));
     }
-    anyhow::bail!("Muelle aún está iniciándose o cerrándose; vuelve a abrirlo en unos segundos")
+    anyhow::bail!("Archipel aún está iniciándose o cerrándose; vuelve a abrirlo en unos segundos")
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -189,7 +189,7 @@ pub fn spawn(recovered: bool) -> Result<Channels> {
             &ready_event(std::process::id()),
         )?)
     };
-    let exe = env::current_exe().context("no se pudo localizar muelle.exe")?;
+    let exe = env::current_exe().context("no se pudo localizar archipel.exe")?;
     // Creating a process maps and scans its image synchronously; just after
     // sign-in, while antivirus is still starting, that took 1.6 s on the UI's
     // critical path. The dock does not need the guard to draw: it only hides
@@ -213,7 +213,7 @@ pub fn spawn(recovered: bool) -> Result<Channels> {
 /// from the dock's process tree and job object, then exits immediately so the
 /// watchdog survives Task Manager's "End task" on the dock group.
 pub fn launch_detached(pid: u32, recovered: bool) -> Result<()> {
-    let exe = env::current_exe().context("no se pudo localizar muelle.exe")?;
+    let exe = env::current_exe().context("no se pudo localizar archipel.exe")?;
     spawn_detached(&exe, FLAG, pid, recovered).context("no se pudo lanzar el guardián desacoplado")
 }
 
@@ -309,7 +309,7 @@ pub fn run(pid: u32, recovered: bool) -> Result<()> {
     let restart = match watch(pid, *process, *recovery, recovered) {
         Ok(restart) => restart,
         Err(error) => {
-            muelle_shell::log::line(&format!("no se pudo supervisar Muelle: {error:#}"));
+            muelle_shell::log::line(&format!("no se pudo supervisar Archipel: {error:#}"));
             false
         }
     };
@@ -319,14 +319,14 @@ pub fn run(pid: u32, recovered: bool) -> Result<()> {
     // Never race the previous instance's mutex or the old guard's restoration.
     // A logoff/shutdown must not start a replacement during session teardown.
     if restart && unsafe { GetSystemMetrics(SM_SHUTTINGDOWN) } == 0 {
-        let exe = env::current_exe().context("no se pudo localizar muelle.exe")?;
+        let exe = env::current_exe().context("no se pudo localizar archipel.exe")?;
         Command::new(exe)
             .arg(crate::recovery::RECOVERED_FLAG)
             // The guard runs at IDLE priority; the replacement UI must not
             // inherit it or its animations/startup would be starved under load.
             .creation_flags(DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | NORMAL_PRIORITY_CLASS.0)
             .spawn()
-            .context("no se pudo reiniciar Muelle tras recuperar el escritorio")?;
+            .context("no se pudo reiniciar Archipel tras recuperar el escritorio")?;
         muelle_shell::log::line("escritorio recuperado; se inicia una interfaz gráfica nueva");
     }
     muelle_shell::log::flush();
@@ -423,7 +423,7 @@ fn stop_dock(pid: u32, process: HANDLE, timeout: u32) -> Result<bool> {
             WAIT_OBJECT_0 => Ok(true),
             WAIT_TIMEOUT => {
                 muelle_shell::log::line(
-                    "cierre de recuperación agotó su plazo; se finaliza solo la instancia anterior de Muelle",
+                    "cierre de recuperación agotó su plazo; se finaliza solo la instancia anterior de Archipel",
                 );
                 if let Err(error) = TerminateProcess(process, 1)
                     && WaitForSingleObject(process, 0) != WAIT_OBJECT_0

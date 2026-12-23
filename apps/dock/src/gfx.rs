@@ -2138,7 +2138,7 @@ mod recovery_tests {
             assert!(text_reads_rtl(text), "{text}");
         }
         for text in [
-            "Muelle",
+            "Archipel",
             "Claude Code (العربية)",
             "简体中文",
             "हिन्दी",

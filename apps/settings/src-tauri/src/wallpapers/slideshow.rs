@@ -13,7 +13,7 @@ const INTERVALS: [u32; 10] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 /// data so closing/uninstalling Muelle cannot break a slideshow the user chose.
 pub(super) fn gallery_dir() -> Result<PathBuf, String> {
     env::var_os("LOCALAPPDATA")
-        .map(|root| PathBuf::from(root).join("Muelle Wallpapers"))
+        .map(|root| PathBuf::from(root).join("Archipel Wallpapers"))
         .ok_or_else(|| "The local application data folder is unavailable".into())
 }
 

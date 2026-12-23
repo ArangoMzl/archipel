@@ -1931,7 +1931,7 @@ fn sprite(gfx: &Gfx, image: &IconImage) -> Result<SpriteVisual> {
 /// after. Before Windows 10 2004 the call fails and the window is captured.
 fn create_window(rect: RECT, owner: Option<HWND>, place: Place) -> Result<HWND> {
     static CLASS: std::sync::OnceLock<()> = std::sync::OnceLock::new();
-    let class = w!("MuelleMascot");
+    let class = w!("ArchipelMascot");
     // SAFETY: The class is registered once; the window is destroyed by
     // `Mascot::drop`, or by the caller if building the act fails.
     unsafe {

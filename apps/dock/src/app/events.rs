@@ -1362,7 +1362,7 @@ mod backdrop_tests {
             CreateWindowExW(
                 WS_EX_TOOLWINDOW,
                 w!("STATIC"),
-                w!("Muelle backdrop regression"),
+                w!("Archipel backdrop regression"),
                 WS_POPUP,
                 0,
                 0,

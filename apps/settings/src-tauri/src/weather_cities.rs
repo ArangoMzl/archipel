@@ -87,7 +87,7 @@ fn search(query: &str, language: &str) -> Result<Vec<WeatherCity>, String> {
         .connect_timeout(Duration::from_secs(3))
         .timeout(Duration::from_secs(10))
         .retry(reqwest::retry::never())
-        .user_agent("Muelle/city-search")
+        .user_agent("Archipel/city-search")
         .build()
         .map_err(|_| "unavailable")?;
     let mut url = reqwest::Url::parse("https://geocoding-api.open-meteo.com/v1/search")

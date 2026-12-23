@@ -162,7 +162,7 @@ pub fn is_launcher(hwnd: HWND) -> bool {
     let length =
         unsafe { windows::Win32::UI::WindowsAndMessaging::GetClassNameW(hwnd, &mut class) };
     let length = usize::try_from(length).unwrap_or(0);
-    String::from_utf16_lossy(&class[..length]) == "MuelleSearchWindow"
+    String::from_utf16_lossy(&class[..length]) == "ArchipelSearchWindow"
 }
 
 pub(super) fn fullscreen_owner_chain(mut hwnd: HWND, screen: RECT) -> bool {

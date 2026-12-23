@@ -108,7 +108,7 @@ fn main() -> windows::core::Result<()> {
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleSpikeCaptureExclude"),
+            lpszClassName: w!("ArchipelSpikeCaptureExclude"),
             ..Default::default()
         });
         // The mascot's styles (`mascot::create_window`).
@@ -125,7 +125,7 @@ fn main() -> windows::core::Result<()> {
                 | WS_EX_TOPMOST
                 | WS_EX_TOOLWINDOW
                 | WS_EX_NOACTIVATE,
-            w!("MuelleSpikeCaptureExclude"),
+            w!("ArchipelSpikeCaptureExclude"),
             w!(""),
             WS_POPUP,
             X,

@@ -147,7 +147,7 @@ const WINDOW_CLASS: PCWSTR = muelle_shell::dock_link::DOCK_WINDOW_CLASS;
 /// Dedicated class for the Dock's replaceable visual composition surface so
 /// `FindWindowW(WINDOW_CLASS, ...)` always resolves to the permanent input/control
 /// window and destroying a stale visual HWND never triggers `WM_DESTROY` shutdown.
-const VISUAL_WINDOW_CLASS: PCWSTR = w!("MuelleVisualWindow");
+const VISUAL_WINDOW_CLASS: PCWSTR = w!("ArchipelVisualWindow");
 const APPBAR_CALLBACK: u32 = WM_APP + 1;
 const TASKBAR_TAKEN: u32 = WM_APP + 2;
 const BIN_CHANGED: u32 = WM_APP + 3;

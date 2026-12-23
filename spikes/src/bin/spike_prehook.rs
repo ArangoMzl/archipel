@@ -101,7 +101,7 @@ fn pump(duration: Duration) {
 
 fn hook_loaded() -> bool {
     // SAFETY: Read-only lookup.
-    unsafe { GetModuleHandleW(w!("muelle_hook.dll")) }.is_ok()
+    unsafe { GetModuleHandleW(w!("archipel_hook.dll")) }.is_ok()
 }
 
 fn child() {
@@ -113,13 +113,13 @@ fn child() {
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(plain_proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleSpikePreHookChild"),
+            lpszClassName: w!("ArchipelSpikePreHookChild"),
             ..Default::default()
         });
         let Ok(window) = CreateWindowExW(
             Default::default(),
-            w!("MuelleSpikePreHookChild"),
-            w!("Muelle pre-minimize probe"),
+            w!("ArchipelSpikePreHookChild"),
+            w!("Archipel pre-minimize probe"),
             WS_OVERLAPPEDWINDOW,
             500,
             300,
@@ -142,7 +142,7 @@ fn child() {
             let _ = writeln!(out.lock(), "minimize {start} {end}");
             pump(Duration::from_millis(100));
         }
-        let dock = FindWindowW(w!("MuelleWindow"), PCWSTR::null()).map_or(0, |d| d.0 as isize);
+        let dock = FindWindowW(w!("ArchipelWindow"), PCWSTR::null()).map_or(0, |d| d.0 as isize);
         let _ = writeln!(
             out.lock(),
             "loaded {} (child finds dock {dock:#x})",
@@ -180,25 +180,25 @@ fn main() {
     let Ok(exe) = std::env::current_exe() else {
         return;
     };
-    let dll = exe.with_file_name("muelle_hook.dll");
+    let dll = exe.with_file_name("archipel_hook.dll");
     // SAFETY: Our own windows, hook and child process.
     unsafe {
         let Ok(instance) = GetModuleHandleW(None) else {
             return;
         };
         PRE_MINIMIZE.store(
-            RegisterWindowMessageW(w!("Muelle.PreMinimize")),
+            RegisterWindowMessageW(w!("Archipel.PreMinimize")),
             Ordering::Relaxed,
         );
         RegisterClassW(&WNDCLASSW {
             lpfnWndProc: Some(dock_proc),
             hInstance: instance.into(),
-            lpszClassName: w!("MuelleWindow"),
+            lpszClassName: w!("ArchipelWindow"),
             ..Default::default()
         });
         let Ok(dock) = CreateWindowExW(
             WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
-            w!("MuelleWindow"),
+            w!("ArchipelWindow"),
             w!(""),
             WS_POPUP,
             -10,
@@ -222,7 +222,7 @@ fn main() {
             SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
         );
         let _ = ShowWindow(dock, SW_SHOWNOACTIVATE);
-        let found = FindWindowW(w!("MuelleWindow"), PCWSTR::null()).ok();
+        let found = FindWindowW(w!("ArchipelWindow"), PCWSTR::null()).ok();
         println!(
             "FindWindowW finds this spike's window: {} ({:#x})",
             found == Some(dock),

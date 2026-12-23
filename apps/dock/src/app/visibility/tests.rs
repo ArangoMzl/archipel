@@ -39,7 +39,7 @@ impl Fixture {
             CreateWindowExW(
                 WS_EX_NOACTIVATE | WS_EX_NOREDIRECTIONBITMAP | WS_EX_TOOLWINDOW,
                 w!("STATIC"),
-                w!("Muelle hiding regression"),
+                w!("Archipel hiding regression"),
                 WS_POPUP,
                 -32000,
                 -32000,

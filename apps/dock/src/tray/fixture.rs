@@ -52,7 +52,7 @@ unsafe extern "system" fn procedure(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) 
                     MENU_STATUS.store(1, Ordering::Release);
                 } else if let Ok(menu) = unsafe { CreatePopupMenu() } {
                     unsafe {
-                        let _ = AppendMenuW(menu, MF_STRING, 1, w!("Muelle test menu"));
+                        let _ = AppendMenuW(menu, MF_STRING, 1, w!("Archipel test menu"));
                         MENU_STATUS.store(2, Ordering::Release);
                         let _ = TrackPopupMenu(menu, TPM_RIGHTBUTTON, 200, 200, None, hwnd, None);
                         let _ = DestroyMenu(menu);
@@ -166,14 +166,14 @@ fn run_fixture(with_guid: bool) -> anyhow::Result<()> {
         let class = WNDCLASSW {
             hInstance: instance.into(),
             lpfnWndProc: Some(procedure),
-            lpszClassName: w!("MuelleTrayActionProbe"),
+            lpszClassName: w!("ArchipelTrayActionProbe"),
             ..Default::default()
         };
         RegisterClassW(&class);
         let hwnd = CreateWindowExW(
             WINDOW_EX_STYLE::default(),
             class.lpszClassName,
-            w!("Muelle tray integration probe"),
+            w!("Archipel tray integration probe"),
             WS_OVERLAPPED,
             0,
             0,
@@ -205,7 +205,7 @@ fn run_fixture(with_guid: bool) -> anyhow::Result<()> {
         if !with_guid {
             data.guidItem = GUID::zeroed();
         }
-        let tip: Vec<_> = "Muelle temporary integration probe"
+        let tip: Vec<_> = "Archipel temporary integration probe"
             .encode_utf16()
             .collect();
         data.szTip[..tip.len()].copy_from_slice(&tip);
@@ -415,14 +415,14 @@ fn native_cross_process_context_menu() -> anyhow::Result<()> {
         let class = WNDCLASSW {
             hInstance: instance.into(),
             lpfnWndProc: Some(procedure),
-            lpszClassName: w!("MuelleTrayMenuInvokerProbe"),
+            lpszClassName: w!("ArchipelTrayMenuInvokerProbe"),
             ..Default::default()
         };
         RegisterClassW(&class);
         child.invoker = CreateWindowExW(
             WINDOW_EX_STYLE::default(),
             class.lpszClassName,
-            w!("Muelle tray menu regression test"),
+            w!("Archipel tray menu regression test"),
             WS_OVERLAPPEDWINDOW | WS_VISIBLE,
             40,
             40,
@@ -440,7 +440,7 @@ fn native_cross_process_context_menu() -> anyhow::Result<()> {
     }
     // Real input expires inherited foreground grants. Without it, a newly
     // spawned helper can open a menu even on the unfixed code, hiding #122.
-    println!("Right-click the blank client area of 'Muelle tray menu regression test'");
+    println!("Right-click the blank client area of 'Archipel tray menu regression test'");
     assert!(
         pump_for(Duration::from_secs(60), || MENU_CLICKED
             .load(Ordering::Acquire)),
