@@ -38,6 +38,7 @@ mod rendering;
 mod status_menus;
 mod system_menu;
 mod tint;
+mod vidrio;
 mod visibility;
 mod weather;
 pub(crate) use weather::popup_signal as weather_popup_signal;
@@ -969,6 +970,7 @@ pub(crate) struct App {
     started: bool,
     stage: Option<Stage>,
     backdrop_startup: backdrops::StartupRecovery,
+    vidrio: vidrio::Estado,
     recent_dedup: recent_dedup::RecentDedup,
     hovering: bool,
     hovered: Option<usize>,

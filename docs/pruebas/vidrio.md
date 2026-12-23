@@ -3,7 +3,7 @@
 **Decisión (22 de diciembre de 2026): sí, con un shader propio que mira lo que hay detrás en vivo.**
 El desenfoque de Windows queda como respaldo.
 
-Video: [`vidrio.mp4`](vidrio.mp4). Código: `spikes/src/bin/archipel_vidrio.rs` y `spikes/shaders/vidrio.hlsl`.
+Video: [`vidrio.mp4`](vidrio.mp4). Código: `spikes/src/bin/archipel_vidrio.rs` y `crates/archipel-vidrio/shaders/vidrio.hlsl`.
 
 ```powershell
 cargo run --release -p spikes --bin archipel_vidrio -- ventanas 10 ola
@@ -41,7 +41,7 @@ Windows 11 26300, 1920×1080 a 100 Hz, gráficos AMD integrados. Todo el equipo,
 | CPU con una ventana moviéndose | 1 a 3 % de un núcleo |
 | CPU con la ola en marcha | 11 a 12 % de un núcleo, a 100 cuadros por segundo |
 | GPU por cuadro | 0,4 a 0,6 ms de los 10 disponibles |
-| Memoria | 25 a 27 MB; 22 son del dispositivo gráfico, que el dock ya tiene |
+| Memoria | 25 a 27 MB; 22 son del dispositivo gráfico propio |
 | Atraso al arrastrar rápido (sin la ola) | Mediana 0 px, máximo un cuadro (42 px a unos 1.500 px/s) |
 | Texto blanco sobre ventana blanca | Contraste 5,5:1 en el centro |
 
@@ -49,6 +49,9 @@ En total, con una ventana moviéndose, el vidrio suma unos 6 puntos de GPU sobre
 sobre el desenfoque de Windows. Con todo quieto no se distingue de no tener nada.
 
 ## Lo que falta cuidar al integrarlo
+
+La cola de cuadros, la CPU de la ola, el límite de 30 y los shaders ya se resolvieron en la
+[prueba de la ola](ola.md).
 
 - **Ola y ventana moviéndose a la vez:** el vidrio se atrasa algo más, porque se acumulan cuadros en cola.
   Hay que limitar la cola a uno.

@@ -1,15 +1,15 @@
 ﻿# Comprueba con el ejecutable real que la barra de tareas vuelve al salir, tras un fallo
 # y con «Finalizar tarea». Oculta la barra unos segundos por caso; tarda menos de un minuto.
 # Usa carpetas de configuración propias en %TEMP% y no toca las del usuario.
-#   powershell -ExecutionPolicy Bypass -File scripts/Test-BarraVuelve.ps1 [-Exe ruta]
-param([string]$Exe = (Join-Path $PSScriptRoot '..\target\release\archipel.exe'))
+#   powershell -ExecutionPolicy Bypass -File scripts/Test-BarraVuelve.ps1 [-Exe ruta] [-Vidrio]
+param([string]$Exe = (Join-Path $PSScriptRoot '..\target\release\archipel.exe'), [switch]$Vidrio)
 $ErrorActionPreference = 'Stop'
 $Exe = (Resolve-Path $Exe).Path
 if (Get-Process archipel -ErrorAction SilentlyContinue) { throw 'Archipel ya está abierto: ciérralo antes de probar.' }
 $raiz = Join-Path $env:TEMP 'archipel-prueba-barra'
 $env:APPDATA = "$raiz\Roaming"; $env:LOCALAPPDATA = "$raiz\Local"
 New-Item -ItemType Directory -Force "$env:APPDATA\Archipel", "$env:APPDATA\Muelle", $env:LOCALAPPDATA | Out-Null
-[IO.File]::WriteAllText("$env:APPDATA\Archipel\config.json", '{"version":1,"aiUsage":false,"weather":false,"mascot":false,"menuBarLocalMusic":false}')
+[IO.File]::WriteAllText("$env:APPDATA\Archipel\config.json", ('{"version":1,"aiUsage":false,"weather":false,"mascot":false,"menuBarLocalMusic":false,"glassRefraction":' + "$Vidrio".ToLower() + '}'))
 $ajena = "$env:APPDATA\Muelle\config.json"; [IO.File]::WriteAllText($ajena, '{"iconSize":33}')
 Add-Type @'
 using System; using System.Runtime.InteropServices;

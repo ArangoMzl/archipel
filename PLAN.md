@@ -91,8 +91,9 @@ Tres prototipos pequeños en `spikes/`, antes de invertir en lo demás.
   detrás, incluidos los fondos de Wallpaper Engine. Quieto no gasta nada medible; con una ventana moviéndose
   detrás, suma unos 6 puntos de GPU en este equipo (el desenfoque de Windows suma 1). El desenfoque de Windows queda de respaldo.
   [Video, medidas y pendientes](docs/pruebas/vidrio.md)
-- [ ] **Borde del dock en ola.** Adelanto: el mismo shader ya mueve el contorno a 100 cuadros por segundo.
-  Falta bajar su uso de CPU y probarlo dentro del dock, con los íconos
+- [x] **Borde del dock en ola: sí.** El contorno sube con el puntero dentro del dock real, con los íconos, a 100
+  cuadros por segundo. Gasta 3 a 6 % de un núcleo mientras se mueve y suma unos 25 MB de memoria. Queda apagado,
+  detrás de `glassRefraction`, hasta la etapa 2. [Video, medidas y pendientes](docs/pruebas/ola.md)
 - [ ] **Borde de las ventanas**
 
 **Termina cuando:** cada prueba tiene un video corto, sus mediciones y una decisión escrita aquí.

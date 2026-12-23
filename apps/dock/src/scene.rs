@@ -1575,6 +1575,18 @@ pub struct Scene {
 }
 
 impl Scene {
+    /// Archipel: shows `surface` under the icons instead of the shadow, glass and
+    /// rim built here; `None` brings them back.
+    pub fn set_plate(&self, surface: Option<&SpriteVisual>) -> Result<()> {
+        for frame in &self.frames {
+            frame.SetIsVisible(surface.is_none())?;
+        }
+        if let Some(surface) = surface {
+            self.root.Children()?.InsertAtBottom(surface)?;
+        }
+        Ok(())
+    }
+
     /// Turns the dock shimmer on or off (the Dock Shimmer Effect setting). It takes effect on
     /// the next `apply` or `set_shimmer_visible`.
     pub fn set_shimmer_enabled(&self, enabled: bool) {

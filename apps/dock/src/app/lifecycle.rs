@@ -371,6 +371,7 @@ pub fn run() -> Result<()> {
             started: false,
             stage: None,
             backdrop_startup: super::backdrops::StartupRecovery::default(),
+            vidrio: super::vidrio::Estado::default(),
             recent_dedup: super::recent_dedup::RecentDedup::default(),
             hovering: false,
             hovered: None,

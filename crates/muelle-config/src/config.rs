@@ -114,6 +114,9 @@ pub struct Config {
     /// Genie effect when minimizing. On by default; while enabled, the dock
     /// turns off the system's own window transitions (see plan, "Efecto genio").
     pub genie: bool,
+    /// Archipel: refract what is behind the dock and let its outline rise with
+    /// the pointer, instead of Windows' own blur. Off until stage 2 is done.
+    pub glass_refraction: bool,
     /// Load `archipel_hook.dll` into other programs to hear of a minimize
     /// before it happens. Off by default: Archipel does not inject code unless
     /// asked; without it the genie flies from the minimize event.
@@ -562,6 +565,7 @@ impl Default for Config {
             magnified_size: 77,
             genie: true,
             minimize_hook: false,
+            glass_refraction: false,
             genie_speed: GenieSpeed::Fast,
             show_minimized: false,
             show_other_workspaces: false,

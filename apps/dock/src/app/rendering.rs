@@ -571,6 +571,7 @@ impl App {
                 }
             })
             .collect();
+        let refracts = self.quiere_vidrio(edge, key.look);
         let scene = Scene::build(
             &self.gfx,
             &SceneInput {
@@ -579,10 +580,11 @@ impl App {
                 theme,
                 scale,
                 frame: window_frame,
-                shimmer_enabled: self.config.dock_shimmer,
+                shimmer_enabled: self.config.dock_shimmer && !refracts,
                 remove_label: self.remove_label.as_ref(),
             },
         )?;
+        self.vidrio.vestir(&self.gfx, &scene, refracts)?;
         let reorder = self.stage.as_ref().and_then(|previous| {
             // Do not interpolate between monitors or on a theme-only rebuild.
             if self.fullscreen
@@ -789,6 +791,11 @@ impl App {
             self.sync_weather();
             return Ok(());
         };
+        #[cfg(feature = "prueba-ola")]
+        {
+            self.cursor = super::vidrio::recorrido(stage.layout.width);
+            self.amount.value = 1.0;
+        }
         let mut state = magnify(
             &stage.layout,
             self.cursor,
@@ -892,6 +899,14 @@ impl App {
             snap: at_rest,
             visible: on_screen,
         })?;
+        self.vidrio.mover(
+            self.visual,
+            stage,
+            &state,
+            (self.cursor, self.amount.value),
+            slide,
+            on_screen,
+        )?;
 
         let visible = !self.fullscreen;
         let window_width = (stage.window_zone.right - stage.window_zone.left) as f32;

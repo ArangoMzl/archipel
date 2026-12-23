@@ -79,7 +79,7 @@ use windows::{
     core::{BOOL, HSTRING, Interface, PCSTR, factory, s, w},
 };
 
-const SHADER: &str = include_str!("../../shaders/vidrio.hlsl");
+const SHADER: &str = include_str!("../../../crates/archipel-vidrio/shaders/vidrio.hlsl");
 /// Aire alrededor de la píldora, en puntos: sombra, ola y muestras del borde.
 const AIRE: [f32; 4] = [44.0, 40.0, 44.0, 40.0];
 const ANCHO: f32 = 706.0;
