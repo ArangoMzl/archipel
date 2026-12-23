@@ -53,7 +53,8 @@ Con «reducir movimiento», no hay ola ni genio.
 ## Ventanas
 
 - El contenido es el de Windows, sin cambios.
-- Un solo filo de 1,5 px pegado a la ventana, con el color del fondo, y una sombra suave.
+- Un solo filo pegado a la ventana, con el color del fondo, y una sombra suave. La maqueta usa 1,5 px; en la app es
+  el borde de Windows, de 1 px a escala 100 % ([por qué](pruebas/bordes.md)).
 - **No usar una banda gruesa alrededor:** se probó con 6 px y se descartó.
 - La maqueta usa esquinas de 14 px. En la app se conservan las de Windows; el motivo está en el plan.
 

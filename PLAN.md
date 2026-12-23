@@ -94,7 +94,9 @@ Tres prototipos pequeños en `spikes/`, antes de invertir en lo demás.
 - [x] **Borde del dock en ola: sí.** El contorno sube con el puntero dentro del dock real, con los íconos, a 100
   cuadros por segundo. Gasta 3 a 6 % de un núcleo mientras se mueve y suma unos 25 MB de memoria. Queda apagado,
   detrás de `glassRefraction`, hasta la etapa 2. [Video, medidas y pendientes](docs/pruebas/ola.md)
-- [ ] **Borde de las ventanas**
+- [x] **Borde de las ventanas: el color de Windows.** Funciona en ventanas ajenas y acompaña sus animaciones. Un filo
+  superpuesto se despega al restaurar, así que se descarta. Los programas de administrador rechazan ambos y conservan
+  su borde. [Video, comparación y pendientes](docs/pruebas/bordes.md)
 
 **Termina cuando:** cada prueba tiene un video corto, sus mediciones y una decisión escrita aquí.
 
@@ -112,7 +114,7 @@ Tres prototipos pequeños en `spikes/`, antes de invertir en lo demás.
 - [ ] Borde con el color del fondo en las ventanas normales, y ninguno en pantalla completa
 - [ ] Ajustar el efecto genio para que se parezca al de la maqueta
 - [ ] Lista de programas excluidos, empezando por los juegos
-- [ ] Devolver todo a su estado al salir
+- [ ] Devolver todo a su estado al salir. Tras un fallo el color se queda puesto: lo limpia el guardián
 
 **Diferencia con la maqueta:** allí las esquinas miden 14 px. En Windows 11 miden unos 8 px y no hay una
 forma oficial de agrandarlas. El plan conserva las de Windows, porque recortar ventanas ajenas suele
@@ -170,6 +172,6 @@ propuestas; se ajustan cuando haya números reales.
 
 ## Decisiones pendientes
 
-1. **Esquinas de las ventanas:** ¿bastan las de Windows? Se decide con el prototipo de la etapa 1.
+1. **Esquinas de las ventanas:** resuelta en la etapa 1. Se usan las de Windows, que el borde sigue sin costo.
 2. **Fondos incluidos:** solo imágenes con licencia clara. «Archipiélago» es nuestro; el del personaje
    de anime y el de Windows no pueden ir en el repositorio.
