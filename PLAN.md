@@ -5,7 +5,7 @@ arriba, vidrio que toma los colores del fondo y el efecto de Apple al minimizar.
 abierto, está escrito en Rust y forma parte de Arkevo.
 
 - **Cómo debe verse:** [`docs/diseno.md`](docs/diseno.md) y la [maqueta interactiva](https://claude.ai/artifact/VhazY5Q9SaQeL93aaacbsD#play-Main)
-- **Estado (22 de diciembre de 2026):** etapa 0 terminada; Archipel arranca con identidad propia. Sigue la etapa 1
+- **Estado (22 de diciembre de 2026):** etapa 0 terminada; Archipel arranca con identidad propia. En la etapa 1, el vidrio ya está decidido
 
 ## Decisión de partida: fork de Muelle
 
@@ -87,9 +87,13 @@ Tres prototipos pequeños en `spikes/`, antes de invertir en lo demás.
 | Borde del dock en ola | ¿El contorno puede moverse a la velocidad de la pantalla? | Suben solo los íconos |
 | Borde de las ventanas | ¿`DWMWA_BORDER_COLOR` funciona en ventanas ajenas, incluidas las de administrador? ¿Vale la pena dibujar el borde en una ventana superpuesta? | Color de borde de Windows, sin degradado |
 
-La refracción es la más incierta. El fondo de pantalla se puede leer y deformar, pero una ventana que
-pase por detrás no está en esa imagen. La idea es refractar sobre el escritorio y pasar a desenfoque
-cuando haya una ventana debajo.
+- [x] **Vidrio con refracción: sí.** Un shader propio dobla en vivo el escritorio y las ventanas que queden
+  detrás, incluidos los fondos de Wallpaper Engine. Quieto no gasta nada medible; con una ventana moviéndose
+  detrás, suma unos 6 puntos de GPU en este equipo (el desenfoque de Windows suma 1). El desenfoque de Windows queda de respaldo.
+  [Video, medidas y pendientes](docs/pruebas/vidrio.md)
+- [ ] **Borde del dock en ola.** Adelanto: el mismo shader ya mueve el contorno a 100 cuadros por segundo.
+  Falta bajar su uso de CPU y probarlo dentro del dock, con los íconos
+- [ ] **Borde de las ventanas**
 
 **Termina cuando:** cada prueba tiene un video corto, sus mediciones y una decisión escrita aquí.
 
